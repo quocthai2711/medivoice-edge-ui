@@ -68,6 +68,31 @@
     justify-content: center;
     padding: 0 10px;
   }
+  .shell .bp-big {
+    font-size: 40px;
+  }
+  .shell .pulse-small {
+    margin-left: 0;
+    font-size: 20px;
+  }
+  .shell .bp-input {
+    width: 96px;
+    height: 56px;
+    font-size: 28px;
+  }
+  .shell .bp-pulse {
+    margin-left: 0;
+  }
+  .shell .bp-pulse .bp-input {
+    width: 84px;
+  }
+  .shell .htable {
+    font-size: 13px;
+  }
+  .shell .htable th,
+  .shell .htable td {
+    padding: 7px 6px;
+  }
 }
 
 /* ------------------------------------------------------------ Học */
@@ -92,6 +117,17 @@
     white-space: normal;
     justify-content: center;
     min-height: 44px;
+  }
+  .shell .lx-tabs {
+    top: -15px;
+    margin: 0 -14px;
+    padding: 0 14px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .shell .lx-tabs button {
+    flex-shrink: 0;
+    padding: 10px 12px 9px;
+    font-size: 14.5px;
   }
   /* the next task ("Đến hạn"): compact, so the blocks below come up */
   .shell .lx-ticket {
@@ -138,6 +174,93 @@
     min-height: 42px;
     font-size: 15px;
   }
+  /* Lộ trình: unit header stacks progress bar under title instead of squeezing text */
+  .shell .lx-unit-head {
+    grid-template-columns: 62px minmax(0, 1fr) 20px;
+    grid-template-rows: auto auto;
+    gap: 4px 12px;
+    padding: 0 14px 0 0;
+    align-items: center;
+  }
+  .shell .lx-unit-head .lx-stub {
+    grid-row: 1 / span 2;
+    padding: 10px 4px;
+  }
+  .shell .lx-unit-head .lx-unit-text {
+    grid-column: 2;
+    grid-row: 1;
+    padding: 12px 0 2px;
+  }
+  .shell .lx-unit-head .lx-unit-text strong {
+    font-size: 16.5px;
+  }
+  .shell .lx-unit-head .lx-unit-bar {
+    grid-column: 2;
+    grid-row: 2;
+    padding-bottom: 12px;
+  }
+  .shell .lx-unit-head .lx-unit-bar small {
+    text-align: left;
+  }
+  .shell .lx-unit-head > .lx-chev {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
+  .shell .lx-lessons {
+    padding: 6px 12px 10px;
+  }
+  .shell .lx-lesson {
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 8px 12px;
+    padding: 10px 6px;
+  }
+  .shell .lx-lesson::before {
+    left: 25px;
+  }
+  .shell .lx-node {
+    width: 40px;
+    height: 40px;
+    align-self: start;
+  }
+  .shell .lx-lesson-score {
+    grid-column: 2;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
+  .shell .lx-lesson > .btn {
+    grid-column: 2;
+    width: auto;
+    justify-self: start;
+    min-width: 120px;
+  }
+  /* Stacked side panels must not stay sticky over the main column */
+  .shell .lx-side-list {
+    position: static;
+    max-height: 240px;
+  }
+  .shell .lx-cand {
+    position: static;
+    max-height: none;
+  }
+  .shell .lx-p-card {
+    padding: 16px;
+    gap: 12px;
+  }
+  .shell .lx-target {
+    font-size: 26px;
+  }
+  .shell .lx-target.cjk {
+    font-size: 30px;
+  }
+  .shell .lx-p-actions {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .shell .lx-p-go {
+    min-width: 0;
+    flex: 1;
+  }
   .shell .lx-word-row {
     grid-template-columns: minmax(0, 1fr) auto;
   }
@@ -150,9 +273,6 @@
   .shell .lx-missed li {
     grid-template-columns: minmax(0, 1fr) auto;
   }
-  .shell .lx-ticket {
-    grid-template-columns: 76px minmax(0, 1fr);
-  }
   .shell .lx-week {
     gap: 4px;
   }
@@ -160,7 +280,27 @@
 
 /* ------------------------------------------------------------ Người Điếc (kí hiệu) */
 @media (max-width: 700px) {
-  .shell .df-cam {
+  .shell .df-langs {
+    width: 100%;
+    gap: 10px;
+  }
+  .shell .df-pick {
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 6px 10px;
+  }
+  .shell .df-pick .segmented {
+    max-width: 100%;
+  }
+  .shell .df-pick .segmented button {
+    padding: 0 11px;
+    font-size: 13.5px;
+  }
+  .shell .df-field .df-input-line {
+    min-width: 0;
+    width: 100%;
+  }
+  .shell .deaf:not(.df-practicing) .df-cam {
     min-height: 0;
     aspect-ratio: 4 / 3;
   }
@@ -170,6 +310,43 @@
   }
   .shell .df-feedbox {
     max-height: none;
+  }
+  .shell .pr-keys {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .shell .pr-top3 li {
+    grid-template-columns: 1.2em minmax(0, 1fr) 36px 2.8em 3.2em;
+    gap: 6px;
+    font-size: 13.5px;
+  }
+}
+
+/* ------------------------------------------------------------ Đoạn dài */
+@media (max-width: 700px) {
+  .shell .lf-bar {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .shell .lf-feed {
+    padding: 10px 12px 18px;
+  }
+  .shell .lf-foot {
+    padding: 10px 12px;
+    gap: 10px;
+  }
+  .shell .lf-note,
+  .shell .lf-alert {
+    margin-left: 12px;
+    margin-right: 12px;
+  }
+  .shell .lf-para {
+    padding: 4px 12px;
+  }
+  .shell .lf-src {
+    font-size: 17px;
+  }
+  .shell .lf-tgt {
+    font-size: 19px;
   }
 }
 
@@ -185,7 +362,7 @@
   .shell .page-title {
     font-size: 21px;
   }
-  .shell .df-cam {
+  .shell .deaf:not(.df-practicing) .df-cam {
     min-height: 0;
     max-height: 62vh;
   }
@@ -193,10 +370,69 @@
     width: 96px;
     height: 96px;
   }
+  .shell .lf-bar {
+    padding: 6px 14px;
+    gap: 8px;
+  }
+  .shell .lf-note,
+  .shell .lf-alert {
+    margin: 6px 14px 0;
+    padding: 6px 10px;
+    font-size: 12.5px;
+  }
+  .shell .lf-feed {
+    padding: 8px 14px 12px;
+  }
+  .shell .lf-foot {
+    padding: 6px 14px;
+    gap: 8px 12px;
+  }
+  .shell .lf-foot .lf-stats {
+    min-width: 180px;
+    font-size: 12.5px;
+  }
 }
 
-/* Cài đặt: the two Korean modes are cards side by side; their text wraps instead of scrolling. */
+/* ------------------------------------------------------------ Cài đặt */
 @media (max-width: 700px) {
+  /* 4 UI languages in an even 2 × 2 grid so 한국어 is never clipped */
+  .shell .ui-lang-seg {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    overflow: visible;
+  }
+  .shell .ui-lang-seg > button {
+    justify-content: center;
+    padding: 0 8px;
+    min-height: 44px;
+  }
+  .shell .set-card {
+    padding: 14px 16px 16px;
+  }
+  .shell .set-row {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .shell .sys-card .set-row .select {
+    max-width: 100%;
+    width: 100%;
+  }
+  .shell .pair-opt {
+    padding: 8px 12px;
+    column-gap: 10px;
+  }
+  .shell .pair-name {
+    font-size: 15.5px;
+  }
+  .shell .set-section-head {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .shell .set-section-head .chip {
+    white-space: normal;
+  }
+  /* the two Korean modes are cards side by side; their text wraps instead of scrolling */
   .shell .segmented.mode-seg {
     overflow-x: visible;
   }

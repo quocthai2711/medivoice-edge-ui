@@ -20,6 +20,27 @@ const kioskDisplay = new URLSearchParams(window.location.search).get("display");
 if (kioskDisplay === "board" || kioskDisplay === "panel") {
   document.documentElement.dataset.display = kioskDisplay;
 }
+
+// App-like feel on phones, iPads and laptops: block pinch-to-zoom / Safari gesture zoom
+// so the interface stays locked at 1x like a native app in both portrait and landscape.
+for (const ev of ["gesturestart", "gesturechange", "gestureend"] as const) {
+  document.addEventListener(ev, (e) => e.preventDefault(), { passive: false });
+}
+document.addEventListener(
+  "touchmove",
+  (e) => {
+    if (e.touches.length > 1) e.preventDefault();
+  },
+  { passive: false },
+);
+document.addEventListener(
+  "wheel",
+  (e) => {
+    if (e.ctrlKey) e.preventDefault();
+  },
+  { passive: false },
+);
+
 startLive(); // ask for the first state snapshot before React mounts
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

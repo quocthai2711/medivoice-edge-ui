@@ -36,7 +36,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 18px 28px;
+  padding: calc(18px + env(safe-area-inset-top, 0px)) calc(28px + env(safe-area-inset-right, 0px)) 18px
+    calc(28px + env(safe-area-inset-left, 0px));
   transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
 }
 .stage-calm .stage-actions {
@@ -265,7 +266,7 @@
 .stage-bar {
   display: flex;
   height: 176px;
-  padding: 0 4vw 30px;
+  padding: 0 4vw calc(30px + env(safe-area-inset-bottom, 0px));
 }
 .stage-bar .mv-track::after {
   border-bottom-color: rgba(185, 199, 226, 0.35);
@@ -281,7 +282,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 8px;
+  bottom: calc(8px + env(safe-area-inset-bottom, 0px));
   text-align: center;
   font-size: 12.5px;
   color: var(--st-ink-3);
@@ -306,7 +307,8 @@
 /* Phone / narrow window: the pair and the buttons on one row, labels only on the main action. */
 @media (max-width: 700px) {
   .stage-top {
-    padding: 12px 14px;
+    padding: calc(12px + env(safe-area-inset-top, 0px)) calc(14px + env(safe-area-inset-right, 0px)) 12px
+      calc(14px + env(safe-area-inset-left, 0px));
     gap: 10px;
     flex-wrap: wrap;
   }

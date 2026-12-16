@@ -85,9 +85,9 @@ export function useLaneMascotSize(): number {
     const w = window.innerWidth;
     const h = window.innerHeight;
     let s = Math.round(h / 10);
-    if (w < 600) s = Math.max(64, Math.min(s, 72));
-    if (h < 560) s = Math.min(s, 56);
-    return Math.max(56, Math.min(84, s));
+    if (w <= 700) s = Math.max(48, Math.min(s, 54));
+    else if (h < 560) s = Math.min(s, 56);
+    return Math.max(48, Math.min(84, s));
   };
   const [size, setSize] = useState(pick);
   useEffect(() => {
