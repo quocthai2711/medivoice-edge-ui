@@ -1,0 +1,28 @@
+{
+  "name": "medivoice-web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "MediVoice Edge offline UI (served by src/web, built into web/dist).",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:android": "tsc --noEmit && vite build --outDir dist-android",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/be-vietnam-pro": "^5.3.0",
+    "@mediapipe/tasks-vision": "1.2.3",
+    "lucide-react": "^1.72.0",
+    "onnxruntime-web": "^1.31.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8"
+  }
+}

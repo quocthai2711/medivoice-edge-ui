@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hướng dẫn kí hiệu cơ bản</title>
+<meta name="claude:search" content="Bảng hướng dẫn động tác ngôn ngữ kí hiệu cơ bản tiếng Việt (VSL) và Mỹ (ASL): chữ cái, số đếm, chào hỏi, giao tiếp, gia đình, sinh hoạt, bệnh viện, cảm xúc. Mỗi kí hiệu có hình động khung xương của người kí thật, hai hình Bắt đầu và Kết thúc, các bước làm theo thứ tự và độ chính xác máy nhận; bản đơn giản ghi rõ vài động tác thêm chỉ dùng để trình diễn. Giống một từ điển kí hiệu có hình minh hoạ, lọc theo nhóm và tìm kiếm.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--hall:light-dark(#EDF2F8,#0E1626);--paper:light-dark(#FFFFFF,#16213A);--paper2:light-dark(#F6F9FC,#1B2742);
+--line:light-dark(#D8E1EC,#2A3A5C);--ink:light-dark(#13203A,#E8EEF8);--ink2:light-dark(#3E4D66,#C3CDDD);--ink3:light-dark(#56657D,#9DABC2);
+--cobalt:light-dark(#1F5BD8,#6E9CFF);--cobalt-tint:light-dark(#E3EBFC,#1E2E55);--green:light-dark(#0F8A47,#3FCB7E);--green-tint:light-dark(#DCF4E6,#123524);
+--amber:light-dark(#8A5300,#F2B54A);--amber-tint:light-dark(#FFF1D6,#3A2A0A);--red:light-dark(#B42318,#FF8A7A);--red-tint:light-dark(#FDECEA,#3E1714);
+--bone:light-dark(#9AA8BD,#5D6E8C);--dom:light-dark(#1F5BD8,#7FA8FF);--non:light-dark(#0F8A47,#45C985)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--hall);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.6vw,48px);line-height:1.05;margin:0 0 12px;font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(24px,3vw,30px);line-height:1.15;margin:0 0 6px}
+h3{font-size:19px;margin:0}
+p{margin:0 0 10px}
+.lede{font-size:17px;color:var(--ink2);max-width:62ch}
+.top{background:var(--paper);border-bottom:1px solid var(--line)}
+.head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.figs{display:flex;flex-wrap:wrap;gap:28px;margin:18px 0 20px}
+.fig b{display:block;font-size:34px;line-height:1.05;font-weight:700}
+.fig span{font-size:14px;color:var(--ink3)}
+.fig b.ok{color:var(--green)}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg{display:inline-flex;background:var(--hall);border-radius:999px;padding:4px;gap:4px}
+.seg button{font:600 15px/1 inherit;font-family:inherit;border:0;border-radius:999px;padding:0 18px;min-height:40px;background:transparent;color:var(--ink2);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--cobalt);color:#fff}
+input[type=search]{font:16px inherit;font-family:inherit;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);width:min(260px,100%)}
+.btn{font:600 15px/1 inherit;font-family:inherit;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.btn[aria-pressed=true]{border-color:var(--cobalt);color:var(--cobalt);background:var(--cobalt-tint)}
+button:focus-visible,input:focus-visible,a:focus-visible,.card:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
+.stage{background:var(--hall);border-radius:20px;padding:14px;display:grid;gap:10px}
+.stage canvas{width:100%;aspect-ratio:5/4;display:block;background:var(--paper);border-radius:14px}
+.stage .nm{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.stage .nm b{font-size:clamp(30px,4vw,40px);line-height:1.05}
+.stage .nm span{color:var(--ink3);font-size:17px}
+.stage .how{font-size:16px;color:var(--ink2);margin:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill{font-size:13px;font-weight:600;border-radius:999px;padding:4px 10px;background:var(--paper2);color:var(--ink2)}
+.pill.g{background:var(--green-tint);color:var(--green)}.pill.a{background:var(--amber-tint);color:var(--amber)}.pill.r{background:var(--red-tint);color:var(--red)}
+.cats{position:sticky;top:0;z-index:5;background:var(--hall);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:10px max(4vw,16px)}
+.cats a{flex:none;font-weight:600;font-size:15px;color:var(--ink2);text-decoration:none;padding:8px 14px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+.cats a:hover{background:var(--paper)}
+.cats a small{margin-left:6px;color:var(--ink3);font-weight:500}
+section.grp{margin:28px 0 8px}
+.grp header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.grp header p{color:var(--ink3);margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,232px),1fr));gap:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:10px 10px 12px;cursor:pointer;display:grid;gap:6px;align-content:start;text-align:left;font:inherit;color:inherit}
+.card:hover{border-color:var(--cobalt)}
+.card[aria-current=true]{border-color:var(--cobalt);box-shadow:0 0 0 2px var(--cobalt)}
+.card canvas{width:100%;aspect-ratio:5/4;display:block;background:var(--paper2);border-radius:10px}
+.card .t{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.card .t b{font-size:21px;line-height:1.15}
+.card .t span{font-size:13px;color:var(--ink3);text-align:right}
+.card .d{font-size:14px;color:var(--ink2);line-height:1.45;margin:0}
+.card .auto{font-size:13px;color:var(--ink3)}
+.empty{padding:40px 0;color:var(--ink3)}
+.notes{background:var(--paper);border-top:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(20px,4vw,48px)}
+.bars{display:grid;gap:10px;margin-top:10px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:12px;border-radius:6px;background:var(--hall);overflow:hidden}
+.bar i u{display:block;height:100%;background:var(--cobalt);border-radius:6px}
+.bar em{font-style:normal;font-weight:700;text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.notes ul{padding-left:1.1em;margin:6px 0 0}
+.notes li{margin:4px 0;color:var(--ink2)}
+.small{font-size:14px;color:var(--ink3)}
+.pill.m{background:var(--cobalt-tint);color:var(--cobalt)}
+.keys{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.keys figure{margin:0;display:grid;gap:4px}
+.keys canvas{width:100%;aspect-ratio:5/4;display:block;background:var(--paper);border-radius:12px}
+.dlg .keys{margin-top:10px}.dlg .keys canvas{background:var(--paper2)}
+.keys figcaption{font-size:14px;font-weight:600;color:var(--ink2);text-align:center}
+ol.steps{margin:4px 0 0;padding-left:1.4em;display:grid;gap:4px}
+ol.steps li.mk{color:var(--cobalt);font-weight:600}
+.learn{background:var(--cobalt-tint);border-radius:14px;padding:10px 14px;margin:12px 0 0;font-size:15px;color:var(--ink2);max-width:62ch}
+.learn b{color:var(--ink)}
+a{color:var(--cobalt)}
+.cats{scrollbar-width:thin}
+dialog{border:0;border-radius:20px;padding:16px;width:min(900px,94vw);max-height:92vh;background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:rgba(10,20,40,.6)}
+.dlg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+.dlg canvas{width:100%;aspect-ratio:5/4;display:block;background:var(--paper2);border-radius:14px}
+.dlg .nm b{font-size:clamp(30px,4vw,42px);line-height:1.05;display:block}
+.dlg .nm span{color:var(--ink3);font-size:17px}
+.dlg .how{color:var(--ink2);margin:12px 0}
+.dlg .close{margin-top:14px}
+@media(max-width:700px){.dlg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.head{grid-template-columns:minmax(0,1fr)}.stage{order:-1}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap head">
+    <div>
+      <h1>Hướng dẫn kí hiệu cơ bản</h1>
+      <p class="lede" id="lede">Mọi kí hiệu mà bộ cơ bản của MediVoice nhận được, mỗi kí hiệu kèm động tác thật của một người kí trong dữ liệu huấn luyện. Bấm vào thẻ để xem to; hình động là khung xương lấy từ video, tay thuận màu xanh dương, tay kia màu xanh lá.</p>
+      <p class="learn" id="learn"><b>Cách tập:</b> bật <b>Soi gương</b> và <b>Chậm ½</b>, chọn một kí hiệu, làm theo hình <b>Bắt đầu</b> rồi <b>Kết thúc</b> (ô tròn phóng to bàn tay) và đọc từng bước; đường chấm có mũi tên là đường đi của tay. Tay xanh dương là tay thuận (tay phải). Sau đó kí thử trước camera ở màn Kí hiệu của app: máy đọc ra đúng chữ là bạn làm đúng. Số “máy nhận đúng %” là máy đọc đúng video của người kí trong dữ liệu, không nói kí hiệu đó dễ học.</p>
+      <div class="figs" id="figs"></div>
+      <div class="ctrl">
+        <div class="seg" role="group" aria-label="Ngôn ngữ kí hiệu">
+          <button id="b-vsl" type="button" aria-pressed="true">Kí hiệu Việt (VSL)</button>
+          <button id="b-asl" type="button" aria-pressed="false">Kí hiệu Mỹ (ASL)</button>
+        </div>
+        <div class="seg" role="group" aria-label="Bộ kí hiệu" id="setseg" hidden>
+          <button id="b-basic" type="button" aria-pressed="true">Bản đơn giản</button>
+          <button id="b-full" type="button" aria-pressed="false">Bản đầy đủ</button>
+        </div>
+        <input id="q" type="search" placeholder="Tìm kí hiệu…" aria-label="Tìm kí hiệu">
+        <button id="b-mirror" class="btn" type="button" aria-pressed="false" title="Lật trái phải như nhìn gương, để tập theo">Soi gương</button>
+        <button id="b-slow" class="btn" type="button" aria-pressed="false">Chậm ½</button>
+      </div>
+    </div>
+    <figure class="stage" id="stage" aria-live="polite">
+      <canvas id="big" width="600" height="480" aria-label="Hình động của kí hiệu đang chọn"></canvas>
+      <div class="nm"><b id="s-name"></b><span id="s-tr"></span></div>
+      <div class="keys"><figure><canvas id="s-k0" aria-hidden="true"></canvas><figcaption>① Bắt đầu</figcaption></figure><figure><canvas id="s-k1" aria-hidden="true"></canvas><figcaption>② Kết thúc</figcaption></figure></div>
+      <div class="how" id="s-how"></div>
+      <div class="row" id="s-meta"></div>
+    </figure>
+  </div>
+</header>
+<nav class="cats" id="cats" aria-label="Nhóm kí hiệu"></nav>
+<dialog id="dlg" aria-labelledby="d-name">
+  <div class="dlg">
+    <div>
+      <canvas id="dc" width="600" height="480" aria-label="Hình động của kí hiệu"></canvas>
+      <div class="keys"><figure><canvas id="d-k0" aria-hidden="true"></canvas><figcaption>① Bắt đầu</figcaption></figure><figure><canvas id="d-k1" aria-hidden="true"></canvas><figcaption>② Kết thúc</figcaption></figure></div>
+    </div>
+    <div>
+      <div class="nm"><b id="d-name"></b><span id="d-tr"></span></div>
+      <div class="how" id="d-how"></div>
+      <div class="row" id="d-meta"></div>
+      <button class="btn close" type="button" id="d-close">Đóng</button>
+    </div>
+  </div>
+</dialog>
+<main class="band" style="padding-top:8px"><div class="wrap" id="list"></div></main>
+<section class="band notes">
+  <div class="wrap cols">
+    <div>
+      <h2>Máy nhận đúng bao nhiêu</h2>
+      <p class="small" id="acc-note"></p>
+      <div class="bars" id="bars"></div>
+    </div>
+    <div>
+      <h2>Đọc hình thế nào</h2>
+      <ul>
+        <li>Hình động là clip "điển hình nhất" của kí hiệu: trong các clip học của kí hiệu đó, clip giống trung bình nhất. Người kí nhìn về phía bạn; bấm <b>Soi gương</b> để tập theo như đứng trước gương.</li>
+        <li>Góc phải trên mỗi hình phóng to bàn tay thuận, vì hình dạng bàn tay là thứ dễ sai nhất.</li>
+        <li>Hai hình <b>Bắt đầu</b> và <b>Kết thúc</b> là hai khung đứng yên nhất ở đầu và cuối động tác; các bước được đo tự động từ khung xương ở đúng hai lúc đó (ngón nào duỗi, tay ở đâu, đi hướng nào). Khi chữ và hình khác nhau, tin hình. Chữ cái và số của ASL có mô tả viết tay theo bảng chữ cái ASL chuẩn.</li>
+        <li><b>Động tác thêm</b> (chỉ ở bản đơn giản): vài kí hiệu máy hay nhầm với nhau được thêm một cử chỉ nhỏ (lắc tay, chạm ngực, giơ tay kia) để máy tách ra. Cử chỉ này <b>không có trong VSL/ASL thật</b>, chỉ dùng để trình diễn.</li>
+        <li>Kí hiệu VSL khác nhau giữa các vùng (Hà Nội, Hải Phòng, TP.HCM). Người Điếc dùng cách khác vẫn đúng; model chỉ nhận chắc các cách có trong dữ liệu.</li>
+        <li>Máy là trợ giúp, không thay phiên dịch viên ngôn ngữ kí hiệu.</li>
+      </ul>
+      <div id="skipped"></div>
+    </div>
+    <div>
+      <h2>Dữ liệu và giấy phép</h2>
+      <ul id="sources"></ul>
+      <p class="small" id="gen"></p>
+    </div>
+  </div>
+</section>
+<script>
+const DATA = /*__DATA__*/null;
+</script>
+<script>
+{
+// decodeForm, drawForm, frameAt, signSteps: web/src/sign/guideDraw.js, pasted here by make_guide.py
+/*__GUIDE_DRAW__*/
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fold=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// view: language x set; the full sets (DATA.more) are separate files fetched when first opened
+const fromHash=()=>{const h=location.hash.slice(1);return {lang:h.startsWith('asl')?'asl':'vsl',set:DATA.more&&(h.endsWith('-full')||!h)?'full':'basic'}};
+let {lang,set}=fromHash(), mirror=false, slow=false, current=null, query='', letter='';
+const key=()=>set==='full'?lang+'_full':lang;
+let pack=lang;
+const st={};mirror=true;try{const s=JSON.parse(localStorage.getItem('mv-guide')||'{}');if('mirror' in s)mirror=!!s.mirror;slow=!!s.slow}catch(e){}
+const save=()=>{try{localStorage.setItem('mv-guide',JSON.stringify({mirror,slow}))}catch(e){}};
+
+// ---- clip decoding and drawing: guideDraw.js (shared with the app's Tập kí panel)
+const decode=decodeForm;
+
+// canvas needs resolved colours: light-dark() custom properties are read through a probe element
+const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);
+function css(v){probe.style.color=`var(${v})`;return getComputedStyle(probe).color}
+let COL={};
+function colors(){COL={bone:css('--bone'),dom:css('--dom'),non:css('--non'),ink:css('--ink3'),paper2:css('--paper2'),line:css('--line')}}
+
+const draw=(cv,form,k,trail)=>drawForm(cv,form,k,{trail,mirror,col:COL});
+
+// ---- data views
+const P=()=>DATA.packs[key()];
+const catName=id=>(DATA.cats.find(c=>c.id===id)||{vi:id||'Bản đầy đủ'}).vi;
+// full sets: one group per first letter, in Vietnamese alphabet order
+const LETTERS='A Ă Â B C D Đ E Ê F G H I J K L M N O Ô Ơ P Q R S T U Ư V W X Y Z'.split(' ');
+const initial=s=>{const c=String(s.label).trim().charAt(0).toLocaleUpperCase('vi');return /\p{L}/u.test(c)?c:'0–9'};
+const lorder=c=>{const i=LETTERS.indexOf(c);return i<0?(c==='0–9'?-1:99):i};
+function acc(sg){const a=sg.acc;if(!a||!a.n)return'';const p=Math.round(100*a.top1),cls=p>=85?'g':p>=60?'a':'r';
+  return `<span class="pill ${cls}" title="Máy đọc đúng ngay lần đầu ${p}% trong ${a.n} video thử (người kí trong dữ liệu, video chưa dùng khi học). Không nói kí hiệu này dễ học.">máy nhận đúng ${p}% · ${a.n} video</span>`+
+    (sg.mix?`<span class="pill a" title="Máy hay đọc nhầm kí hiệu này thành">dễ lẫn với ${sg.mix.map(esc).join(', ')}</span>`:'')}
+function how(sg){const f=sg.forms[0];if(sg.note)return {t:sg.note,auto:false};const st=f&&f.desc&&f.desc.steps;return {t:st?st.slice(0,2).join(' '):(f&&f.desc?f.desc.text:''),auto:true}}
+const markPill=sg=>sg.mark?`<span class="pill m" title="${esc(sg.mark.how)}">＋ ${esc(sg.mark.name)}</span>`:'';
+function stepsHtml(sg,fm){
+  const {steps,mark}=signSteps(sg,fm);
+  const mk=mark?`<li class="mk">Động tác thêm (chỉ bản đơn giản, để máy dễ phân biệt): ${esc(mark)}</li>`:'';
+  return `<ol class="steps">${steps.map(x=>`<li>${esc(x)}</li>`).join('')}${mk}</ol>`;
+}
+function visible(){const q=fold(query.trim());return P().signs.filter(s=>!s.skip&&s.forms.length&&(!q||fold(s.label+' '+s.vi+' '+s.en).includes(q)))}
+
+function renderHead(){
+  const p=P(),n=p.signs.filter(s=>!s.skip&&s.forms.length).length,e=p.eval||{};
+  const si=e.si;
+  $('#figs').innerHTML=[`<div class="fig"><b>${n.toLocaleString('vi')}</b><span>kí hiệu${set==='basic'?' · bản đơn giản, 8 nhóm':' · bản đầy đủ'}</span></div>`,
+    si?`<div class="fig"><b class="ok">${Math.round(si.top1*100)}%</b><span>đúng ngay · ${esc(si.label)}</span></div>`:'',
+    e.overall&&!(si&&si.n===e.overall.n)?`<div class="fig"><b>${Math.round(e.overall.top1*100)}%</b><span>đúng ngay · toàn bộ ${e.overall.n.toLocaleString('vi')} clip thử</span></div>`:'',
+    `<div class="fig"><b>${esc(p.size||'')}</b><span>model, chạy trên máy</span></div>`,
+    (()=>{const m=p.signs.filter(s=>s.mark).length;return m?`<div class="fig"><b>${m}</b><span>kí hiệu có động tác thêm (chỉ để demo)</span></div>`:''})()].join('');
+  $('#b-vsl').setAttribute('aria-pressed',lang==='vsl');$('#b-asl').setAttribute('aria-pressed',lang==='asl');
+  $('#b-basic').setAttribute('aria-pressed',set==='basic');$('#b-full').setAttribute('aria-pressed',set==='full');
+  $('#setseg').hidden=!DATA.more;
+  $('#b-mirror').setAttribute('aria-pressed',mirror);$('#b-slow').setAttribute('aria-pressed',slow);
+}
+
+const card=s=>{const h=how(s);return `<button class="card" type="button" data-i="${P().signs.indexOf(s)}"><canvas aria-hidden="true"></canvas><div class="t"><b>${esc(s.label)}</b><span>${esc(pack==='vsl'?s.en:s.vi)}</span></div><p class="d">${esc(h.t)}</p><div class="row">${markPill(s)}${acc(s)}${s.forms.length>1?'<span class="pill">2 cách kí</span>':''}</div></button>`};
+const grid=list=>`<div class="grid">${list.map(card).join('')}</div>`;
+const CAP=150;
+function renderList(){
+  const sg=visible(),q=query.trim();
+  let html='',nav='';
+  if(set==='basic'){
+    const by={};for(const s of sg)(by[s.cat]=by[s.cat]||[]).push(s);
+    const cs=DATA.cats.filter(c=>by[c.id]);
+    nav=cs.map(c=>`<a href="#" data-g="g-${c.id}">${esc(c.vi)}<small>${by[c.id].length}</small></a>`).join('');
+    html=cs.map(c=>`<section class="grp" id="g-${c.id}"><header><h2>${esc(c.vi)}</h2><p>${esc(c.en)} · ${by[c.id].length} kí hiệu${P().catNote&&P().catNote[c.id]?' · '+esc(P().catNote[c.id]):''}</p></header>${grid(by[c.id])}</section>`).join('');
+  }else{
+    // 1,084 signs: one letter at a time (all matches while searching, at most CAP cards)
+    const by={};for(const s of sg)(by[initial(s)]=by[initial(s)]||[]).push(s);
+    const ls=Object.keys(by).sort((a,b)=>lorder(a)-lorder(b)||a.localeCompare(b,'vi'));
+    if(!ls.includes(letter))letter=ls[0]||'';
+    nav=ls.map(l=>`<a href="#" data-l="${esc(l)}"${!q&&l===letter?' aria-current="true" style="background:var(--paper)"':''}>${esc(l)}<small>${by[l].length}</small></a>`).join('');
+    let left=CAP;
+    html=(q?ls:[letter]).map(l=>{const list=q?by[l].slice(0,Math.max(0,left)):by[l];left-=list.length;
+      return list.length?`<section class="grp" id="g-${esc(l)}"><header><h2>${esc(l)}</h2><p>${by[l].length} kí hiệu</p></header>${grid(list)}</section>`:''}).join('')+
+      (q&&sg.length>CAP?`<p class="empty">Hiện ${CAP} trong ${sg.length} kí hiệu khớp; gõ thêm để thu hẹp.</p>`:'');
+  }
+  $('#cats').innerHTML=nav;
+  $('#list').innerHTML=sg.length?html:`<p class="empty">Không có kí hiệu nào khớp “${esc(query)}”.</p>`;
+  for(const a of document.querySelectorAll('#cats a'))a.addEventListener('click',e=>{e.preventDefault();
+    if(a.dataset.l){letter=a.dataset.l;renderList();$('#list').scrollIntoView({block:'start'})}else{const g=document.getElementById(a.dataset.g);if(g)g.scrollIntoView({block:'start'})}});
+  on.clear();io.disconnect();
+  cards=[...document.querySelectorAll('.card')];
+  for(const el of cards){el.addEventListener('click',()=>{select(+el.dataset.i);openDlg()});io.observe(el)}
+  if(!current||!sg.includes(current))select(P().signs.indexOf(sg[0]||P().signs[0]));else markCurrent();
+  renderNotes();
+}
+function markCurrent(){for(const el of cards)el.setAttribute('aria-current',P().signs[+el.dataset.i]===current)}
+let form=0;
+// the stage (top) and the dialog show the same sign
+function fill(p){
+  const s=current,h=how(s),f=s.forms,fm=f[form]||f[0];
+  $(`#${p}-name`).textContent=s.label;$(`#${p}-tr`).textContent=pack==='vsl'?s.en:s.vi;
+  $(`#${p}-how`).innerHTML=stepsHtml(s,fm);
+  $(`#${p}-meta`).innerHTML=markPill(s)+acc(s)+`<span class="pill">${esc(catName(s.cat))}</span>`+(fm.src?`<span class="pill">${esc(fm.src)}</span>`:'')+(h.auto?'<span class="pill">mô tả đo tự động</span>':'')+
+    (f.length>1?`<button class="btn" type="button" data-form="1">Xem cách kí khác (${form+1}/${f.length})</button>`:'');
+  const bf=$(`#${p}-meta [data-form]`);if(bf)bf.addEventListener('click',()=>{form=(form+1)%f.length;t0=performance.now();fill('s');if(dlg.open)fill('d')});
+}
+function select(i){current=P().signs[i];form=0;if(!current)return;fill('s');t0=performance.now();markCurrent()}
+const dlg=$('#dlg');
+function openDlg(){fill('d');if(!dlg.open)dlg.showModal()}
+$('#d-close').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+$('#big').addEventListener('click',openDlg);
+
+function renderNotes(){
+  const e=P().eval;
+  $('#acc-note').textContent=e?e.note:'Chưa có số đo.';
+  $('#bars').innerHTML=!e?'':(e.groups?DATA.cats.filter(c=>e.groups[c.id]).map(c=>{const g=e.groups[c.id],p=Math.round(g.top1*100);
+    return `<div class="bar"><span>${esc(c.vi)}</span><i><u style="width:${p}%"></u></i><em>${p}%</em></div>`}).join(''):'')+
+    (e.sources||[]).map(s=>`<div class="bar"><span class="small">${esc(s.name)}</span><i><u style="width:${Math.round(s.top1*100)}%;opacity:.55"></u></i><em class="small">${Math.round(s.top1*100)}%</em></div>`).join('');
+  const sk=P().signs.filter(s=>s.skip);
+  $('#skipped').innerHTML=sk.length?`<h3 style="margin-top:16px">Chưa nhận được (quá ít dữ liệu)</h3><p class="small">Có trong danh sách nhưng không đưa vào model: một kí hiệu chỉ có vài clip để học sẽ bị nhận nhầm. Người bệnh gõ chữ hoặc đánh vần các từ này.</p><div class="chips">${sk.map(s=>`<span class="pill a" title="${esc(s.skip)}">${esc(s.label)} · ${esc(s.skip)}</span>`).join('')}</div>`:'';
+  $('#sources').innerHTML=P().sources.map(s=>`<li>${s.url?`<a href="${esc(s.url)}">${esc(s.name)}</a>`:esc(s.name)} — ${esc(s.what)} <span class="small">(${esc(s.license)})</span></li>`).join('');
+  $('#gen').textContent=DATA.generated;
+}
+
+// ---- animation: the stage always, cards only while on screen
+let cards=[],t0=performance.now();const on=new Set();
+const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting)on.add(e.target);else on.delete(e.target)}},{rootMargin:'100px'});
+function tick(now){
+  if(current){const f=current.forms[form]||current.forms[0],d=decode(f),k=reduce?d.hold:frameAt(f,now-t0,slow);draw($('#big'),f,k,true);
+    draw($('#s-k0'),f,d.k0,true);draw($('#s-k1'),f,d.k1,true);
+    if(dlg.open){draw($('#dc'),f,k,true);draw($('#d-k0'),f,d.k0,true);draw($('#d-k1'),f,d.k1,true)}}
+  const pk=P();
+  if(pk)for(const el of on){const s=pk.signs[+el.dataset.i];if(!s)continue;const f=s.forms[0];
+    draw(el.querySelector('canvas'),f,reduce?decode(f).hold:frameAt(f,now+(+el.dataset.i)*137,slow))}
+  requestAnimationFrame(tick);
+}
+
+// a full set is a separate file, fetched once with visible progress
+async function load(url){
+  const r=await fetch(url);if(!r.ok)throw new Error('HTTP '+r.status);
+  const rd=r.body.getReader(),parts=[];let got=0;
+  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;
+    const el=$('#ld');if(el)el.textContent=`Đang tải bản đầy đủ… ${Math.round(got/1024).toLocaleString('vi')} KB`}
+  const buf=new Uint8Array(got);let o=0;for(const p of parts){buf.set(p,o);o+=p.length}
+  return JSON.parse(new TextDecoder().decode(buf));
+}
+async function setView(l,s){
+  lang=l;set=s==='full'&&DATA.more?'full':'basic';pack=lang;current=null;letter='';
+  const k=key();history.replaceState(null,'','#'+k.replace('_','-'));
+  if(!DATA.packs[k]){
+    on.clear();cards=[];$('#cats').innerHTML='';$('#list').innerHTML='<p class="empty" id="ld">Đang tải bản đầy đủ…</p>';
+    try{const d=await load(DATA.more[lang]);DATA.packs[k]=d}catch(e){$('#list').innerHTML=`<p class="empty">Không tải được bản đầy đủ (${esc(e.message)}).</p>`;return}
+    if(key()!==k)return;
+  }
+  renderHead();renderList();
+}
+$('#b-vsl').addEventListener('click',()=>setView('vsl',set));
+$('#b-asl').addEventListener('click',()=>setView('asl',set));
+$('#b-basic').addEventListener('click',()=>setView(lang,'basic'));
+$('#b-full').addEventListener('click',()=>setView(lang,'full'));
+$('#b-mirror').addEventListener('click',()=>{mirror=!mirror;save();renderHead()});
+$('#b-slow').addEventListener('click',()=>{slow=!slow;save();renderHead()});
+$('#q').addEventListener('input',e=>{query=e.target.value;if(P())renderList()});
+addEventListener('hashchange',()=>{const m=location.hash.match(/^#(vsl|asl)(-full)?$/);if(!m)return;const s=m[2]?'full':'basic';if(m[1]!==lang||s!==set)setView(m[1],s)});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',colors);
+new MutationObserver(colors).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+if(DATA.title){document.title=DATA.title;$('h1').textContent=DATA.title;$('#lede').textContent=DATA.lede}
+colors();setView(lang,set);requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>

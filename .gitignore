@@ -1,0 +1,55 @@
+__pycache__/
+*.py[cod]
+.venv/
+.venv-tts/
+.pytest_cache/
+# Model weights are distributed in the offline package, not in git
+# (scripts/fetch_models.py rebuilds them; see models/README.md).
+models/**
+!models/README.md
+logs/
+data/reports/
+# Personal health readings (Tram Xa) never leave the device.
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+# Synthesized drug-term clips (~23 MB): regenerate with scripts/eval_drug_terms.py synth.
+data/challenge/drugs/audio/
+wheelhouse/
+wheelhouse-aarch64/
+runtime/
+*.zip
+dist/
+# The built web UI is committed so the app runs offline without Node.js.
+!web/dist/
+# The tablet's copy of the web UI (pnpm build:android); it goes into the APK, not into git.
+web/dist-android/
+web/dist-board/
+web/node_modules/
+web/*.tsbuildinfo
+
+# The user's own voice recordings (personal data) and generated voice samples
+data/user_recordings/*/
+# Camera-pulse validation takes (face video + reference pulse) are personal data.
+data/rppg_validation/
+# Phrase-learning progress (stars, XP, streak) stays on this laptop.
+data/learn_progress/
+data/voice_samples/
+
+# Organizer VI-ZH / VI-KO sample audio (~114 MB): keep text + samples.jsonl in git, audio local
+data/phase3_sample/vi_zh/**/*.wav
+data/phase3_sample/vi_ko/**/*.wav
+
+# Sign-language examples taught on this laptop (landmarks of a person signing).
+data/sign_templates/
+
+# Public UI repository: data that stays out (organizer competition data, submission files,
+# landmarks of real signers from research datasets). Ask the team for them if needed.
+data/phase3_sample/
+docs/submission/
+docs/sign_basic/
+web/public/huong-dan-ki-hieu.html
+web/public/huong-dan-ki-hieu-data/
+web/dist/huong-dan-ki-hieu.html
+web/tests/fixtures/sign_parity.json

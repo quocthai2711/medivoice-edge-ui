@@ -1,0 +1,151 @@
+﻿turn_id,scene_id,scene_title,speaker,role,source_lang,target_lang,source_text,reference_translation
+1,1,Cảnh 1: Nhập viện và nhận phòng,Y tá,nurse_vi,vi,en,"Xin chào, tôi là y tá phụ trách phòng bệnh số ba hôm nay.","Hello, I am the nurse in charge of room number three today."
+2,1,Cảnh 1: Nhập viện và nhận phòng,Bệnh nhân,patient_en,en,vi,"Good morning, thank you for helping me to my hospital room.","Chào buổi sáng, cảm ơn cô đã giúp tôi vào phòng bệnh."
+3,1,Cảnh 1: Nhập viện và nhận phòng,Y tá,nurse_vi,vi,en,Bạn vui lòng đeo vòng tay này trong suốt thời gian nằm viện.,Please wear this bracelet throughout the time you are in the hospital.
+4,1,Cảnh 1: Nhập viện và nhận phòng,Bệnh nhân,patient_en,en,vi,"Yes, I will keep this wristband on my wrist all the time.","Vâng, tôi sẽ đeo chiếc vòng tay này trên cổ tay suốt thời gian ở đây."
+5,1,Cảnh 1: Nhập viện và nhận phòng,Y tá,nurse_vi,vi,en,Giường bệnh của bạn là giường số hai nằm ngay cạnh cửa sổ.,Your hospital bed is bed number two right next to the window.
+6,1,Cảnh 1: Nhập viện và nhận phòng,Bệnh nhân,patient_en,en,vi,The bed near the window is very bright and comfortable.,Giường nằm gần cửa sổ rất sáng sủa và thoải mái.
+7,1,Cảnh 1: Nhập viện và nhận phòng,Y tá,nurse_vi,vi,en,"Nếu bạn muốn nâng cao đầu giường, hãy bấm nút ở bên phải.","If you want to raise the head of the bed, please press the button on the right."
+8,1,Cảnh 1: Nhập viện và nhận phòng,Bệnh nhân,patient_en,en,vi,"Thank you, raising my head helps me breathe much more easily.","Cảm ơn cô, nâng cao đầu giúp tôi thở dễ dàng hơn nhiều."
+9,1,Cảnh 1: Nhập viện và nhận phòng,Y tá,nurse_vi,vi,en,Phòng tắm nằm ngay bên trái cửa ra vào và có tay vịn an toàn.,The bathroom is right on the left of the door and has safety handrails.
+10,1,Cảnh 1: Nhập viện và nhận phòng,Bệnh nhân,patient_en,en,vi,Where is the call button if I need help at night?,Nút gọi ở đâu nếu tôi cần giúp đỡ vào ban đêm?
+11,1,Cảnh 1: Nhập viện và nhận phòng,Y tá,nurse_vi,vi,en,Nút chuông đặt ngay bên cạnh gối nằm trên giường của bạn.,The bell button is right next to the pillow on your bed.
+12,1,Cảnh 1: Nhập viện và nhận phòng,Bệnh nhân,patient_en,en,vi,I see the call button right next to my pillow now.,Bây giờ tôi nhìn thấy nút gọi ngay cạnh gối của tôi rồi.
+13,1,Cảnh 1: Nhập viện và nhận phòng,Y tá,nurse_vi,vi,en,Trên bàn cạnh giường đã có sẵn bình nước ấm và ly sạch.,On the bedside table there is already warm water and clean glasses.
+14,1,Cảnh 1: Nhập viện và nhận phòng,Bệnh nhân,patient_en,en,vi,"Thank you very much, I would like to drink some warm water now.","Cảm ơn rất nhiều, bây giờ tôi muốn uống một chút nước ấm."
+15,1,Cảnh 1: Nhập viện và nhận phòng,Y tá,nurse_vi,vi,en,Bạn hãy thay quần áo bệnh viện rồi nằm nghỉ ngơi trên giường.,Please change into hospital clothes and lie down to rest on the bed.
+16,1,Cảnh 1: Nhập viện và nhận phòng,Y tá,nurse_vi,vi,en,Mười phút nữa tôi sẽ quay lại để đo huyết áp cho bạn.,In ten minutes I will come back to measure your blood pressure.
+17,2,Cảnh 2: Đo sinh hiệu buổi sáng,Y tá,nurse_vi,vi,en,"Chào buổi sáng, đêm hôm qua bạn ngủ có ngon giấc không?","Good morning, did you sleep well last night?"
+18,2,Cảnh 2: Đo sinh hiệu buổi sáng,Bệnh nhân,patient_en,en,vi,"I slept fairly well, but I woke up twice because of a cough.","Tôi ngủ khá ngon, nhưng tôi thức dậy hai lần vì bị ho."
+19,2,Cảnh 2: Đo sinh hiệu buổi sáng,Y tá,nurse_vi,vi,en,Sáng hôm nay bạn cảm thấy cơ thể đã đỡ mệt hơn chưa?,Do you feel less tired this morning?
+20,2,Cảnh 2: Đo sinh hiệu buổi sáng,Bệnh nhân,patient_en,en,vi,"Yes, I feel much less tired this morning than yesterday.","Vâng, sáng nay tôi cảm thấy đỡ mệt hơn nhiều so với hôm qua."
+21,2,Cảnh 2: Đo sinh hiệu buổi sáng,Y tá,nurse_vi,vi,en,Khi bị ho bạn có thấy đau họng hay tức ngực không?,"When coughing, do you have a sore throat or chest tightness?"
+22,2,Cảnh 2: Đo sinh hiệu buổi sáng,Bệnh nhân,patient_en,en,vi,"My throat feels a little dry, and I have no chest tightness.","Cổ họng của tôi hơi khô một chút, và tôi không bị tức ngực."
+23,2,Cảnh 2: Đo sinh hiệu buổi sáng,Y tá,nurse_vi,vi,en,Bây giờ tôi sẽ đo huyết áp và đo nhiệt độ cơ thể cho bạn.,Now I will measure your blood pressure and your body temperature.
+24,2,Cảnh 2: Đo sinh hiệu buổi sáng,Bệnh nhân,patient_en,en,vi,Should I place my left arm flat on the bed?,Tôi có nên đặt thẳng cánh tay trái lên giường không?
+25,2,Cảnh 2: Đo sinh hiệu buổi sáng,Y tá,nurse_vi,vi,en,"Đúng rồi, bạn hãy duỗi thẳng tay trái và thả lỏng hai vai.","That is right, please straighten your left arm and relax your shoulders."
+26,2,Cảnh 2: Đo sinh hiệu buổi sáng,Bệnh nhân,patient_en,en,vi,My blood pressure at home is usually one hundred and twenty over eighty.,Huyết áp của tôi ở nhà thường là một trăm hai mươi trên tám mươi.
+27,2,Cảnh 2: Đo sinh hiệu buổi sáng,Y tá,nurse_vi,vi,en,Huyết áp sáng nay của bạn là một trăm hai mươi trên tám mươi.,Your blood pressure this morning is one hundred and twenty over eighty.
+28,2,Cảnh 2: Đo sinh hiệu buổi sáng,Y tá,nurse_vi,vi,en,"Nhịp tim của bạn là tám mươi nhịp một phút, rất đều và tốt.","Your heart rate is eighty beats a minute, very steady and good."
+29,2,Cảnh 2: Đo sinh hiệu buổi sáng,Bệnh nhân,patient_en,en,vi,I am glad to hear that my blood pressure and heart rate are good.,Tôi rất vui khi nghe huyết áp và nhịp tim của tôi đều tốt.
+30,2,Cảnh 2: Đo sinh hiệu buổi sáng,Y tá,nurse_vi,vi,en,Nhiệt độ cơ thể của bạn sáng nay là ba mươi bảy độ.,Your body temperature this morning is thirty seven degrees.
+31,2,Cảnh 2: Đo sinh hiệu buổi sáng,Y tá,nurse_vi,vi,en,Hôm nay bạn không còn bị sốt nữa nên bạn cứ yên tâm nhé.,"Today you no longer have a fever, so please rest assured."
+32,2,Cảnh 2: Đo sinh hiệu buổi sáng,Bệnh nhân,patient_en,en,vi,"That is wonderful news, yesterday I felt very hot and tired.","Đó là tin tuyệt vời, hôm qua tôi cảm thấy rất nóng và mệt."
+33,2,Cảnh 2: Đo sinh hiệu buổi sáng,Y tá,nurse_vi,vi,en,Tôi đã ghi đầy đủ kết quả đo sáng nay vào bệnh án của bạn.,I have recorded all of this morning's results into your medical record.
+34,2,Cảnh 2: Đo sinh hiệu buổi sáng,Bệnh nhân,patient_en,en,vi,Thank you for checking everything so carefully this morning.,Cảm ơn cô đã kiểm tra mọi thứ rất cẩn thận vào sáng nay.
+35,3,Cảnh 3: Phát thuốc và kiểm tra dị ứng,Y tá,nurse_vi,vi,en,"Trước khi phát thuốc buổi sáng, bạn cho tôi hỏi về tiền sử dị ứng nhé.","Before giving morning medication, let me ask about your allergy history."
+36,3,Cảnh 3: Phát thuốc và kiểm tra dị ứng,Bệnh nhân,patient_en,en,vi,"Yes, I had an allergic reaction to antibiotics in the past.","Vâng, trước đây tôi từng bị phản ứng dị ứng với thuốc kháng sinh."
+37,3,Cảnh 3: Phát thuốc và kiểm tra dị ứng,Y tá,nurse_vi,vi,en,"Khi bị dị ứng thuốc lần đó, bạn có những triệu chứng gì?","When you had that drug allergy, what symptoms did you have?"
+38,3,Cảnh 3: Phát thuốc và kiểm tra dị ứng,Bệnh nhân,patient_en,en,vi,I had an itchy red rash on both of my arms.,Tôi bị phát ban đỏ gây ngứa trên cả hai cánh tay.
+39,3,Cảnh 3: Phát thuốc và kiểm tra dị ứng,Y tá,nurse_vi,vi,en,Bác sĩ đã kiểm tra bệnh án và chọn loại thuốc kháng sinh an toàn cho bạn.,The doctor checked your medical record and chose a safe antibiotic for you.
+40,3,Cảnh 3: Phát thuốc và kiểm tra dị ứng,Bệnh nhân,patient_en,en,vi,"Thank you, I feel much safer knowing the doctor checked my record.","Cảm ơn cô, tôi cảm thấy an toàn hơn nhiều khi biết bác sĩ đã kiểm tra bệnh án."
+41,3,Cảnh 3: Phát thuốc và kiểm tra dị ứng,Y tá,nurse_vi,vi,en,Viên thuốc màu trắng này là thuốc huyết áp uống vào mỗi buổi sáng.,This white pill is blood pressure medication taken every morning.
+42,3,Cảnh 3: Phát thuốc và kiểm tra dị ứng,Bệnh nhân,patient_en,en,vi,Can I take this blood pressure pill with warm water right now?,Tôi có thể uống viên thuốc huyết áp này với nước ấm ngay bây giờ không?
+43,3,Cảnh 3: Phát thuốc và kiểm tra dị ứng,Y tá,nurse_vi,vi,en,"Vâng, bạn hãy uống viên thuốc huyết áp này với nước ấm ngay bây giờ.","Yes, please take this blood pressure pill with warm water right now."
+44,3,Cảnh 3: Phát thuốc và kiểm tra dị ứng,Y tá,nurse_vi,vi,en,Còn hai viên thuốc trong ly nhỏ là thuốc kháng sinh và thuốc dạ dày.,The two pills in the small cup are antibiotics and stomach medication.
+45,3,Cảnh 3: Phát thuốc và kiểm tra dị ứng,Bệnh nhân,patient_en,en,vi,Should I take these two pills before or after breakfast?,Tôi nên uống hai viên thuốc này trước hay sau bữa ăn sáng?
+46,3,Cảnh 3: Phát thuốc và kiểm tra dị ứng,Y tá,nurse_vi,vi,en,Bạn hãy uống hai viên thuốc này ngay sau bữa ăn sáng.,Please take these two pills right after breakfast.
+47,3,Cảnh 3: Phát thuốc và kiểm tra dị ứng,Y tá,nurse_vi,vi,en,Bạn không nên uống thuốc kháng sinh khi bụng đang đói.,You should not take antibiotics on an empty stomach.
+48,3,Cảnh 3: Phát thuốc và kiểm tra dị ứng,Bệnh nhân,patient_en,en,vi,"I understand, I will not take antibiotics on an empty stomach.","Tôi hiểu rồi, tôi sẽ không uống thuốc kháng sinh khi bụng đói."
+49,3,Cảnh 3: Phát thuốc và kiểm tra dị ứng,Y tá,nurse_vi,vi,en,Viên thuốc hạ sốt này tôi để riêng trong túi nhỏ ở trên bàn.,I left this fever pill separately in a small bag on the table.
+50,3,Cảnh 3: Phát thuốc và kiểm tra dị ứng,Y tá,nurse_vi,vi,en,Bây giờ bạn không bị sốt nên bạn chưa cần uống thuốc hạ sốt.,"Right now you do not have a fever, so you do not need to take fever medication."
+51,3,Cảnh 3: Phát thuốc và kiểm tra dị ứng,Bệnh nhân,patient_en,en,vi,"If my fever returns later, how often can I take the fever pill?","Nếu cơn sốt quay trở lại sau đó, bao lâu tôi có thể uống thuốc hạ sốt?"
+52,3,Cảnh 3: Phát thuốc và kiểm tra dị ứng,Y tá,nurse_vi,vi,en,Mỗi lần uống thuốc hạ sốt cần cách nhau ít nhất sáu giờ.,Each dose of fever medication must be at least six hours apart.
+53,4,Cảnh 4: Bữa ăn và chế độ dinh dưỡng,Y tá,nurse_vi,vi,en,Nhân viên nhà bếp vừa mang cháo ấm lên cho bữa sáng của bạn.,The kitchen staff just brought warm porridge for your breakfast.
+54,4,Cảnh 4: Bữa ăn và chế độ dinh dưỡng,Bệnh nhân,patient_en,en,vi,The warm porridge tastes good and is very easy to swallow.,Cháo ấm có vị rất ngon và rất dễ nuốt.
+55,4,Cảnh 4: Bữa ăn và chế độ dinh dưỡng,Y tá,nurse_vi,vi,en,Nhà bếp chuẩn bị phần ăn ít muối để tốt cho huyết áp của bạn.,The kitchen prepared a low salt meal to be good for your blood pressure.
+56,4,Cảnh 4: Bữa ăn và chế độ dinh dưỡng,Bệnh nhân,patient_en,en,vi,So I should not add extra salt or soy sauce to my meal?,Vậy tôi không nên thêm muối hoặc nước tương vào bữa ăn phải không?
+57,4,Cảnh 4: Bữa ăn và chế độ dinh dưỡng,Y tá,nurse_vi,vi,en,"Đúng vậy, ăn ít muối sẽ giúp kiểm soát huyết áp ổn định hơn.","That is right, eating less salt helps keep your blood pressure stable."
+58,4,Cảnh 4: Bữa ăn và chế độ dinh dưỡng,Bệnh nhân,patient_en,en,vi,How much warm water should I drink every day?,Mỗi ngày tôi nên uống bao nhiêu nước ấm?
+59,4,Cảnh 4: Bữa ăn và chế độ dinh dưỡng,Y tá,nurse_vi,vi,en,Mỗi ngày bạn nên uống nhiều nước ấm chia làm nhiều lần nhỏ.,Every day you should drink plenty of warm water in small amounts.
+60,4,Cảnh 4: Bữa ăn và chế độ dinh dưỡng,Y tá,nurse_vi,vi,en,Uống đủ nước ấm sẽ giúp cổ họng đỡ khô và giảm ho nhanh hơn.,Drinking enough warm water helps keep your throat less dry and reduces coughing.
+61,4,Cảnh 4: Bữa ăn và chế độ dinh dưỡng,Bệnh nhân,patient_en,en,vi,Can I drink a cup of hot coffee after breakfast?,Tôi có thể uống một tách cà phê nóng sau bữa sáng không?
+62,4,Cảnh 4: Bữa ăn và chế độ dinh dưỡng,Y tá,nurse_vi,vi,en,"Trong thời gian điều trị, bạn không nên uống cà phê để tránh tim đập nhanh.","During treatment, you should not drink coffee to avoid a fast heartbeat."
+63,4,Cảnh 4: Bữa ăn và chế độ dinh dưỡng,Bệnh nhân,patient_en,en,vi,Can I eat fresh fruit in the afternoon?,Tôi có thể ăn trái cây tươi vào buổi chiều không?
+64,4,Cảnh 4: Bữa ăn và chế độ dinh dưỡng,Y tá,nurse_vi,vi,en,Bạn có thể ăn táo hoặc chuối chín nhưng nên hạn chế đồ ăn quá ngọt.,"You can eat apples or ripe bananas, but you should limit very sweet foods."
+65,4,Cảnh 4: Bữa ăn và chế độ dinh dưỡng,Y tá,nurse_vi,vi,en,"Xét nghiệm máu hôm nay không cần nhịn ăn, nên bạn cứ ăn sáng bình thường.","Today's blood test does not require fasting, so you can eat breakfast as usual."
+66,4,Cảnh 4: Bữa ăn và chế độ dinh dưỡng,Bệnh nhân,patient_en,en,vi,Can I drink a little plain water if my mouth feels dry?,Tôi có thể uống một ít nước lọc nếu thấy khô miệng không?
+67,4,Cảnh 4: Bữa ăn và chế độ dinh dưỡng,Y tá,nurse_vi,vi,en,Bạn có thể uống một chút nước lọc trắng khi thấy khát nước.,You can drink a little plain water when you feel thirsty.
+68,4,Cảnh 4: Bữa ăn và chế độ dinh dưỡng,Bệnh nhân,patient_en,en,vi,"Thank you, I am glad I do not need to fast before the blood test.","Cảm ơn cô, tôi mừng vì không phải nhịn ăn trước khi xét nghiệm máu."
+69,5,Cảnh 5: Bác sĩ đi buồng khám sáng,Bác sĩ,doctor_vi,vi,en,"Xin chào, tôi là bác sĩ điều trị đến khám cho bạn vào sáng nay.","Hello, I am the attending doctor here to examine you this morning."
+70,5,Cảnh 5: Bác sĩ đi buồng khám sáng,Bệnh nhân,patient_en,en,vi,"Good morning doctor, I feel much stronger this morning.","Chào buổi sáng bác sĩ, sáng nay tôi cảm thấy khỏe hơn nhiều."
+71,5,Cảnh 5: Bác sĩ đi buồng khám sáng,Y tá,nurse_vi,vi,en,"Thưa bác sĩ, sáng nay bệnh nhân không còn sốt và huyết áp ổn định.","Doctor, this morning the patient no longer has a fever and blood pressure is stable."
+72,5,Cảnh 5: Bác sĩ đi buồng khám sáng,Bác sĩ,doctor_vi,vi,en,"Tốt lắm, bây giờ bạn hãy ngồi thẳng lưng để tôi nghe phổi.","Very good, now please sit up straight so I can listen to your lungs."
+73,5,Cảnh 5: Bác sĩ đi buồng khám sáng,Bác sĩ,doctor_vi,vi,en,Bạn hãy hít vào thật sâu bằng mũi rồi thở ra chậm bằng miệng.,Please breathe in deeply through your nose and breathe out slowly through your mouth.
+74,5,Cảnh 5: Bác sĩ đi buồng khám sáng,Bệnh nhân,patient_en,en,vi,Do my lungs sound better today than yesterday?,Phổi của tôi hôm nay nghe có tốt hơn hôm qua không?
+75,5,Cảnh 5: Bác sĩ đi buồng khám sáng,Bác sĩ,doctor_vi,vi,en,Hai bên phổi của bạn hôm nay nghe rõ và tốt hơn hôm qua nhiều.,Both sides of your lungs sound clear and much better today than yesterday.
+76,5,Cảnh 5: Bác sĩ đi buồng khám sáng,Bác sĩ,doctor_vi,vi,en,Bây giờ bạn hãy nằm xuống giường và thả lỏng vùng bụng nhé.,Now please lie down on the bed and relax your stomach area.
+77,5,Cảnh 5: Bác sĩ đi buồng khám sáng,Bác sĩ,doctor_vi,vi,en,Khi tôi ấn nhẹ vào vùng bụng này bạn có thấy đau không?,"When I press gently on this stomach area, do you feel pain?"
+78,5,Cảnh 5: Bác sĩ đi buồng khám sáng,Bệnh nhân,patient_en,en,vi,"My stomach feels soft and does not hurt at all, thank you.","Bụng của tôi cảm thấy mềm và không đau chút nào, cảm ơn bác sĩ."
+79,5,Cảnh 5: Bác sĩ đi buồng khám sáng,Bác sĩ hội chẩn,doctor_en,en,vi,"Good morning doctor, how is our patient responding to treatment today?","Chào buổi sáng bác sĩ, hôm nay bệnh nhân đáp ứng với điều trị thế nào?"
+80,5,Cảnh 5: Bác sĩ đi buồng khám sáng,Bác sĩ,doctor_vi,vi,en,"Bệnh nhân đã hết sốt, ăn uống tốt hơn và phổi hồi phục nhanh.","The patient no longer has a fever, is eating better, and the lungs are recovering quickly."
+81,5,Cảnh 5: Bác sĩ đi buồng khám sáng,Bác sĩ hội chẩn,doctor_en,en,vi,"Since the patient eats and drinks well, we can stop intravenous fluids today.","Vì bệnh nhân ăn uống tốt, hôm nay chúng ta có thể ngừng truyền dịch."
+82,5,Cảnh 5: Bác sĩ đi buồng khám sáng,Bác sĩ,doctor_vi,vi,en,"Tôi đồng ý, từ chiều nay chúng ta chuyển hoàn toàn sang thuốc uống.","I agree, starting this afternoon we will switch completely to oral medication."
+83,5,Cảnh 5: Bác sĩ đi buồng khám sáng,Y tá,nurse_vi,vi,en,Lát nữa tôi sẽ tháo kim truyền ở cánh tay để bạn cử động thoải mái hơn.,Shortly I will remove the needle from your arm so you can move more comfortably.
+84,5,Cảnh 5: Bác sĩ đi buồng khám sáng,Bệnh nhân,patient_en,en,vi,"Thank you very much, my arm will feel much better after removing the needle.","Cảm ơn rất nhiều, cánh tay tôi sẽ dễ chịu hơn nhiều sau khi tháo kim truyền."
+85,5,Cảnh 5: Bác sĩ đi buồng khám sáng,Bác sĩ,doctor_vi,vi,en,Hôm nay chúng tôi sẽ xét nghiệm máu và chụp X quang phổi kiểm tra lại.,Today we will do a blood test and a chest X ray to check again.
+86,5,Cảnh 5: Bác sĩ đi buồng khám sáng,Bác sĩ,doctor_vi,vi,en,Nếu kết quả chiều nay đều tốt thì sáng ngày mai bạn có thể xuất viện.,"If this afternoon's results are good, tomorrow morning you can leave the hospital."
+87,6,Cảnh 6: Lấy máu và chụp X quang phổi,Y tá,nurse_vi,vi,en,"Xin chào, bây giờ tôi đến lấy mẫu máu xét nghiệm theo y lệnh của bác sĩ.","Hello, now I am here to take a blood sample for testing as ordered by the doctor."
+88,6,Cảnh 6: Lấy máu và chụp X quang phổi,Bệnh nhân,patient_en,en,vi,"Yes, please take the blood sample from my right arm.","Vâng, xin hãy lấy mẫu máu từ cánh tay phải của tôi."
+89,6,Cảnh 6: Lấy máu và chụp X quang phổi,Y tá,nurse_vi,vi,en,Bạn vui lòng duỗi thẳng cánh tay phải để tôi sát trùng vùng da.,Please straighten your right arm so I can clean the skin area.
+90,6,Cảnh 6: Lấy máu và chụp X quang phổi,Y tá,nurse_vi,vi,en,"Tôi bắt đầu lấy máu ngay bây giờ, bạn chỉ thấy hơi nhói nhẹ một chút.",I am starting to draw blood right now; you will only feel a slight sting.
+91,6,Cảnh 6: Lấy máu và chụp X quang phổi,Bệnh nhân,patient_en,en,vi,"That was very quick and gentle, it did not hurt at all.","Thao tác rất nhanh và nhẹ nhàng, không hề đau chút nào."
+92,6,Cảnh 6: Lấy máu và chụp X quang phổi,Y tá,nurse_vi,vi,en,"Tôi đã lấy xong hai ống máu, bây giờ bạn hãy mở bàn tay ra nhé.","I have finished taking two tubes of blood, now please open your hand."
+93,6,Cảnh 6: Lấy máu và chụp X quang phổi,Y tá,nurse_vi,vi,en,Bạn vui lòng giữ chặt miếng bông khô trên tay trong năm phút.,Please hold the dry cotton pad firmly on your arm for five minutes.
+94,6,Cảnh 6: Lấy máu và chụp X quang phổi,Y tá,nurse_vi,vi,en,Bạn nhớ ấn thẳng tay và không chà xát chỗ lấy máu để tránh bầm tím.,Remember to press straight down and do not rub the spot to avoid bruising.
+95,6,Cảnh 6: Lấy máu và chụp X quang phổi,Bệnh nhân,patient_en,en,vi,I will press the cotton pad firmly for five minutes without rubbing.,Tôi sẽ ấn chặt miếng bông trong năm phút mà không chà xát.
+96,6,Cảnh 6: Lấy máu và chụp X quang phổi,Bệnh nhân,patient_en,en,vi,What time will I go down for the chest X ray today?,Hôm nay mấy giờ tôi sẽ đi xuống chụp X quang ngực?
+97,6,Cảnh 6: Lấy máu và chụp X quang phổi,Y tá,nurse_vi,vi,en,Mười phút nữa nhân viên hỗ trợ sẽ đưa xe lăn đón bạn xuống tầng hai.,In ten minutes a support staff member will bring a wheelchair to take you to the second floor.
+98,6,Cảnh 6: Lấy máu và chụp X quang phổi,Bệnh nhân,patient_en,en,vi,"I can walk slowly now, do I still need to use a wheelchair?","Bây giờ tôi có thể đi bộ chậm được rồi, tôi vẫn cần dùng xe lăn sao?"
+99,6,Cảnh 6: Lấy máu và chụp X quang phổi,Y tá,nurse_vi,vi,en,Ngồi xe lăn là quy định an toàn của bệnh viện để bạn không bị mệt.,Using a wheelchair is a hospital safety rule so that you do not get tired.
+100,6,Cảnh 6: Lấy máu và chụp X quang phổi,Y tá,nurse_vi,vi,en,"Trước khi chụp X quang ngực, bạn nhớ tháo đồ trang sức bằng kim loại ra nhé.","Before the chest X ray, please remember to take off any metal jewelry."
+101,6,Cảnh 6: Lấy máu và chụp X quang phổi,Bệnh nhân,patient_en,en,vi,"I am not wearing any metal jewelry, only this cotton hospital shirt.","Tôi không đeo trang sức kim loại nào, chỉ mặc chiếc áo vải bệnh viện này."
+102,6,Cảnh 6: Lấy máu và chụp X quang phổi,Y tá,nurse_vi,vi,en,"Vậy rất tốt, việc chụp X quang chỉ mất khoảng mười lăm phút thôi.","Very good, the X ray only takes about fifteen minutes."
+103,7,Cảnh 7: Tập ngồi dậy và đi bộ hành lang,Y tá,nurse_vi,vi,en,"Chiều nay sức khỏe của bạn đã tốt hơn, tôi hướng dẫn bạn tập đi bộ nhé.","This afternoon your health is better, let me guide you to practice walking."
+104,7,Cảnh 7: Tập ngồi dậy và đi bộ hành lang,Bệnh nhân,patient_en,en,vi,"Yes please, lying in bed all day makes my back feel tired.","Vâng làm ơn, nằm trên giường cả ngày làm lưng tôi cảm thấy mỏi."
+105,7,Cảnh 7: Tập ngồi dậy và đi bộ hành lang,Y tá,nurse_vi,vi,en,Đầu tiên bạn hãy ngồi dậy thật chậm và đặt hai chân xuống cạnh giường.,First please sit up very slowly and put both feet down beside the bed.
+106,7,Cảnh 7: Tập ngồi dậy và đi bộ hành lang,Y tá,nurse_vi,vi,en,Bạn đừng đứng dậy ngay mà hãy ngồi yên ở mép giường trong hai phút.,"Please do not stand up right away, just sit still on the edge of the bed for two minutes."
+107,7,Cảnh 7: Tập ngồi dậy và đi bộ hành lang,Bệnh nhân,patient_en,en,vi,Why should I sit for two minutes before standing up?,Tại sao tôi nên ngồi trong hai phút trước khi đứng dậy?
+108,7,Cảnh 7: Tập ngồi dậy và đi bộ hành lang,Y tá,nurse_vi,vi,en,Ngồi nghỉ hai phút giúp tuần hoàn máu ổn định và tránh bị chóng mặt.,Sitting for two minutes helps blood circulation stay stable and prevents dizziness.
+109,7,Cảnh 7: Tập ngồi dậy và đi bộ hành lang,Y tá,nurse_vi,vi,en,"Ngay lúc này khi đang ngồi, bạn có cảm thấy hoa mắt hay chóng mặt không?","Right now while sitting, do you feel lightheaded or dizzy?"
+110,7,Cảnh 7: Tập ngồi dậy và đi bộ hành lang,Bệnh nhân,patient_en,en,vi,I feel completely fine and I do not feel dizzy at all.,Tôi cảm thấy hoàn toàn khỏe và tôi không thấy chóng mặt chút nào.
+111,7,Cảnh 7: Tập ngồi dậy và đi bộ hành lang,Y tá,nurse_vi,vi,en,Bây giờ bạn hãy nắm tay vịn giường rồi đứng lên từ từ cùng với tôi.,Now please hold the bed rail and stand up slowly together with me.
+112,7,Cảnh 7: Tập ngồi dậy và đi bộ hành lang,Y tá,nurse_vi,vi,en,Chúng ta sẽ đi bộ thật chậm dọc theo hành lang rồi quay về phòng.,We will walk very slowly along the hallway and then return to the room.
+113,7,Cảnh 7: Tập ngồi dậy và đi bộ hành lang,Bệnh nhân,patient_en,en,vi,"Walking slowly in the hallway feels great, my legs feel stronger now.","Đi bộ chậm ngoài hành lang cảm thấy rất dễ chịu, chân tôi khỏe hơn rồi."
+114,7,Cảnh 7: Tập ngồi dậy và đi bộ hành lang,Y tá,nurse_vi,vi,en,Khi đi bộ bạn nhớ hít thở đều và bước những bước ngắn vừa sức.,While walking please remember to breathe evenly and take short comfortable steps.
+115,7,Cảnh 7: Tập ngồi dậy và đi bộ hành lang,Y tá,nurse_vi,vi,en,Nếu bạn cảm thấy mỏi chân thì hãy nói ngay để chúng ta ngồi nghỉ.,"If your legs feel tired, please tell me right away so we can sit and rest."
+116,7,Cảnh 7: Tập ngồi dậy và đi bộ hành lang,Bệnh nhân,patient_en,en,vi,"My breathing is still comfortable, let us walk back to my bed now.","Hơi thở của tôi vẫn thoải mái, bây giờ chúng ta đi bộ quay lại giường nhé."
+117,7,Cảnh 7: Tập ngồi dậy và đi bộ hành lang,Y tá,nurse_vi,vi,en,"Buổi tập đi đầu tiên của bạn rất tốt, tối nay bạn sẽ ngủ ngon hơn.",Your first walking session went very well; tonight you will sleep better.
+118,7,Cảnh 7: Tập ngồi dậy và đi bộ hành lang,Bệnh nhân,patient_en,en,vi,Thank you for walking next to me and helping me stay safe.,Cảm ơn cô đã đi bộ bên cạnh tôi và giúp tôi giữ an toàn.
+119,8,Cảnh 8: Người nhà vào thăm buổi chiều,Người nhà,family_en,en,vi,"Excuse me nurse, can visitors come into room number three now?","Xin lỗi cô y tá, bây giờ người nhà có thể vào thăm phòng số ba được chưa?"
+120,8,Cảnh 8: Người nhà vào thăm buổi chiều,Y tá,nurse_vi,vi,en,"Xin chào, giờ thăm bệnh buổi chiều là từ ba giờ đến tám giờ tối.","Hello, afternoon visiting hours are from three in the afternoon to eight at night."
+121,8,Cảnh 8: Người nhà vào thăm buổi chiều,Y tá,nurse_vi,vi,en,Bạn vui lòng rửa tay sát trùng trước khi bước vào phòng bệnh nhé.,Please wash your hands with sanitizer before walking into the hospital room.
+122,8,Cảnh 8: Người nhà vào thăm buổi chiều,Người nhà,family_en,en,vi,"Yes, I already washed my hands and brought clean clothes from home.","Vâng, tôi đã rửa tay rồi và có mang theo quần áo sạch từ nhà đến."
+123,8,Cảnh 8: Người nhà vào thăm buổi chiều,Bệnh nhân,patient_en,en,vi,"I am very happy to see you today, how is everyone in our family?","Hôm nay tôi rất vui được gặp bạn, mọi người trong gia đình ta thế nào?"
+124,8,Cảnh 8: Người nhà vào thăm buổi chiều,Người nhà,family_en,en,vi,"Everyone at home is healthy, and you look much better this afternoon.","Mọi người ở nhà đều khỏe mạnh, và chiều nay trông bạn khỏe hơn nhiều."
+125,8,Cảnh 8: Người nhà vào thăm buổi chiều,Người nhà,family_en,en,vi,"Nurse, are the blood test and chest X ray results ready this afternoon?","Cô y tá ơi, chiều nay đã có kết quả xét nghiệm máu và chụp X quang ngực chưa?"
+126,8,Cảnh 8: Người nhà vào thăm buổi chiều,Y tá,nurse_vi,vi,en,"Bác sĩ vừa xem kết quả xong, xét nghiệm máu và phim chụp phổi đều tốt.",The doctor just checked the results; both the blood test and lung X ray are good.
+127,8,Cảnh 8: Người nhà vào thăm buổi chiều,Người nhà,family_en,en,vi,"Our family is very happy to hear that, when can the patient go home?","Gia đình chúng tôi rất vui khi nghe tin đó, khi nào bệnh nhân có thể về nhà?"
+128,8,Cảnh 8: Người nhà vào thăm buổi chiều,Y tá,nurse_vi,vi,en,Bác sĩ dự kiến cho bệnh nhân xuất viện vào khoảng chín giờ sáng ngày mai.,The doctor plans for the patient to leave the hospital around nine tomorrow morning.
+129,8,Cảnh 8: Người nhà vào thăm buổi chiều,Người nhà,family_en,en,vi,"I brought warm chicken soup from home, can the patient eat it now?","Tôi có mang súp gà ấm từ nhà đến, bây giờ bệnh nhân có thể ăn không?"
+130,8,Cảnh 8: Người nhà vào thăm buổi chiều,Y tá,nurse_vi,vi,en,Súp gà ấm nấu ít muối và ít dầu mỡ rất tốt cho sức khỏe của bệnh nhân.,Warm chicken soup cooked with low salt and low fat is very good for the patient's health.
+131,8,Cảnh 8: Người nhà vào thăm buổi chiều,Y tá,nurse_vi,vi,en,Gia đình nhớ nhắc bệnh nhân uống thuốc buổi tối ngay sau bữa ăn tối nhé.,Please remember to remind the patient to take evening medication right after dinner.
+132,8,Cảnh 8: Người nhà vào thăm buổi chiều,Người nhà,family_en,en,vi,"Yes, I will stay here until eight tonight to help with dinner and pills.","Vâng, tôi sẽ ở lại đây đến tám giờ tối nay để giúp ăn tối và uống thuốc."
+133,8,Cảnh 8: Người nhà vào thăm buổi chiều,Y tá,nurse_vi,vi,en,"Nếu gia đình cần thêm chăn ấm hoặc nước nóng, hãy báo cho quầy y tá.","If your family needs an extra warm blanket or hot water, please tell the nurse desk."
+134,8,Cảnh 8: Người nhà vào thăm buổi chiều,Người nhà,family_en,en,vi,Thank you very much for taking good care of our family member.,Cảm ơn cô rất nhiều vì đã chăm sóc chu đáo cho người thân của chúng tôi.
+135,9,Cảnh 9: Dặn dò ra viện và hẹn tái khám,Bác sĩ,doctor_vi,vi,en,"Chào buổi sáng, hôm nay sức khỏe của bạn đã ổn định và đủ điều kiện xuất viện.","Good morning, today your health is stable and you are ready to leave the hospital."
+136,9,Cảnh 9: Dặn dò ra viện và hẹn tái khám,Bệnh nhân,patient_en,en,vi,"Good morning doctor, I slept very well all night without coughing.","Chào buổi sáng bác sĩ, tôi đã ngủ rất ngon cả đêm mà không bị ho."
+137,9,Cảnh 9: Dặn dò ra viện và hẹn tái khám,Bác sĩ,doctor_vi,vi,en,Tôi gửi bạn giấy ra viện và đơn thuốc uống trong năm ngày tiếp theo ở nhà.,Here is your discharge paper and a prescription for the next five days at home.
+138,9,Cảnh 9: Dặn dò ra viện và hẹn tái khám,Y tá,nurse_vi,vi,en,Tôi đã phân loại sẵn túi thuốc buổi sáng và buổi tối có dán nhãn rõ ràng.,I have sorted the morning and evening medication bags with clear labels.
+139,9,Cảnh 9: Dặn dò ra viện và hẹn tái khám,Người nhà,family_en,en,vi,"Thank you nurse, the clear labels on each bag will help us a lot at home.","Cảm ơn cô y tá, nhãn ghi rõ ràng trên mỗi túi sẽ giúp chúng tôi rất nhiều ở nhà."
+140,9,Cảnh 9: Dặn dò ra viện và hẹn tái khám,Bác sĩ,doctor_vi,vi,en,Khi về nhà bạn nhớ uống đủ năm ngày thuốc kháng sinh theo đúng hướng dẫn.,"When you get home, please remember to take all five days of antibiotics as directed."
+141,9,Cảnh 9: Dặn dò ra viện và hẹn tái khám,Bác sĩ,doctor_vi,vi,en,Bạn không được tự ý ngừng uống thuốc sớm ngay cả khi đã thấy khỏe hẳn.,You must not stop taking the medication early on your own even when you feel well.
+142,9,Cảnh 9: Dặn dò ra viện và hẹn tái khám,Bệnh nhân,patient_en,en,vi,"I understand doctor, I will take all the medication on time for five days.","Tôi hiểu thưa bác sĩ, tôi sẽ uống đầy đủ thuốc đúng giờ trong năm ngày."
+143,9,Cảnh 9: Dặn dò ra viện và hẹn tái khám,Bác sĩ,doctor_vi,vi,en,"Ở nhà bạn tiếp tục ăn nhạt, uống nhiều nước ấm và nghỉ ngơi đầy đủ.","At home please continue to eat lightly, drink plenty of warm water, and rest well."
+144,9,Cảnh 9: Dặn dò ra viện và hẹn tái khám,Bác sĩ,doctor_vi,vi,en,Nếu ở nhà bạn bị sốt cao trở lại thì hãy đến bệnh viện khám ngay.,"If you get a high fever again at home, please come back to the hospital right away."
+145,9,Cảnh 9: Dặn dò ra viện và hẹn tái khám,Người nhà,family_en,en,vi,When should we come back to the hospital for the follow up checkup?,Khi nào chúng tôi nên quay lại bệnh viện để tái khám kiểm tra?
+146,9,Cảnh 9: Dặn dò ra viện và hẹn tái khám,Bác sĩ,doctor_vi,vi,en,Một tuần nữa bạn quay lại phòng khám nội khoa ở tầng một vào buổi sáng.,In one week please come back to the internal medicine clinic on the first floor in the morning.
+147,9,Cảnh 9: Dặn dò ra viện và hẹn tái khám,Y tá,nurse_vi,vi,en,"Vào buổi sáng ngày tái khám, bạn nhớ nhịn ăn sáng để xét nghiệm lại máu nhé.","On the morning of your follow up visit, please fast before the blood test."
+148,9,Cảnh 9: Dặn dò ra viện và hẹn tái khám,Y tá,nurse_vi,vi,en,Gia đình vui lòng mang giấy tờ xuống quầy số bốn ở tầng một để thanh toán.,Please take these papers down to counter number four on the first floor for payment.
+149,9,Cảnh 9: Dặn dò ra viện và hẹn tái khám,Bệnh nhân,patient_en,en,vi,Thank you doctor and nurse for your kind care during my hospital stay.,Cảm ơn bác sĩ và y tá vì sự chăm sóc tận tình trong thời gian tôi nằm viện.
+150,9,Cảnh 9: Dặn dò ra viện và hẹn tái khám,Bác sĩ,doctor_vi,vi,en,Chúc bạn về nhà mau bình phục sức khỏe và hẹn gặp lại vào tuần tới.,"Wishing you a fast recovery at home, and see you again next week."

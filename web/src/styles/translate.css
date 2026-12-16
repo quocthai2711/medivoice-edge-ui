@@ -1,0 +1,1551 @@
+/* Phiên dịch: the main screen. */
+.translate {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.tx-head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 28px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.tx-tools {
+  margin-left: auto;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.pair-readout {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14.5px;
+  color: var(--ink-3);
+}
+.pair-readout strong {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.pair-readout a {
+  color: var(--ink-3);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+}
+.pair-readout a:hover {
+  color: var(--cobalt-deep);
+  text-decoration-color: currentColor;
+}
+
+/* Phím tắt: the one written list of shortcuts (native popover in the top layer). */
+.kb-help {
+  position: fixed;
+  inset: 64px 28px auto auto;
+  margin: 0;
+  width: min(460px, calc(100vw - 32px));
+  padding: 16px 18px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--shadow-2);
+}
+.kb-help h2 {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.kb-help dl {
+  margin: 0;
+  display: grid;
+}
+.kb-help dl > div {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid #edf1f6;
+  font-size: 14px;
+}
+.kb-help dt {
+  white-space: nowrap;
+  color: var(--ink-3);
+}
+.kb-help dd {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+
+.banner {
+  padding: 9px 28px;
+  background: var(--cobalt-mist);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: 14.5px;
+  font-weight: 500;
+  white-space: pre-line;
+  min-height: 40px;
+}
+.tx-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 28px 0;
+}
+
+.subtabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+.subtabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px 11px;
+  border: 0;
+  border-bottom: 2.5px solid transparent;
+  margin-bottom: -1px;
+  background: transparent;
+  color: var(--ink-3);
+  font-weight: 600;
+  font-size: 14.5px;
+}
+.subtabs button:hover {
+  color: var(--ink);
+}
+.subtabs button[aria-selected="true"] {
+  color: var(--cobalt-deep);
+  border-bottom-color: var(--cobalt);
+}
+.tab-count {
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--cobalt-tint);
+  color: var(--cobalt-deep);
+  font-size: 12px;
+}
+
+/* ------------------------------------------------------------ Từng câu */
+.single {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 22px;
+}
+
+.turn {
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-bottom: 20px;
+}
+
+.direction {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 17px;
+  font-weight: 700;
+  flex-wrap: wrap;
+}
+
+.source-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 18px 12px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-1);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.source-card:focus-within {
+  border-color: var(--cobalt);
+  box-shadow: 0 0 0 3px rgba(31, 91, 216, 0.14);
+}
+.source-input {
+  width: 100%;
+  border: 0;
+  padding: 2px 0;
+  resize: none;
+  background: transparent;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ink);
+  min-height: 64px;
+  field-sizing: content;
+  max-height: 160px;
+}
+.source-input:focus {
+  outline: none;
+}
+.source-input::placeholder {
+  color: var(--ink-4);
+  font-size: 18px;
+}
+.source-foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.target-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 20px 14px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-2);
+  min-height: 210px;
+}
+.target-card.is-advisory {
+  border-color: #f2c46d;
+  box-shadow: 0 0 0 1px #f2c46d, var(--shadow-2);
+}
+.target-card.is-blocked {
+  border-color: #f0a29b;
+  background: linear-gradient(var(--paper), #fff8f7);
+}
+.target-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 34px;
+}
+.target-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.target-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.tgt-text {
+  font-size: 38px;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  text-wrap: pretty;
+  animation: settle 0.42s var(--ease-out);
+}
+@keyframes settle {
+  from {
+    opacity: 0.4;
+    transform: translateY(4px);
+    filter: blur(2px);
+  }
+}
+.tgt-placeholder {
+  font-size: 18px;
+  color: var(--ink-3);
+  max-width: 52ch;
+  margin-top: 6px;
+}
+.tgt-working {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--cobalt);
+}
+.tgt-phase {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 16px;
+}
+.skeleton {
+  height: 34px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #edf2f8 0%, #f7f9fc 40%, #edf2f8 80%);
+  background-size: 200% 100%;
+  animation: shimmer 1.3s linear infinite;
+}
+.skeleton.short {
+  width: 55%;
+}
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+.tgt-help {
+  color: var(--ink-2);
+}
+
+.safety {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+.safety svg {
+  flex: none;
+  margin-top: 1px;
+}
+.safety-ok {
+  color: var(--green-ink);
+}
+.safety-warn {
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--amber-tint);
+  color: var(--amber-ink);
+}
+.safety-bad {
+  color: var(--red-ink);
+}
+.safety-unchecked {
+  color: var(--ink-2);
+}
+
+.stamp {
+  align-self: flex-start;
+  margin: 6px 0 4px;
+  padding: 8px 16px;
+  border: 3px solid var(--red);
+  border-radius: 8px;
+  color: var(--red);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  transform: rotate(-2.5deg);
+  background: rgba(253, 236, 234, 0.6);
+  animation: stamp 0.32s var(--ease-out);
+}
+.stamp-sm {
+  font-size: 15px;
+  padding: 4px 10px;
+  border-width: 2px;
+}
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: rotate(-2.5deg) scale(1.35);
+  }
+}
+
+.speaking {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--green-ink);
+  font-weight: 600;
+  font-size: 13.5px;
+}
+.bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 16px;
+}
+.bars i {
+  width: 3px;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--green);
+  transform-origin: bottom;
+  animation: bar 0.9s ease-in-out infinite;
+}
+.bars i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.bars i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.bars i:nth-child(4) {
+  animation-delay: 0.45s;
+}
+@keyframes bar {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.latency {
+  display: flex;
+  align-items: flex-end;
+  gap: 22px;
+  margin: 4px 0 0;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line-strong);
+  flex-wrap: wrap;
+}
+.latency div {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.latency dt {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+.latency dd {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.latency-total dd {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 20px;
+  color: var(--ink);
+}
+.latency-total small {
+  font-size: 12px;
+  font-weight: 600;
+}
+.fast {
+  color: var(--green-ink) !important;
+}
+.slow {
+  color: var(--amber-ink) !important;
+}
+.latency-note {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.dock {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 14px 4px 4px;
+}
+.rec {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  flex: none;
+  border-radius: 50%;
+  border: 0;
+  background: var(--coral);
+  color: #fff;
+  box-shadow: var(--shadow-rec);
+  transition: background 0.18s var(--ease-out), transform 0.12s var(--ease-out), box-shadow 0.18s;
+}
+.rec:hover:not(:disabled) {
+  background: var(--coral-deep);
+}
+.rec:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.rec:disabled {
+  background: #f0d3d4;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+.rec-quiet {
+  background: var(--coral-tint);
+  color: var(--coral);
+  box-shadow: none;
+}
+.rec-quiet:hover:not(:disabled) {
+  background: #fbd9da;
+}
+.rec-ring {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 3px solid rgba(220, 62, 67, 0.35);
+  opacity: 0;
+  pointer-events: none;
+}
+.rec-on .rec-ring {
+  opacity: 1;
+  transform: scale(calc(1 + var(--lvl, 0) * 0.35));
+  transition: transform 0.12s linear;
+}
+.rec-on::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 rgba(220, 62, 67, 0.4);
+  animation: ripple 1.6s var(--ease-out) infinite;
+}
+@keyframes ripple {
+  to {
+    box-shadow: 0 0 0 26px rgba(220, 62, 67, 0);
+  }
+}
+.dock-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--ink-2);
+  font-size: 14px;
+}
+.dock-title {
+  font-size: 19px;
+  color: var(--ink);
+}
+.dock-limit {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+
+.session {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  margin-bottom: 20px;
+  overflow: visible;
+}
+.session-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px 10px;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.session-head {
+  gap: 6px;
+}
+.session-head .btn-sm {
+  padding: 0 9px;
+  gap: 5px;
+}
+.session-head h2 {
+  margin-right: auto;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.session-empty {
+  font-size: 14px;
+}
+.session-list {
+  list-style: none;
+  margin: 0;
+  padding: 4px 0;
+  overflow-y: auto;
+  flex: 1;
+}
+.mini {
+  padding: 10px 16px;
+  border-bottom: 1px solid #edf1f6;
+}
+.mini-meta {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 12px;
+  color: var(--ink-3);
+  font-weight: 500;
+}
+.mini-dir {
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.mini-ms {
+  margin-left: auto;
+  font-weight: 600;
+}
+.mini-src {
+  margin-top: 3px;
+  font-size: 14.5px;
+  color: var(--ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.mini-tgt {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.mini-advisory .mini-tgt {
+  color: var(--amber-ink);
+}
+.mini-blocked {
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--red);
+}
+
+/* ------------------------------------------------------------ Nạp file */
+.batch {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 24px;
+}
+.batch-setup {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.drop {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  border: 2px dashed var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--paper-2);
+  color: var(--cobalt);
+  transition: background 0.15s, border-color 0.15s;
+  flex-wrap: wrap;
+}
+.drop.is-over {
+  background: var(--cobalt-mist);
+  border-color: var(--cobalt);
+}
+.drop > div:first-of-type {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--ink);
+  flex: 1;
+  min-width: 260px;
+}
+.drop span {
+  color: var(--ink-3);
+  font-size: 14px;
+}
+.drop-actions {
+  display: flex;
+  gap: 8px;
+}
+.batch-opts {
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.opt {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.opt-switch {
+  padding-bottom: 8px;
+}
+.switch small,
+.settings small {
+  display: block;
+  font-size: 12.5px;
+  color: var(--ink-3);
+  font-weight: 400;
+}
+.batch-go {
+  margin-left: auto;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.picked {
+  font-size: 13.5px;
+  color: var(--ink-3);
+}
+.batch-result {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.batch-sum {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  flex-wrap: wrap;
+}
+.batch-sum > div {
+  display: flex;
+  flex-direction: column;
+}
+.batch-sum strong {
+  font-size: 24px;
+  line-height: 1.2;
+}
+.sum-sub {
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+.batch-sum .btn {
+  margin-left: auto;
+  text-decoration: none;
+}
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.results {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.results th {
+  position: sticky;
+  top: 0;
+  background: var(--paper-2);
+  text-align: left;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-3);
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.results td {
+  padding: 10px;
+  border-bottom: 1px solid #edf1f6;
+  vertical-align: top;
+}
+.results tr:last-child td {
+  border-bottom: 0;
+}
+.results .c-n {
+  width: 36px;
+  color: var(--ink-3);
+}
+.results .c-ms {
+  text-align: right;
+  white-space: nowrap;
+  width: 92px;
+}
+.results th.c-ms {
+  text-align: right;
+}
+.c-file span {
+  display: block;
+  font-weight: 600;
+  word-break: break-all;
+  max-width: 180px;
+}
+.c-file small {
+  color: var(--ink-3);
+  font-weight: 600;
+  font-size: 12px;
+}
+.row-running {
+  background: var(--cobalt-mist);
+}
+.cell-bad {
+  color: var(--red-ink);
+  font-weight: 600;
+}
+.cell-warn {
+  color: var(--amber-ink);
+  font-weight: 600;
+  font-size: 12.5px;
+}
+.muted {
+  color: var(--ink-3);
+}
+.small {
+  font-size: 12.5px;
+}
+
+/* ------------------------------------------------------------ Hội thoại */
+.conv {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.conv-bar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 14px 28px;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+.conv-bar.is-live {
+  background: linear-gradient(90deg, #fff5f5, var(--paper) 60%);
+}
+.conv-status {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex: 1;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.conv-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 700;
+  color: var(--coral-deep);
+  font-size: 16px;
+}
+.conv-clock {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+.conv-count {
+  color: var(--ink-2);
+  font-weight: 600;
+}
+.conv-idle {
+  color: var(--ink-2);
+  font-size: 15.5px;
+  max-width: 70ch;
+}
+.btn-rec {
+  background: var(--coral);
+  color: #fff;
+  box-shadow: var(--shadow-rec);
+}
+.btn-rec:hover:not(:disabled) {
+  background: var(--coral-deep);
+}
+.btn-stop kbd {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #fff;
+}
+
+.conv-feed {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 18px 28px 28px;
+  scroll-behavior: smooth;
+}
+.conv-list {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 1100px;
+}
+.conv-card {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-1);
+  overflow: hidden;
+  /* A long session keeps hundreds of cards: the ones scrolled out of view are not laid out
+     or painted (they keep their last measured height; 134px, a two-line card, before that). */
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 134px;
+}
+/* Only a card that arrives while the feed is open slides in (Conversation.tsx). One class,
+   so .turn-flash (clinical.css, later in the cascade) still replaces it when a turn is shown. */
+.is-arriving {
+  animation: card-in 0.38s var(--ease-out);
+}
+@keyframes card-in {
+  from {
+    opacity: 0.4;
+    transform: translateY(8px);
+  }
+}
+.stub {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2px;
+  padding: 16px 6px;
+  background: var(--paper-2);
+  border-right: 2px dashed var(--line);
+}
+.stub-n {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--ink-2);
+  line-height: 1;
+}
+.stub-t {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.from-en .stub {
+  background: var(--cobalt-mist);
+}
+.conv-body {
+  padding: 12px 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.conv-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 12.5px;
+}
+.lang-tag {
+  font-weight: 700;
+  color: var(--ink-3);
+}
+.conv-ms {
+  margin-left: auto;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+/* Source and translation are read by two people at once: the source line is almost as large
+   as the translation and just as dark; weight and the language tag tell them apart. */
+.conv-src {
+  font-size: 26px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.32;
+}
+.conv-tgt {
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.28;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.conv-advisory {
+  border-color: #f2c46d;
+}
+.conv-advisory .conv-body {
+  gap: 6px;
+}
+.conv-blocked-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.conv-err {
+  color: var(--red-ink);
+  font-weight: 600;
+}
+.conv-pending {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 11px 18px;
+  margin-left: 76px;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.6);
+  font-size: 15px;
+}
+.pending-phase {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--cobalt);
+  white-space: nowrap;
+}
+.pending-src {
+  color: var(--ink-2);
+  font-size: 20px;
+}
+.conv-empty {
+  max-width: 560px;
+  margin: 8vh auto 0;
+  text-align: center;
+  color: var(--ink-2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.conv-empty strong {
+  font-size: 20px;
+  color: var(--ink);
+}
+
+/* Hội thoại before the first sentence: who speaks what, three steps, one example card. */
+.conv-intro {
+  max-width: 820px;
+  margin: 6vh auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.conv-seats {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: 14px;
+}
+.seat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 18px 22px;
+  border-radius: var(--radius-l);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-1);
+}
+.seat-a {
+  border-top: 4px solid var(--cobalt);
+}
+.seat-b {
+  border-top: 4px solid var(--coral);
+}
+.seat-role {
+  font-size: 14px;
+  color: var(--ink-3);
+}
+.seat b {
+  font-size: clamp(24px, 2.6vw, 32px);
+  line-height: 1.15;
+  color: var(--ink);
+}
+.seat small {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.seat-link {
+  align-self: center;
+  color: var(--cobalt);
+}
+.conv-tips {
+  margin: 0;
+  font-size: 16px;
+  text-align: center;
+  color: var(--ink-2);
+}
+
+/* Hội thoại listening, no sentence yet: a mic ring that follows the input level (--lv 0..1). */
+.conv-listen {
+  max-width: 620px;
+  margin: 7vh auto 0;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink-2);
+}
+.conv-listen strong {
+  font-size: 24px;
+  color: var(--ink);
+}
+.conv-listen p {
+  margin: 0;
+  font-size: 16px;
+}
+.listen-orb {
+  --lv: 0;
+  position: relative;
+  width: 150px;
+  height: 150px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 6px;
+}
+.listen-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--coral-tint);
+  transform: scale(calc(0.72 + var(--lv) * 0.36));
+  transition: transform 90ms linear;
+  animation: listen-breathe 2.4s ease-in-out infinite;
+}
+.listen-core {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: var(--coral);
+  box-shadow: var(--shadow-rec);
+}
+.conv-listen.is-hearing .listen-ring {
+  background: color-mix(in srgb, var(--coral) 32%, transparent);
+}
+@keyframes listen-breathe {
+  0%,
+  100% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .listen-ring {
+    animation: none;
+    transition: none;
+  }
+}
+@media (max-width: 760px) {
+  .conv-seats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .seat-link {
+    justify-self: center;
+    transform: rotate(90deg);
+  }
+}
+.conv-jump {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: var(--shadow-2);
+}
+
+@media (max-width: 1280px) {
+  .single {
+    grid-template-columns: minmax(0, 1fr) 280px;
+  }
+  .tgt-text {
+    font-size: 32px;
+  }
+  .source-input {
+    font-size: 27px;
+  }
+}
+@media (max-height: 800px) {
+  .tgt-text {
+    font-size: 32px;
+  }
+  .target-card {
+    min-height: 180px;
+  }
+  .rec {
+    width: 84px;
+    height: 84px;
+  }
+  .source-input {
+    font-size: 27px;
+    min-height: 56px;
+  }
+  .dock {
+    padding-top: 6px;
+  }
+  .conv-tgt {
+    font-size: 27px;
+  }
+  .conv-src {
+    font-size: 23px;
+  }
+}
+
+/* Speak button sits beside the sentence it produces. */
+.turn > * {
+  flex-shrink: 0;
+}
+.source-row {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+.source-row .dock {
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 6px;
+  border-radius: var(--radius-l);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-1);
+  text-align: center;
+}
+.source-row .dock-text {
+  align-items: center;
+  gap: 2px;
+  font-size: 12.5px;
+}
+.source-row .dock-title {
+  font-size: 15px;
+}
+.source-row .dock-limit {
+  font-size: 12px;
+}
+.c-file span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 190px;
+  word-break: normal;
+}
+
+/* Đoạn dài: its own screen (screens/LongForm.tsx) fills this slot. */
+.longform-slot {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.longform-pending {
+  padding: 0 28px;
+}
+
+.session-list {
+  border-bottom-left-radius: var(--radius-l);
+  border-bottom-right-radius: var(--radius-l);
+}
+
+
+.subtabs button {
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------ smaller screens */
+/* Narrow window or tablet in portrait: the turns list goes under the current turn.
+   (A large tablet stands up to ~1100 px wide, so portrait counts on its own.) */
+@media (max-width: 900px), (orientation: portrait) and (max-width: 1200px) {
+  .single {
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    gap: 16px;
+  }
+  .turn {
+    flex: none;
+    overflow: visible;
+    padding-bottom: 0;
+  }
+  .session {
+    flex: none;
+  }
+  .session-list {
+    overflow: visible;
+  }
+}
+
+/* Short window (laptop with a dock, phone or tablet in landscape): tighter everywhere. */
+@media (max-height: 620px) {
+  .tx-head {
+    padding: 6px 18px;
+    gap: 10px;
+  }
+  .tx-body {
+    padding-top: 6px;
+  }
+  .subtabs {
+    margin-bottom: 8px;
+  }
+  .subtabs button {
+    padding: 6px 12px 7px;
+  }
+  .turn {
+    gap: 8px;
+  }
+  .source-row {
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 10px;
+  }
+  .source-row .dock {
+    padding: 6px 4px;
+    gap: 4px;
+  }
+  .rec {
+    width: 60px;
+    height: 60px;
+  }
+  .source-input {
+    font-size: 22px;
+    min-height: 40px;
+    max-height: 96px;
+  }
+  .source-input::placeholder {
+    font-size: 15px;
+  }
+  .tgt-text {
+    font-size: 24px;
+  }
+  .target-card {
+    min-height: 110px;
+    padding: 10px 16px;
+    gap: 6px;
+  }
+  .conv-bar {
+    padding: 8px 20px;
+  }
+  .conv-clock {
+    font-size: 24px;
+  }
+  .conv-tgt {
+    font-size: 22px;
+  }
+  .conv-src {
+    font-size: 18px;
+  }
+}
+
+/* Phone in portrait: one column, icon-only tools, mic beside the sentence. */
+@media (max-width: 700px) {
+  .tx-head {
+    padding: 8px 12px;
+    gap: 8px 10px;
+  }
+  .tx-head .segmented {
+    width: 100%;
+  }
+  .tx-head .segmented button {
+    flex: 1;
+    justify-content: center;
+    padding-inline: 6px;
+    white-space: nowrap;
+  }
+  .pair-readout {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .pair-readout strong {
+    font-size: 14.5px;
+  }
+  .tx-tools .btn {
+    padding: 0 10px;
+  }
+  .tx-tools .btn-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .tx-body {
+    padding: 8px 12px 0;
+  }
+  .subtabs {
+    margin-bottom: 10px;
+  }
+  .subtabs button {
+    padding: 8px 10px 9px;
+    font-size: 14px;
+  }
+  .direction {
+    font-size: 15px;
+  }
+  .source-row {
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 10px;
+  }
+  .source-row .dock {
+    padding: 8px 4px;
+  }
+  .source-row .dock-text > span {
+    display: none;
+  }
+  .rec {
+    width: 60px;
+    height: 60px;
+  }
+  .source-card {
+    padding: 10px 12px;
+  }
+  .source-input {
+    font-size: 21px;
+    min-height: 44px;
+  }
+  .source-input::placeholder {
+    font-size: 15px;
+  }
+  .target-card {
+    min-height: 130px;
+    padding: 12px 14px;
+  }
+  .tgt-text {
+    font-size: 24px;
+  }
+  .conv-bar {
+    flex-wrap: wrap;
+    padding: 10px 12px 0;
+    gap: 8px 10px;
+  }
+  .conv-status {
+    gap: 10px;
+  }
+  .conv-idle {
+    font-size: 14px;
+  }
+  .conv-actions {
+    margin-left: auto;
+  }
+  .conv-feed {
+    padding: 12px 12px 20px;
+  }
+  .conv-clock {
+    font-size: 24px;
+  }
+  .conv-tgt {
+    font-size: 21px;
+  }
+  .conv-src {
+    font-size: 17px;
+  }
+}
+@media (max-width: 700px) {
+  .source-row .dock-title {
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+}
+/* Phone: the inactive tab shows its icon only (room for the row). */
+@media (max-width: 520px) {
+  .subtabs [role="tab"]:not([aria-selected="true"]) .tab-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+@media (max-width: 700px) {
+  .conv-actions {
+    width: 100%;
+    margin-left: 0;
+    gap: 8px;
+  }
+  .conv-actions .btn {
+    flex: 1;
+    justify-content: center;
+    min-height: 46px;
+    padding-inline: 10px;
+    font-size: 15px;
+  }
+}
+/* Short window: header on one line (icon-only tools), no hint lines under the mic. */
+@media (max-height: 620px) {
+  .tx-tools .btn {
+    padding: 0 9px;
+  }
+  .tx-tools .btn-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .pair-readout a {
+    display: none;
+  }
+  .source-row .dock-text > span {
+    display: none;
+  }
+  .conv-idle {
+    font-size: 14px;
+  }
+}
+/* The status text never gets squeezed into a column: Vivi's lane gives way first. */
+.conv-status {
+  min-width: min(260px, 45%);
+}
+@media (max-height: 620px) {
+  .conv-actions .btn-lg {
+    min-height: 42px;
+    padding-inline: 14px;
+    font-size: 15px;
+  }
+}
+/* When the bar is too narrow for text + lane + buttons, the buttons go to their own line. */
+.conv-bar {
+  flex-wrap: wrap;
+}
+.conv-actions {
+  margin-left: auto;
+}
+
+/* ------------------------------------------------------------ the pair, switched in place */
+.pair-pick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.pair-pick-vi {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.pair-pick .segmented button {
+  white-space: nowrap;
+}
+.pair-pick .segmented button:disabled:not([aria-checked="true"]) {
+  opacity: 0.45;
+}
+
+/* Phone: the mic is a plain round button with a small caption (no card around it). */
+@media (max-width: 700px) {
+  .source-row .dock {
+    background: none;
+    border: 0;
+    box-shadow: none;
+    padding: 4px 0;
+    gap: 6px;
+  }
+  .source-row .dock-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-3);
+  }
+  .rec {
+    width: 64px;
+    height: 64px;
+  }
+  .pair-pick {
+    flex: 1 1 auto;
+  }
+  .pair-pick-vi {
+    font-size: 14px;
+  }
+}

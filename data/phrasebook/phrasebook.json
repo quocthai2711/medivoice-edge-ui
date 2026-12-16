@@ -1,0 +1,3659 @@
+{
+  "version": 3,
+  "title_vi": "Sổ tay câu cơ bản tại phòng khám",
+  "notes": "Written by the MediVoice Edge team as a machine-assisted draft; every line needs review by native speakers of Vietnamese, English, Mandarin Chinese and Korean before clinical use. Chinese is in Simplified characters; zh_pinyin uses Hanyu Pinyin with citation (dictionary) tones: tone sandhi is not marked, so 不 is always written bù and 一 is always written yī, and third-tone sandhi is not shown; inherently neutral-tone syllables (particles such as 吗 呢 了 的 得, suffixes such as 子 们 么, and words that are neutral in the dictionary such as 舒服 shūfu, 东西 dōngxi, 谢谢 xièxie, 对不起 duìbuqǐ) carry no tone mark; directional complements keep their full tones (qǐlái, jìnlái); words are grouped in the usual pinyin word division, the first letter of a sentence is capitalised and sentence punctuation is kept. ko_rr uses the Revised Romanization of Korean (2000), applying its pronunciation-based rules within each spaced word (liaison of final consonants before vowels, nasal and liquid assimilation, palatalisation, aspiration with ㅎ) but not tensification, writing 의 as ui; spacing follows the Hangul, only the first letter of a sentence is capitalised and punctuation is kept. Korean staff lines use polite 해요체 with honorific -(으)시- where natural, set phrases use 합니다체, and patient lines use plain polite 해요체. Numbers are written as words in every language. Lessons (\"lessons\") group five to eight phrases per clinic situation for the learning path. Version 3 completes the path: \"units\" list the lessons in learning order from first contact to follow-up, each lesson names its \"unit\" and a \"level\" (1 easiest to 3), every phrase is taught in at least one lesson, and dialogues.json holds short scripted conversations in which every turn is a phrase of this book. Added pinyin conventions: the enumeration comma 、 is written as a comma, ordinals take a hyphen (dì-yī), a syllable beginning with a, o or e inside a word is set off with an apostrophe, names of countries and currencies are capitalised (Yuènándùn), and words the dictionary gives as usually neutral but sometimes toned (知道 zhīdào, 那边 nàbiān) keep their tone mark while position words such as 左边 zuǒbian are neutral. Added Korean conventions: clock hours use native numerals (아홉 시) while minutes, days, ticket numbers and money use Sino-Korean numerals (십 분, 오 일, 칠 번, 이십만 동), and 병원 stands for a clinic as in everyday speech. Times, amounts and numbers in the phrases are examples to practise with. The medical lines are plain phrasebook language for getting through a visit, not clinical advice. Lines still to be checked by a native speaker are listed in \"native_review\".",
+  "languages": {
+    "vi": "Tiếng Việt",
+    "en": "English",
+    "zh": "中文 (普通话)",
+    "ko": "한국어"
+  },
+  "romanization": {
+    "zh": "Hanyu Pinyin",
+    "ko": "Revised Romanization of Korean"
+  },
+  "categories": [
+    {
+      "id": "greetings",
+      "vi": "Chào hỏi",
+      "en": "Greetings"
+    },
+    {
+      "id": "basics",
+      "vi": "Câu ngắn, số & giờ",
+      "en": "Basics, numbers & time"
+    },
+    {
+      "id": "intake",
+      "vi": "Tiếp đón & thủ tục",
+      "en": "Check-in"
+    },
+    {
+      "id": "directions",
+      "vi": "Hỏi đường",
+      "en": "Finding your way"
+    },
+    {
+      "id": "symptoms",
+      "vi": "Triệu chứng",
+      "en": "Symptoms"
+    },
+    {
+      "id": "pain",
+      "vi": "Đau ở đâu",
+      "en": "Where it hurts"
+    },
+    {
+      "id": "time",
+      "vi": "Mức độ & thời gian",
+      "en": "How long, how bad"
+    },
+    {
+      "id": "allergy",
+      "vi": "Dị ứng & tiền sử",
+      "en": "Allergies & history"
+    },
+    {
+      "id": "exam",
+      "vi": "Khám & xét nghiệm",
+      "en": "Examination & tests"
+    },
+    {
+      "id": "medicine",
+      "vi": "Thuốc & liều",
+      "en": "Medicine & dose"
+    },
+    {
+      "id": "payment",
+      "vi": "Thanh toán & bảo hiểm",
+      "en": "Payment & insurance"
+    },
+    {
+      "id": "emergency",
+      "vi": "Khẩn cấp",
+      "en": "Emergency"
+    },
+    {
+      "id": "followup",
+      "vi": "Dặn dò & tái khám",
+      "en": "Advice & follow-up"
+    },
+    {
+      "id": "thanks",
+      "vi": "Cảm ơn & tạm biệt",
+      "en": "Thanks & goodbye"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "greetings-01",
+      "category": "greetings",
+      "speaker": "both",
+      "vi": "Xin chào.",
+      "en": "Hello.",
+      "zh": "你好。",
+      "zh_pinyin": "Nǐ hǎo.",
+      "ko": "안녕하세요.",
+      "ko_rr": "Annyeonghaseyo."
+    },
+    {
+      "id": "greetings-02",
+      "category": "greetings",
+      "speaker": "staff",
+      "vi": "Mời anh chị vào.",
+      "en": "Please come in.",
+      "zh": "请进。",
+      "zh_pinyin": "Qǐng jìn.",
+      "ko": "들어오세요.",
+      "ko_rr": "Deureooseyo."
+    },
+    {
+      "id": "greetings-03",
+      "category": "greetings",
+      "speaker": "staff",
+      "vi": "Mời anh chị ngồi.",
+      "en": "Please have a seat.",
+      "zh": "请坐。",
+      "zh_pinyin": "Qǐng zuò.",
+      "ko": "앉으세요.",
+      "ko_rr": "Anjeuseyo."
+    },
+    {
+      "id": "greetings-04",
+      "category": "greetings",
+      "speaker": "staff",
+      "vi": "Tôi là bác sĩ.",
+      "en": "I am a doctor.",
+      "zh": "我是医生。",
+      "zh_pinyin": "Wǒ shì yīshēng.",
+      "ko": "저는 의사입니다.",
+      "ko_rr": "Jeoneun uisaimnida."
+    },
+    {
+      "id": "greetings-05",
+      "category": "greetings",
+      "speaker": "staff",
+      "vi": "Tôi là y tá.",
+      "en": "I am a nurse.",
+      "zh": "我是护士。",
+      "zh_pinyin": "Wǒ shì hùshi.",
+      "ko": "저는 간호사입니다.",
+      "ko_rr": "Jeoneun ganhosaimnida."
+    },
+    {
+      "id": "greetings-06",
+      "category": "greetings",
+      "speaker": "staff",
+      "vi": "Tôi có thể giúp gì cho anh chị?",
+      "en": "How can I help you?",
+      "zh": "有什么可以帮您的吗？",
+      "zh_pinyin": "Yǒu shénme kěyǐ bāng nín de ma?",
+      "ko": "무엇을 도와드릴까요?",
+      "ko_rr": "Mueoseul dowadeurilkkayo?"
+    },
+    {
+      "id": "greetings-07",
+      "category": "greetings",
+      "speaker": "both",
+      "vi": "Tôi không hiểu.",
+      "en": "I don't understand.",
+      "zh": "我听不懂。",
+      "zh_pinyin": "Wǒ tīng bù dǒng.",
+      "ko": "무슨 말인지 모르겠어요.",
+      "ko_rr": "Museun marinji moreugesseoyo."
+    },
+    {
+      "id": "greetings-08",
+      "category": "greetings",
+      "speaker": "both",
+      "vi": "Xin nói chậm lại.",
+      "en": "Please speak slowly.",
+      "zh": "请说慢一点。",
+      "zh_pinyin": "Qǐng shuō màn yīdiǎn.",
+      "ko": "천천히 말해 주세요.",
+      "ko_rr": "Cheoncheonhi malhae juseyo."
+    },
+    {
+      "id": "greetings-09",
+      "category": "greetings",
+      "speaker": "both",
+      "vi": "Xin nhắc lại một lần nữa.",
+      "en": "Please say that again.",
+      "zh": "请再说一遍。",
+      "zh_pinyin": "Qǐng zài shuō yī biàn.",
+      "ko": "다시 한 번 말해 주세요.",
+      "ko_rr": "Dasi han beon malhae juseyo."
+    },
+    {
+      "id": "greetings-10",
+      "category": "greetings",
+      "speaker": "staff",
+      "vi": "Có ai đi cùng anh chị không?",
+      "en": "Is anyone here with you?",
+      "zh": "有人陪您来吗？",
+      "zh_pinyin": "Yǒu rén péi nín lái ma?",
+      "ko": "같이 오신 분 있으세요?",
+      "ko_rr": "Gachi osin bun isseuseyo?"
+    },
+    {
+      "id": "greetings-11",
+      "category": "greetings",
+      "speaker": "patient",
+      "vi": "Tôi cần người phiên dịch.",
+      "en": "I need an interpreter.",
+      "zh": "我需要翻译。",
+      "zh_pinyin": "Wǒ xūyào fānyì.",
+      "ko": "통역이 필요해요.",
+      "ko_rr": "Tongyeogi piryohaeyo."
+    },
+    {
+      "id": "greetings-12",
+      "category": "greetings",
+      "speaker": "staff",
+      "vi": "Hôm nay anh chị thấy thế nào?",
+      "en": "How are you feeling today?",
+      "zh": "您今天感觉怎么样？",
+      "zh_pinyin": "Nín jīntiān gǎnjué zěnmeyàng?",
+      "ko": "오늘 몸은 좀 어떠세요?",
+      "ko_rr": "Oneul momeun jom eotteoseyo?"
+    },
+    {
+      "id": "greetings-13",
+      "category": "greetings",
+      "speaker": "both",
+      "vi": "Xin lỗi, cho tôi hỏi.",
+      "en": "Excuse me.",
+      "zh": "请问。",
+      "zh_pinyin": "Qǐngwèn.",
+      "ko": "실례합니다.",
+      "ko_rr": "Sillyehamnida."
+    },
+    {
+      "id": "basics-01",
+      "category": "basics",
+      "speaker": "both",
+      "vi": "Vâng.",
+      "en": "Yes.",
+      "zh": "是的。",
+      "zh_pinyin": "Shì de.",
+      "ko": "네.",
+      "ko_rr": "Ne."
+    },
+    {
+      "id": "basics-02",
+      "category": "basics",
+      "speaker": "both",
+      "vi": "Không.",
+      "en": "No.",
+      "zh": "不是。",
+      "zh_pinyin": "Bù shì.",
+      "ko": "아니요.",
+      "ko_rr": "Aniyo."
+    },
+    {
+      "id": "basics-03",
+      "category": "basics",
+      "speaker": "both",
+      "vi": "Vâng, được ạ.",
+      "en": "Okay.",
+      "zh": "好的。",
+      "zh_pinyin": "Hǎo de.",
+      "ko": "네, 알겠습니다.",
+      "ko_rr": "Ne, algetseumnida."
+    },
+    {
+      "id": "basics-04",
+      "category": "basics",
+      "speaker": "both",
+      "vi": "Tôi hiểu rồi.",
+      "en": "I understand.",
+      "zh": "我明白了。",
+      "zh_pinyin": "Wǒ míngbai le.",
+      "ko": "알겠어요.",
+      "ko_rr": "Algesseoyo."
+    },
+    {
+      "id": "basics-05",
+      "category": "basics",
+      "speaker": "both",
+      "vi": "Tôi không biết.",
+      "en": "I don't know.",
+      "zh": "我不知道。",
+      "zh_pinyin": "Wǒ bù zhīdào.",
+      "ko": "잘 모르겠어요.",
+      "ko_rr": "Jal moreugesseoyo."
+    },
+    {
+      "id": "basics-06",
+      "category": "basics",
+      "speaker": "both",
+      "vi": "Đây ạ.",
+      "en": "Here you are.",
+      "zh": "给您。",
+      "zh_pinyin": "Gěi nín.",
+      "ko": "여기 있어요.",
+      "ko_rr": "Yeogi isseoyo."
+    },
+    {
+      "id": "basics-07",
+      "category": "basics",
+      "speaker": "both",
+      "vi": "Xin viết ra giúp tôi.",
+      "en": "Please write it down.",
+      "zh": "请写下来。",
+      "zh_pinyin": "Qǐng xiě xiàlái.",
+      "ko": "적어 주세요.",
+      "ko_rr": "Jeogeo juseyo."
+    },
+    {
+      "id": "basics-08",
+      "category": "basics",
+      "speaker": "both",
+      "vi": "Một, hai, ba, bốn, năm.",
+      "en": "One, two, three, four, five.",
+      "zh": "一、二、三、四、五。",
+      "zh_pinyin": "Yī, èr, sān, sì, wǔ.",
+      "ko": "일, 이, 삼, 사, 오.",
+      "ko_rr": "Il, i, sam, sa, o."
+    },
+    {
+      "id": "basics-09",
+      "category": "basics",
+      "speaker": "both",
+      "vi": "Sáu, bảy, tám, chín, mười.",
+      "en": "Six, seven, eight, nine, ten.",
+      "zh": "六、七、八、九、十。",
+      "zh_pinyin": "Liù, qī, bā, jiǔ, shí.",
+      "ko": "육, 칠, 팔, 구, 십.",
+      "ko_rr": "Yuk, chil, pal, gu, sip."
+    },
+    {
+      "id": "basics-10",
+      "category": "basics",
+      "speaker": "both",
+      "vi": "Bây giờ là mấy giờ?",
+      "en": "What time is it?",
+      "zh": "现在几点？",
+      "zh_pinyin": "Xiànzài jǐ diǎn?",
+      "ko": "지금 몇 시예요?",
+      "ko_rr": "Jigeum myeot siyeyo?"
+    },
+    {
+      "id": "basics-11",
+      "category": "basics",
+      "speaker": "both",
+      "vi": "Bây giờ là chín giờ.",
+      "en": "It is nine o'clock.",
+      "zh": "现在九点。",
+      "zh_pinyin": "Xiànzài jiǔ diǎn.",
+      "ko": "지금 아홉 시예요.",
+      "ko_rr": "Jigeum ahop siyeyo."
+    },
+    {
+      "id": "basics-12",
+      "category": "basics",
+      "speaker": "patient",
+      "vi": "Mấy giờ phòng khám mở cửa?",
+      "en": "What time does the clinic open?",
+      "zh": "诊所几点开门？",
+      "zh_pinyin": "Zhěnsuǒ jǐ diǎn kāimén?",
+      "ko": "병원은 몇 시에 열어요?",
+      "ko_rr": "Byeongwoneun myeot sie yeoreoyo?"
+    },
+    {
+      "id": "basics-13",
+      "category": "basics",
+      "speaker": "staff",
+      "vi": "Phòng khám mở cửa lúc tám giờ sáng.",
+      "en": "The clinic opens at eight in the morning.",
+      "zh": "诊所早上八点开门。",
+      "zh_pinyin": "Zhěnsuǒ zǎoshang bā diǎn kāimén.",
+      "ko": "병원은 아침 여덟 시에 열어요.",
+      "ko_rr": "Byeongwoneun achim yeodeol sie yeoreoyo."
+    },
+    {
+      "id": "basics-14",
+      "category": "basics",
+      "speaker": "both",
+      "vi": "Hôm nay là thứ hai.",
+      "en": "Today is Monday.",
+      "zh": "今天星期一。",
+      "zh_pinyin": "Jīntiān xīngqīyī.",
+      "ko": "오늘은 월요일이에요.",
+      "ko_rr": "Oneureun woryoirieyo."
+    },
+    {
+      "id": "intake-01",
+      "category": "intake",
+      "speaker": "staff",
+      "vi": "Anh chị tên là gì?",
+      "en": "What is your name?",
+      "zh": "您叫什么名字？",
+      "zh_pinyin": "Nín jiào shénme míngzi?",
+      "ko": "성함이 어떻게 되세요?",
+      "ko_rr": "Seonghami eotteoke doeseyo?"
+    },
+    {
+      "id": "intake-02",
+      "category": "intake",
+      "speaker": "staff",
+      "vi": "Anh chị bao nhiêu tuổi?",
+      "en": "How old are you?",
+      "zh": "您今年多大了？",
+      "zh_pinyin": "Nín jīnnián duō dà le?",
+      "ko": "나이가 어떻게 되세요?",
+      "ko_rr": "Naiga eotteoke doeseyo?"
+    },
+    {
+      "id": "intake-03",
+      "category": "intake",
+      "speaker": "staff",
+      "vi": "Anh chị sinh ngày tháng năm nào?",
+      "en": "What is your date of birth?",
+      "zh": "请说一下您的出生日期。",
+      "zh_pinyin": "Qǐng shuō yīxià nín de chūshēng rìqī.",
+      "ko": "생년월일이 어떻게 되세요?",
+      "ko_rr": "Saengnyeonworiri eotteoke doeseyo?"
+    },
+    {
+      "id": "intake-04",
+      "category": "intake",
+      "speaker": "staff",
+      "vi": "Anh chị có thẻ bảo hiểm y tế không?",
+      "en": "Do you have a health insurance card?",
+      "zh": "您有医保卡吗？",
+      "zh_pinyin": "Nín yǒu yībǎokǎ ma?",
+      "ko": "건강보험증 있으세요?",
+      "ko_rr": "Geongangboheomjeung isseuseyo?"
+    },
+    {
+      "id": "intake-05",
+      "category": "intake",
+      "speaker": "staff",
+      "vi": "Hôm nay anh chị thấy khó chịu ở đâu?",
+      "en": "What is bothering you today?",
+      "zh": "您今天哪里不舒服？",
+      "zh_pinyin": "Nín jīntiān nǎlǐ bù shūfu?",
+      "ko": "오늘 어디가 불편하세요?",
+      "ko_rr": "Oneul eodiga bulpyeonhaseyo?"
+    },
+    {
+      "id": "intake-06",
+      "category": "intake",
+      "speaker": "staff",
+      "vi": "Anh chị đã đến đây khám lần nào chưa?",
+      "en": "Have you been here before?",
+      "zh": "您以前来过这里吗？",
+      "zh_pinyin": "Nín yǐqián láiguo zhèlǐ ma?",
+      "ko": "전에 여기 오신 적 있으세요?",
+      "ko_rr": "Jeone yeogi osin jeok isseuseyo?"
+    },
+    {
+      "id": "intake-07",
+      "category": "intake",
+      "speaker": "staff",
+      "vi": "Anh chị điền vào phiếu này nhé.",
+      "en": "Please fill in this form.",
+      "zh": "请填一下这张表。",
+      "zh_pinyin": "Qǐng tián yīxià zhè zhāng biǎo.",
+      "ko": "이 서류를 작성해 주세요.",
+      "ko_rr": "I seoryureul jakseonghae juseyo."
+    },
+    {
+      "id": "intake-08",
+      "category": "intake",
+      "speaker": "staff",
+      "vi": "Anh chị ký tên vào đây.",
+      "en": "Please sign here.",
+      "zh": "请在这里签字。",
+      "zh_pinyin": "Qǐng zài zhèlǐ qiānzì.",
+      "ko": "여기에 서명해 주세요.",
+      "ko_rr": "Yeogie seomyeonghae juseyo."
+    },
+    {
+      "id": "intake-09",
+      "category": "intake",
+      "speaker": "staff",
+      "vi": "Anh chị ngồi chờ một chút nhé.",
+      "en": "Please wait a moment.",
+      "zh": "请稍等一下。",
+      "zh_pinyin": "Qǐng shāo děng yīxià.",
+      "ko": "잠시만 기다려 주세요.",
+      "ko_rr": "Jamsiman gidaryeo juseyo."
+    },
+    {
+      "id": "intake-10",
+      "category": "intake",
+      "speaker": "staff",
+      "vi": "Khi nào gọi tên thì anh chị vào.",
+      "en": "Please come in when your name is called.",
+      "zh": "叫到您的名字时请进来。",
+      "zh_pinyin": "Jiào dào nín de míngzi shí qǐng jìnlái.",
+      "ko": "성함을 부르면 들어오세요.",
+      "ko_rr": "Seonghameul bureumyeon deureooseyo."
+    },
+    {
+      "id": "intake-11",
+      "category": "intake",
+      "speaker": "staff",
+      "vi": "Mời anh chị sang phòng số ba.",
+      "en": "Please go to room three.",
+      "zh": "请到三号诊室。",
+      "zh_pinyin": "Qǐng dào sān hào zhěnshì.",
+      "ko": "삼 번 진료실로 가세요.",
+      "ko_rr": "Sam beon jillyosillo gaseyo."
+    },
+    {
+      "id": "intake-12",
+      "category": "intake",
+      "speaker": "patient",
+      "vi": "Tôi có hẹn khám.",
+      "en": "I have an appointment.",
+      "zh": "我有预约。",
+      "zh_pinyin": "Wǒ yǒu yùyuē.",
+      "ko": "예약했어요.",
+      "ko_rr": "Yeyakaesseoyo."
+    },
+    {
+      "id": "intake-13",
+      "category": "intake",
+      "speaker": "patient",
+      "vi": "Tôi phải chờ bao lâu?",
+      "en": "How long do I have to wait?",
+      "zh": "我要等多久？",
+      "zh_pinyin": "Wǒ yào děng duōjiǔ?",
+      "ko": "얼마나 기다려야 해요?",
+      "ko_rr": "Eolmana gidaryeoya haeyo?"
+    },
+    {
+      "id": "intake-14",
+      "category": "intake",
+      "speaker": "patient",
+      "vi": "Tôi muốn đăng ký khám bệnh.",
+      "en": "I would like to register to see a doctor.",
+      "zh": "我想挂号。",
+      "zh_pinyin": "Wǒ xiǎng guàhào.",
+      "ko": "진료 접수하러 왔어요.",
+      "ko_rr": "Jillyo jeopsuhareo wasseoyo."
+    },
+    {
+      "id": "intake-15",
+      "category": "intake",
+      "speaker": "patient",
+      "vi": "Đây là lần đầu tôi đến đây.",
+      "en": "This is my first time here.",
+      "zh": "我是第一次来。",
+      "zh_pinyin": "Wǒ shì dì-yī cì lái.",
+      "ko": "여기는 처음 왔어요.",
+      "ko_rr": "Yeogineun cheoeum wasseoyo."
+    },
+    {
+      "id": "intake-16",
+      "category": "intake",
+      "speaker": "staff",
+      "vi": "Cho tôi xem hộ chiếu của anh chị.",
+      "en": "Please show me your passport.",
+      "zh": "请给我看一下您的护照。",
+      "zh_pinyin": "Qǐng gěi wǒ kàn yīxià nín de hùzhào.",
+      "ko": "여권을 보여 주세요.",
+      "ko_rr": "Yeogwoneul boyeo juseyo."
+    },
+    {
+      "id": "intake-17",
+      "category": "intake",
+      "speaker": "patient",
+      "vi": "Đây là hộ chiếu của tôi.",
+      "en": "Here is my passport.",
+      "zh": "这是我的护照。",
+      "zh_pinyin": "Zhè shì wǒ de hùzhào.",
+      "ko": "제 여권 여기 있어요.",
+      "ko_rr": "Je yeogwon yeogi isseoyo."
+    },
+    {
+      "id": "intake-18",
+      "category": "intake",
+      "speaker": "patient",
+      "vi": "Đây là thẻ bảo hiểm của tôi.",
+      "en": "Here is my insurance card.",
+      "zh": "这是我的医保卡。",
+      "zh_pinyin": "Zhè shì wǒ de yībǎokǎ.",
+      "ko": "제 건강보험증 여기 있어요.",
+      "ko_rr": "Je geongangboheomjeung yeogi isseoyo."
+    },
+    {
+      "id": "intake-19",
+      "category": "intake",
+      "speaker": "staff",
+      "vi": "Số điện thoại của anh chị là bao nhiêu?",
+      "en": "What is your phone number?",
+      "zh": "您的电话号码是多少？",
+      "zh_pinyin": "Nín de diànhuà hàomǎ shì duōshao?",
+      "ko": "전화번호가 어떻게 되세요?",
+      "ko_rr": "Jeonhwabeonhoga eotteoke doeseyo?"
+    },
+    {
+      "id": "intake-20",
+      "category": "intake",
+      "speaker": "staff",
+      "vi": "Số thứ tự của anh chị là số bảy.",
+      "en": "Your queue number is seven.",
+      "zh": "您的号码是七号。",
+      "zh_pinyin": "Nín de hàomǎ shì qī hào.",
+      "ko": "대기 번호는 칠 번이에요.",
+      "ko_rr": "Daegi beonhoneun chil beonieyo."
+    },
+    {
+      "id": "intake-21",
+      "category": "intake",
+      "speaker": "staff",
+      "vi": "Đến lượt anh chị rồi.",
+      "en": "It is your turn now.",
+      "zh": "轮到您了。",
+      "zh_pinyin": "Lún dào nín le.",
+      "ko": "이제 들어오실 차례예요.",
+      "ko_rr": "Ije deureoosil charyeyeyo."
+    },
+    {
+      "id": "intake-22",
+      "category": "intake",
+      "speaker": "staff",
+      "vi": "Còn khoảng mười phút nữa.",
+      "en": "About ten more minutes.",
+      "zh": "大概还要十分钟。",
+      "zh_pinyin": "Dàgài hái yào shí fēnzhōng.",
+      "ko": "십 분쯤 더 기다리셔야 해요.",
+      "ko_rr": "Sip bunjjeum deo gidarisyeoya haeyo."
+    },
+    {
+      "id": "intake-23",
+      "category": "intake",
+      "speaker": "patient",
+      "vi": "Tôi muốn đặt lịch khám.",
+      "en": "I would like to make an appointment.",
+      "zh": "我想预约。",
+      "zh_pinyin": "Wǒ xiǎng yùyuē.",
+      "ko": "예약하고 싶어요.",
+      "ko_rr": "Yeyakago sipeoyo."
+    },
+    {
+      "id": "directions-01",
+      "category": "directions",
+      "speaker": "patient",
+      "vi": "Nhà vệ sinh ở đâu?",
+      "en": "Where is the restroom?",
+      "zh": "洗手间在哪里？",
+      "zh_pinyin": "Xǐshǒujiān zài nǎlǐ?",
+      "ko": "화장실이 어디예요?",
+      "ko_rr": "Hwajangsiri eodiyeyo?"
+    },
+    {
+      "id": "directions-02",
+      "category": "directions",
+      "speaker": "patient",
+      "vi": "Quầy đăng ký ở đâu?",
+      "en": "Where is the registration desk?",
+      "zh": "挂号处在哪里？",
+      "zh_pinyin": "Guàhàochù zài nǎlǐ?",
+      "ko": "접수처가 어디예요?",
+      "ko_rr": "Jeopsucheoga eodiyeyo?"
+    },
+    {
+      "id": "directions-03",
+      "category": "directions",
+      "speaker": "patient",
+      "vi": "Nhà thuốc ở đâu?",
+      "en": "Where is the pharmacy?",
+      "zh": "药房在哪里？",
+      "zh_pinyin": "Yàofáng zài nǎlǐ?",
+      "ko": "약국이 어디예요?",
+      "ko_rr": "Yakgugi eodiyeyo?"
+    },
+    {
+      "id": "directions-04",
+      "category": "directions",
+      "speaker": "patient",
+      "vi": "Phòng xét nghiệm ở tầng mấy?",
+      "en": "Which floor is the laboratory on?",
+      "zh": "化验室在几楼？",
+      "zh_pinyin": "Huàyànshì zài jǐ lóu?",
+      "ko": "검사실이 몇 층이에요?",
+      "ko_rr": "Geomsasiri myeot cheungieyo?"
+    },
+    {
+      "id": "directions-05",
+      "category": "directions",
+      "speaker": "staff",
+      "vi": "Ở tầng ba.",
+      "en": "It is on the third floor.",
+      "zh": "在三楼。",
+      "zh_pinyin": "Zài sān lóu.",
+      "ko": "삼 층에 있어요.",
+      "ko_rr": "Sam cheunge isseoyo."
+    },
+    {
+      "id": "directions-06",
+      "category": "directions",
+      "speaker": "staff",
+      "vi": "Anh chị đi thẳng.",
+      "en": "Go straight ahead.",
+      "zh": "请一直往前走。",
+      "zh_pinyin": "Qǐng yīzhí wǎng qián zǒu.",
+      "ko": "앞으로 쭉 가세요.",
+      "ko_rr": "Apeuro jjuk gaseyo."
+    },
+    {
+      "id": "directions-07",
+      "category": "directions",
+      "speaker": "staff",
+      "vi": "Anh chị rẽ trái.",
+      "en": "Turn left.",
+      "zh": "请往左拐。",
+      "zh_pinyin": "Qǐng wǎng zuǒ guǎi.",
+      "ko": "왼쪽으로 가세요.",
+      "ko_rr": "Oenjjogeuro gaseyo."
+    },
+    {
+      "id": "directions-08",
+      "category": "directions",
+      "speaker": "staff",
+      "vi": "Anh chị rẽ phải.",
+      "en": "Turn right.",
+      "zh": "请往右拐。",
+      "zh_pinyin": "Qǐng wǎng yòu guǎi.",
+      "ko": "오른쪽으로 가세요.",
+      "ko_rr": "Oreunjjogeuro gaseyo."
+    },
+    {
+      "id": "directions-09",
+      "category": "directions",
+      "speaker": "staff",
+      "vi": "Ở ngay đằng kia.",
+      "en": "It is right over there.",
+      "zh": "就在那边。",
+      "zh_pinyin": "Jiù zài nàbiān.",
+      "ko": "바로 저기예요.",
+      "ko_rr": "Baro jeogiyeyo."
+    },
+    {
+      "id": "directions-10",
+      "category": "directions",
+      "speaker": "staff",
+      "vi": "Mời anh chị đi theo tôi.",
+      "en": "Please follow me.",
+      "zh": "请跟我来。",
+      "zh_pinyin": "Qǐng gēn wǒ lái.",
+      "ko": "저를 따라오세요.",
+      "ko_rr": "Jeoreul ttaraoseyo."
+    },
+    {
+      "id": "symptoms-01",
+      "category": "symptoms",
+      "speaker": "patient",
+      "vi": "Tôi bị sốt.",
+      "en": "I have a fever.",
+      "zh": "我发烧了。",
+      "zh_pinyin": "Wǒ fāshāo le.",
+      "ko": "열이 나요.",
+      "ko_rr": "Yeori nayo."
+    },
+    {
+      "id": "symptoms-02",
+      "category": "symptoms",
+      "speaker": "patient",
+      "vi": "Tôi bị ho.",
+      "en": "I have a cough.",
+      "zh": "我咳嗽。",
+      "zh_pinyin": "Wǒ késou.",
+      "ko": "기침이 나요.",
+      "ko_rr": "Gichimi nayo."
+    },
+    {
+      "id": "symptoms-03",
+      "category": "symptoms",
+      "speaker": "patient",
+      "vi": "Tôi bị sổ mũi.",
+      "en": "I have a runny nose.",
+      "zh": "我流鼻涕。",
+      "zh_pinyin": "Wǒ liú bítì.",
+      "ko": "콧물이 나요.",
+      "ko_rr": "Konmuri nayo."
+    },
+    {
+      "id": "symptoms-04",
+      "category": "symptoms",
+      "speaker": "patient",
+      "vi": "Tôi buồn nôn.",
+      "en": "I feel nauseous.",
+      "zh": "我想吐。",
+      "zh_pinyin": "Wǒ xiǎng tù.",
+      "ko": "속이 메스꺼워요.",
+      "ko_rr": "Sogi meseukkeowoyo."
+    },
+    {
+      "id": "symptoms-05",
+      "category": "symptoms",
+      "speaker": "patient",
+      "vi": "Tôi bị nôn mấy lần rồi.",
+      "en": "I have vomited several times.",
+      "zh": "我吐了好几次。",
+      "zh_pinyin": "Wǒ tù le hǎo jǐ cì.",
+      "ko": "여러 번 토했어요.",
+      "ko_rr": "Yeoreo beon tohaesseoyo."
+    },
+    {
+      "id": "symptoms-06",
+      "category": "symptoms",
+      "speaker": "patient",
+      "vi": "Tôi bị tiêu chảy.",
+      "en": "I have diarrhea.",
+      "zh": "我拉肚子。",
+      "zh_pinyin": "Wǒ lā dùzi.",
+      "ko": "설사를 해요.",
+      "ko_rr": "Seolsareul haeyo."
+    },
+    {
+      "id": "symptoms-07",
+      "category": "symptoms",
+      "speaker": "patient",
+      "vi": "Tôi bị táo bón.",
+      "en": "I am constipated.",
+      "zh": "我便秘。",
+      "zh_pinyin": "Wǒ biànmì.",
+      "ko": "변비가 있어요.",
+      "ko_rr": "Byeonbiga isseoyo."
+    },
+    {
+      "id": "symptoms-08",
+      "category": "symptoms",
+      "speaker": "patient",
+      "vi": "Tôi bị chóng mặt.",
+      "en": "I feel dizzy.",
+      "zh": "我头晕。",
+      "zh_pinyin": "Wǒ tóuyūn.",
+      "ko": "어지러워요.",
+      "ko_rr": "Eojireowoyo."
+    },
+    {
+      "id": "symptoms-09",
+      "category": "symptoms",
+      "speaker": "patient",
+      "vi": "Tôi bị khó thở.",
+      "en": "I am short of breath.",
+      "zh": "我呼吸困难。",
+      "zh_pinyin": "Wǒ hūxī kùnnan.",
+      "ko": "숨이 차요.",
+      "ko_rr": "Sumi chayo."
+    },
+    {
+      "id": "symptoms-10",
+      "category": "symptoms",
+      "speaker": "patient",
+      "vi": "Tôi bị nổi mẩn trên người.",
+      "en": "I have a rash.",
+      "zh": "我身上起疹子了。",
+      "zh_pinyin": "Wǒ shēnshang qǐ zhěnzi le.",
+      "ko": "몸에 발진이 났어요.",
+      "ko_rr": "Mome baljini nasseoyo."
+    },
+    {
+      "id": "symptoms-11",
+      "category": "symptoms",
+      "speaker": "patient",
+      "vi": "Tôi không ngủ được.",
+      "en": "I can't sleep.",
+      "zh": "我睡不着。",
+      "zh_pinyin": "Wǒ shuì bù zháo.",
+      "ko": "잠을 못 자요.",
+      "ko_rr": "Jameul mot jayo."
+    },
+    {
+      "id": "symptoms-12",
+      "category": "symptoms",
+      "speaker": "patient",
+      "vi": "Tôi thấy mệt lắm.",
+      "en": "I feel very tired.",
+      "zh": "我觉得很累。",
+      "zh_pinyin": "Wǒ juéde hěn lèi.",
+      "ko": "너무 피곤해요.",
+      "ko_rr": "Neomu pigonhaeyo."
+    },
+    {
+      "id": "symptoms-13",
+      "category": "symptoms",
+      "speaker": "patient",
+      "vi": "Tôi ăn không ngon miệng.",
+      "en": "I have no appetite.",
+      "zh": "我没有胃口。",
+      "zh_pinyin": "Wǒ méiyǒu wèikǒu.",
+      "ko": "입맛이 없어요.",
+      "ko_rr": "Immasi eopseoyo."
+    },
+    {
+      "id": "symptoms-14",
+      "category": "symptoms",
+      "speaker": "patient",
+      "vi": "Tôi bị cảm.",
+      "en": "I have a cold.",
+      "zh": "我感冒了。",
+      "zh_pinyin": "Wǒ gǎnmào le.",
+      "ko": "감기에 걸렸어요.",
+      "ko_rr": "Gamgie geollyeosseoyo."
+    },
+    {
+      "id": "symptoms-15",
+      "category": "symptoms",
+      "speaker": "staff",
+      "vi": "Anh chị có bị sốt không?",
+      "en": "Do you have a fever?",
+      "zh": "您发烧吗？",
+      "zh_pinyin": "Nín fāshāo ma?",
+      "ko": "열이 있으세요?",
+      "ko_rr": "Yeori isseuseyo?"
+    },
+    {
+      "id": "symptoms-16",
+      "category": "symptoms",
+      "speaker": "staff",
+      "vi": "Anh chị có ho không?",
+      "en": "Do you have a cough?",
+      "zh": "您咳嗽吗？",
+      "zh_pinyin": "Nín késou ma?",
+      "ko": "기침을 하세요?",
+      "ko_rr": "Gichimeul haseyo?"
+    },
+    {
+      "id": "symptoms-17",
+      "category": "symptoms",
+      "speaker": "staff",
+      "vi": "Anh chị còn triệu chứng nào khác không?",
+      "en": "Do you have any other symptoms?",
+      "zh": "您还有别的症状吗？",
+      "zh_pinyin": "Nín hái yǒu bié de zhèngzhuàng ma?",
+      "ko": "다른 증상도 있으세요?",
+      "ko_rr": "Dareun jeungsangdo isseuseyo?"
+    },
+    {
+      "id": "symptoms-18",
+      "category": "symptoms",
+      "speaker": "patient",
+      "vi": "Tôi không sốt.",
+      "en": "I don't have a fever.",
+      "zh": "我没有发烧。",
+      "zh_pinyin": "Wǒ méiyǒu fāshāo.",
+      "ko": "열은 없어요.",
+      "ko_rr": "Yeoreun eopseoyo."
+    },
+    {
+      "id": "pain-01",
+      "category": "pain",
+      "speaker": "staff",
+      "vi": "Anh chị đau ở đâu?",
+      "en": "Where does it hurt?",
+      "zh": "您哪里疼？",
+      "zh_pinyin": "Nín nǎlǐ téng?",
+      "ko": "어디가 아프세요?",
+      "ko_rr": "Eodiga apeuseyo?"
+    },
+    {
+      "id": "pain-02",
+      "category": "pain",
+      "speaker": "staff",
+      "vi": "Anh chị chỉ cho tôi chỗ đau.",
+      "en": "Show me where it hurts.",
+      "zh": "请指给我看哪里疼。",
+      "zh_pinyin": "Qǐng zhǐ gěi wǒ kàn nǎlǐ téng.",
+      "ko": "아픈 곳을 가리켜 주세요.",
+      "ko_rr": "Apeun goseul garikyeo juseyo."
+    },
+    {
+      "id": "pain-03",
+      "category": "pain",
+      "speaker": "patient",
+      "vi": "Đau ở đây.",
+      "en": "It hurts here.",
+      "zh": "这里疼。",
+      "zh_pinyin": "Zhèlǐ téng.",
+      "ko": "여기가 아파요.",
+      "ko_rr": "Yeogiga apayo."
+    },
+    {
+      "id": "pain-04",
+      "category": "pain",
+      "speaker": "patient",
+      "vi": "Tôi bị đau đầu.",
+      "en": "I have a headache.",
+      "zh": "我头疼。",
+      "zh_pinyin": "Wǒ tóuténg.",
+      "ko": "머리가 아파요.",
+      "ko_rr": "Meoriga apayo."
+    },
+    {
+      "id": "pain-05",
+      "category": "pain",
+      "speaker": "patient",
+      "vi": "Tôi bị đau ngực.",
+      "en": "I have chest pain.",
+      "zh": "我胸口疼。",
+      "zh_pinyin": "Wǒ xiōngkǒu téng.",
+      "ko": "가슴이 아파요.",
+      "ko_rr": "Gaseumi apayo."
+    },
+    {
+      "id": "pain-06",
+      "category": "pain",
+      "speaker": "patient",
+      "vi": "Tôi bị đau bụng.",
+      "en": "I have a stomachache.",
+      "zh": "我肚子疼。",
+      "zh_pinyin": "Wǒ dùzi téng.",
+      "ko": "배가 아파요.",
+      "ko_rr": "Baega apayo."
+    },
+    {
+      "id": "pain-07",
+      "category": "pain",
+      "speaker": "patient",
+      "vi": "Tôi bị đau lưng.",
+      "en": "My back hurts.",
+      "zh": "我腰疼。",
+      "zh_pinyin": "Wǒ yāoténg.",
+      "ko": "허리가 아파요.",
+      "ko_rr": "Heoriga apayo."
+    },
+    {
+      "id": "pain-08",
+      "category": "pain",
+      "speaker": "patient",
+      "vi": "Tôi bị đau họng.",
+      "en": "I have a sore throat.",
+      "zh": "我嗓子疼。",
+      "zh_pinyin": "Wǒ sǎngzi téng.",
+      "ko": "목이 아파요.",
+      "ko_rr": "Mogi apayo."
+    },
+    {
+      "id": "pain-09",
+      "category": "pain",
+      "speaker": "patient",
+      "vi": "Tôi bị đau răng.",
+      "en": "I have a toothache.",
+      "zh": "我牙疼。",
+      "zh_pinyin": "Wǒ yáténg.",
+      "ko": "이가 아파요.",
+      "ko_rr": "Iga apayo."
+    },
+    {
+      "id": "pain-10",
+      "category": "pain",
+      "speaker": "patient",
+      "vi": "Tôi bị đau tai.",
+      "en": "My ear hurts.",
+      "zh": "我耳朵疼。",
+      "zh_pinyin": "Wǒ ěrduo téng.",
+      "ko": "귀가 아파요.",
+      "ko_rr": "Gwiga apayo."
+    },
+    {
+      "id": "pain-11",
+      "category": "pain",
+      "speaker": "patient",
+      "vi": "Tôi bị đau chân.",
+      "en": "My leg hurts.",
+      "zh": "我腿疼。",
+      "zh_pinyin": "Wǒ tuǐ téng.",
+      "ko": "다리가 아파요.",
+      "ko_rr": "Dariga apayo."
+    },
+    {
+      "id": "pain-12",
+      "category": "pain",
+      "speaker": "staff",
+      "vi": "Từ một đến mười, anh chị đau mức mấy?",
+      "en": "On a scale of one to ten, how bad is the pain?",
+      "zh": "从一到十，您的疼痛有几分？",
+      "zh_pinyin": "Cóng yī dào shí, nín de téngtòng yǒu jǐ fēn?",
+      "ko": "일부터 십까지 중에 몇 점 정도 아프세요?",
+      "ko_rr": "Ilbuteo sipkkaji junge myeot jeom jeongdo apeuseyo?"
+    },
+    {
+      "id": "pain-13",
+      "category": "pain",
+      "speaker": "staff",
+      "vi": "Đau nhói hay đau âm ỉ?",
+      "en": "Is it a sharp pain or a dull pain?",
+      "zh": "是刺痛还是闷痛？",
+      "zh_pinyin": "Shì cìtòng háishi mèntòng?",
+      "ko": "찌르듯이 아프세요, 아니면 묵직하게 아프세요?",
+      "ko_rr": "Jjireudeusi apeuseyo, animyeon mukjikage apeuseyo?"
+    },
+    {
+      "id": "pain-14",
+      "category": "pain",
+      "speaker": "patient",
+      "vi": "Đau ở bên trái.",
+      "en": "It hurts on the left side.",
+      "zh": "左边疼。",
+      "zh_pinyin": "Zuǒbian téng.",
+      "ko": "왼쪽이 아파요.",
+      "ko_rr": "Oenjjogi apayo."
+    },
+    {
+      "id": "pain-15",
+      "category": "pain",
+      "speaker": "patient",
+      "vi": "Đau ở bên phải.",
+      "en": "It hurts on the right side.",
+      "zh": "右边疼。",
+      "zh_pinyin": "Yòubian téng.",
+      "ko": "오른쪽이 아파요.",
+      "ko_rr": "Oreunjjogi apayo."
+    },
+    {
+      "id": "pain-16",
+      "category": "pain",
+      "speaker": "patient",
+      "vi": "Khoảng mức bảy.",
+      "en": "About a seven.",
+      "zh": "大概七分。",
+      "zh_pinyin": "Dàgài qī fēn.",
+      "ko": "칠 점 정도예요.",
+      "ko_rr": "Chil jeom jeongdoyeyo."
+    },
+    {
+      "id": "pain-17",
+      "category": "pain",
+      "speaker": "patient",
+      "vi": "Đau nhói.",
+      "en": "It is a sharp pain.",
+      "zh": "是刺痛。",
+      "zh_pinyin": "Shì cìtòng.",
+      "ko": "찌르듯이 아파요.",
+      "ko_rr": "Jjireudeusi apayo."
+    },
+    {
+      "id": "pain-18",
+      "category": "pain",
+      "speaker": "patient",
+      "vi": "Đau âm ỉ.",
+      "en": "It is a dull pain.",
+      "zh": "是闷痛。",
+      "zh_pinyin": "Shì mèntòng.",
+      "ko": "묵직하게 아파요.",
+      "ko_rr": "Mukjikage apayo."
+    },
+    {
+      "id": "time-01",
+      "category": "time",
+      "speaker": "staff",
+      "vi": "Anh chị bị từ khi nào?",
+      "en": "When did it start?",
+      "zh": "什么时候开始的？",
+      "zh_pinyin": "Shénme shíhou kāishǐ de?",
+      "ko": "언제부터 아프셨어요?",
+      "ko_rr": "Eonjebuteo apeusyeosseoyo?"
+    },
+    {
+      "id": "time-02",
+      "category": "time",
+      "speaker": "patient",
+      "vi": "Từ hôm qua.",
+      "en": "Since yesterday.",
+      "zh": "从昨天开始。",
+      "zh_pinyin": "Cóng zuótiān kāishǐ.",
+      "ko": "어제부터요.",
+      "ko_rr": "Eojebuteoyo."
+    },
+    {
+      "id": "time-03",
+      "category": "time",
+      "speaker": "patient",
+      "vi": "Được ba ngày rồi.",
+      "en": "It has been three days.",
+      "zh": "已经三天了。",
+      "zh_pinyin": "Yǐjīng sān tiān le.",
+      "ko": "삼 일 됐어요.",
+      "ko_rr": "Sam il dwaesseoyo."
+    },
+    {
+      "id": "time-04",
+      "category": "time",
+      "speaker": "patient",
+      "vi": "Khoảng một tuần rồi.",
+      "en": "About a week.",
+      "zh": "大概一个星期了。",
+      "zh_pinyin": "Dàgài yī gè xīngqī le.",
+      "ko": "일주일쯤 됐어요.",
+      "ko_rr": "Iljuiljjeum dwaesseoyo."
+    },
+    {
+      "id": "time-05",
+      "category": "time",
+      "speaker": "patient",
+      "vi": "Tự dưng bị đau.",
+      "en": "It started hurting suddenly.",
+      "zh": "突然就疼起来了。",
+      "zh_pinyin": "Tūrán jiù téng qǐlái le.",
+      "ko": "갑자기 아프기 시작했어요.",
+      "ko_rr": "Gapjagi apeugi sijakaesseoyo."
+    },
+    {
+      "id": "time-06",
+      "category": "time",
+      "speaker": "patient",
+      "vi": "Đau suốt.",
+      "en": "It hurts all the time.",
+      "zh": "一直都疼。",
+      "zh_pinyin": "Yīzhí dōu téng.",
+      "ko": "계속 아파요.",
+      "ko_rr": "Gyesok apayo."
+    },
+    {
+      "id": "time-07",
+      "category": "time",
+      "speaker": "patient",
+      "vi": "Lúc đau lúc không.",
+      "en": "It comes and goes.",
+      "zh": "时疼时不疼。",
+      "zh_pinyin": "Shí téng shí bù téng.",
+      "ko": "아팠다 안 아팠다 해요.",
+      "ko_rr": "Apatda an apatda haeyo."
+    },
+    {
+      "id": "time-08",
+      "category": "time",
+      "speaker": "patient",
+      "vi": "Ban đêm đau hơn.",
+      "en": "It is worse at night.",
+      "zh": "晚上更疼。",
+      "zh_pinyin": "Wǎnshang gèng téng.",
+      "ko": "밤에 더 아파요.",
+      "ko_rr": "Bame deo apayo."
+    },
+    {
+      "id": "time-09",
+      "category": "time",
+      "speaker": "patient",
+      "vi": "Càng ngày càng nặng hơn.",
+      "en": "It is getting worse.",
+      "zh": "越来越严重了。",
+      "zh_pinyin": "Yuè lái yuè yánzhòng le.",
+      "ko": "점점 심해져요.",
+      "ko_rr": "Jeomjeom simhaejyeoyo."
+    },
+    {
+      "id": "time-10",
+      "category": "time",
+      "speaker": "patient",
+      "vi": "Bây giờ đỡ hơn rồi.",
+      "en": "It is better now.",
+      "zh": "现在好一点了。",
+      "zh_pinyin": "Xiànzài hǎo yīdiǎn le.",
+      "ko": "지금은 좀 나아졌어요.",
+      "ko_rr": "Jigeumeun jom naajyeosseoyo."
+    },
+    {
+      "id": "time-11",
+      "category": "time",
+      "speaker": "staff",
+      "vi": "Anh chị đau nhiều không?",
+      "en": "Does it hurt a lot?",
+      "zh": "疼得厉害吗？",
+      "zh_pinyin": "Téng de lìhai ma?",
+      "ko": "많이 아프세요?",
+      "ko_rr": "Mani apeuseyo?"
+    },
+    {
+      "id": "time-12",
+      "category": "time",
+      "speaker": "staff",
+      "vi": "Trước đây anh chị bị như thế này bao giờ chưa?",
+      "en": "Have you had this before?",
+      "zh": "以前有过这种情况吗？",
+      "zh_pinyin": "Yǐqián yǒuguo zhè zhǒng qíngkuàng ma?",
+      "ko": "전에도 이런 적 있으셨어요?",
+      "ko_rr": "Jeonedo ireon jeok isseusyeosseoyo?"
+    },
+    {
+      "id": "time-13",
+      "category": "time",
+      "speaker": "staff",
+      "vi": "Anh chị bị bao lâu rồi?",
+      "en": "How long have you had this?",
+      "zh": "这种情况多久了？",
+      "zh_pinyin": "Zhè zhǒng qíngkuàng duōjiǔ le?",
+      "ko": "이런 증상이 얼마나 되셨어요?",
+      "ko_rr": "Ireon jeungsangi eolmana doesyeosseoyo?"
+    },
+    {
+      "id": "time-14",
+      "category": "time",
+      "speaker": "patient",
+      "vi": "Từ sáng nay.",
+      "en": "Since this morning.",
+      "zh": "从今天早上开始。",
+      "zh_pinyin": "Cóng jīntiān zǎoshang kāishǐ.",
+      "ko": "오늘 아침부터요.",
+      "ko_rr": "Oneul achimbuteoyo."
+    },
+    {
+      "id": "time-15",
+      "category": "time",
+      "speaker": "patient",
+      "vi": "Từ tối qua.",
+      "en": "Since last night.",
+      "zh": "从昨天晚上开始。",
+      "zh_pinyin": "Cóng zuótiān wǎnshang kāishǐ.",
+      "ko": "어젯밤부터요.",
+      "ko_rr": "Eojetbambuteoyo."
+    },
+    {
+      "id": "time-16",
+      "category": "time",
+      "speaker": "patient",
+      "vi": "Trước đây tôi chưa bị thế này bao giờ.",
+      "en": "I have never had this before.",
+      "zh": "以前从来没有过。",
+      "zh_pinyin": "Yǐqián cónglái méiyǒuguo.",
+      "ko": "전에는 이런 적 없었어요.",
+      "ko_rr": "Jeoneneun ireon jeok eopseosseoyo."
+    },
+    {
+      "id": "time-17",
+      "category": "time",
+      "speaker": "patient",
+      "vi": "Đau nhiều lắm.",
+      "en": "It hurts a lot.",
+      "zh": "疼得很厉害。",
+      "zh_pinyin": "Téng de hěn lìhai.",
+      "ko": "많이 아파요.",
+      "ko_rr": "Mani apayo."
+    },
+    {
+      "id": "time-18",
+      "category": "time",
+      "speaker": "patient",
+      "vi": "Chỉ hơi đau thôi.",
+      "en": "It only hurts a little.",
+      "zh": "只是有点疼。",
+      "zh_pinyin": "Zhǐshì yǒudiǎn téng.",
+      "ko": "조금만 아파요.",
+      "ko_rr": "Jogeumman apayo."
+    },
+    {
+      "id": "medicine-01",
+      "category": "medicine",
+      "speaker": "staff",
+      "vi": "Đây là đơn thuốc của anh chị.",
+      "en": "Here is your prescription.",
+      "zh": "这是您的处方。",
+      "zh_pinyin": "Zhè shì nín de chǔfāng.",
+      "ko": "처방전 여기 있어요.",
+      "ko_rr": "Cheobangjeon yeogi isseoyo."
+    },
+    {
+      "id": "medicine-02",
+      "category": "medicine",
+      "speaker": "staff",
+      "vi": "Đây là thuốc của anh chị.",
+      "en": "This is your medicine.",
+      "zh": "这是您的药。",
+      "zh_pinyin": "Zhè shì nín de yào.",
+      "ko": "이게 드실 약이에요.",
+      "ko_rr": "Ige deusil yagieyo."
+    },
+    {
+      "id": "medicine-03",
+      "category": "medicine",
+      "speaker": "staff",
+      "vi": "Mỗi lần uống một viên.",
+      "en": "Take one tablet each time.",
+      "zh": "每次吃一片。",
+      "zh_pinyin": "Měi cì chī yī piàn.",
+      "ko": "한 번에 한 알씩 드세요.",
+      "ko_rr": "Han beone han alssik deuseyo."
+    },
+    {
+      "id": "medicine-04",
+      "category": "medicine",
+      "speaker": "staff",
+      "vi": "Mỗi ngày uống hai lần.",
+      "en": "Take it twice a day.",
+      "zh": "一天吃两次。",
+      "zh_pinyin": "Yī tiān chī liǎng cì.",
+      "ko": "하루에 두 번 드세요.",
+      "ko_rr": "Harue du beon deuseyo."
+    },
+    {
+      "id": "medicine-05",
+      "category": "medicine",
+      "speaker": "staff",
+      "vi": "Mỗi ngày uống ba lần, mỗi lần hai viên.",
+      "en": "Take two tablets three times a day.",
+      "zh": "一天三次，每次两片。",
+      "zh_pinyin": "Yī tiān sān cì, měi cì liǎng piàn.",
+      "ko": "하루 세 번, 한 번에 두 알씩 드세요.",
+      "ko_rr": "Haru se beon, han beone du alssik deuseyo."
+    },
+    {
+      "id": "medicine-06",
+      "category": "medicine",
+      "speaker": "staff",
+      "vi": "Uống sau khi ăn.",
+      "en": "Take it after meals.",
+      "zh": "饭后吃。",
+      "zh_pinyin": "Fàn hòu chī.",
+      "ko": "식사 후에 드세요.",
+      "ko_rr": "Siksa hue deuseyo."
+    },
+    {
+      "id": "medicine-07",
+      "category": "medicine",
+      "speaker": "staff",
+      "vi": "Uống trước khi đi ngủ.",
+      "en": "Take it before bed.",
+      "zh": "睡前吃。",
+      "zh_pinyin": "Shuì qián chī.",
+      "ko": "주무시기 전에 드세요.",
+      "ko_rr": "Jumusigi jeone deuseyo."
+    },
+    {
+      "id": "medicine-08",
+      "category": "medicine",
+      "speaker": "staff",
+      "vi": "Đừng uống thuốc lúc đói bụng.",
+      "en": "Do not take it on an empty stomach.",
+      "zh": "不要空腹吃。",
+      "zh_pinyin": "Bù yào kōngfù chī.",
+      "ko": "빈속에 드시지 마세요.",
+      "ko_rr": "Binsoge deusiji maseyo."
+    },
+    {
+      "id": "medicine-09",
+      "category": "medicine",
+      "speaker": "patient",
+      "vi": "Mỗi ngày tôi uống mấy lần?",
+      "en": "How many times a day do I take it?",
+      "zh": "一天吃几次？",
+      "zh_pinyin": "Yī tiān chī jǐ cì?",
+      "ko": "하루에 몇 번 먹어요?",
+      "ko_rr": "Harue myeot beon meogeoyo?"
+    },
+    {
+      "id": "medicine-10",
+      "category": "medicine",
+      "speaker": "staff",
+      "vi": "Uống hết thuốc dù đã thấy khỏe hơn.",
+      "en": "Finish all the medicine, even if you feel better.",
+      "zh": "即使好了，也要把药吃完。",
+      "zh_pinyin": "Jíshǐ hǎo le, yě yào bǎ yào chīwán.",
+      "ko": "좋아지셔도 약은 끝까지 다 드세요.",
+      "ko_rr": "Joajisyeodo yageun kkeutkkaji da deuseyo."
+    },
+    {
+      "id": "medicine-11",
+      "category": "medicine",
+      "speaker": "staff",
+      "vi": "Đừng tự ý ngưng thuốc.",
+      "en": "Do not stop taking it on your own.",
+      "zh": "不要自己停药。",
+      "zh_pinyin": "Bù yào zìjǐ tíng yào.",
+      "ko": "마음대로 약을 끊지 마세요.",
+      "ko_rr": "Maeumdaero yageul kkeunchi maseyo."
+    },
+    {
+      "id": "medicine-12",
+      "category": "medicine",
+      "speaker": "staff",
+      "vi": "Thuốc này có thể gây buồn ngủ.",
+      "en": "This medicine may make you sleepy.",
+      "zh": "这种药可能会让人犯困。",
+      "zh_pinyin": "Zhè zhǒng yào kěnéng huì ràng rén fànkùn.",
+      "ko": "이 약은 졸릴 수 있어요.",
+      "ko_rr": "I yageun jollil su isseoyo."
+    },
+    {
+      "id": "medicine-13",
+      "category": "medicine",
+      "speaker": "staff",
+      "vi": "Khi sốt cao thì uống thuốc hạ sốt.",
+      "en": "If you have a high fever, take the fever medicine.",
+      "zh": "发高烧时吃退烧药。",
+      "zh_pinyin": "Fā gāoshāo shí chī tuìshāoyào.",
+      "ko": "열이 많이 나면 해열제를 드세요.",
+      "ko_rr": "Yeori mani namyeon haeyeoljereul deuseyo."
+    },
+    {
+      "id": "medicine-14",
+      "category": "medicine",
+      "speaker": "patient",
+      "vi": "Nếu quên uống thuốc thì tôi phải làm sao?",
+      "en": "What should I do if I forget a dose?",
+      "zh": "如果忘了吃药怎么办？",
+      "zh_pinyin": "Rúguǒ wàng le chī yào zěnme bàn?",
+      "ko": "약 먹는 걸 잊어버리면 어떻게 해요?",
+      "ko_rr": "Yak meongneun geol ijeobeorimyeon eotteoke haeyo?"
+    },
+    {
+      "id": "medicine-15",
+      "category": "medicine",
+      "speaker": "staff",
+      "vi": "Anh chị lấy thuốc ở nhà thuốc.",
+      "en": "Please collect your medicine at the pharmacy.",
+      "zh": "请到药房取药。",
+      "zh_pinyin": "Qǐng dào yàofáng qǔ yào.",
+      "ko": "약국에서 약을 받으세요.",
+      "ko_rr": "Yakgugeseo yageul badeuseyo."
+    },
+    {
+      "id": "medicine-16",
+      "category": "medicine",
+      "speaker": "patient",
+      "vi": "Tôi đến lấy thuốc.",
+      "en": "I am here to pick up my medicine.",
+      "zh": "我来取药。",
+      "zh_pinyin": "Wǒ lái qǔ yào.",
+      "ko": "약 받으러 왔어요.",
+      "ko_rr": "Yak badeureo wasseoyo."
+    },
+    {
+      "id": "medicine-17",
+      "category": "medicine",
+      "speaker": "staff",
+      "vi": "Cho tôi xem đơn thuốc.",
+      "en": "Please show me your prescription.",
+      "zh": "请给我看一下处方。",
+      "zh_pinyin": "Qǐng gěi wǒ kàn yīxià chǔfāng.",
+      "ko": "처방전을 보여 주세요.",
+      "ko_rr": "Cheobangjeoneul boyeo juseyo."
+    },
+    {
+      "id": "medicine-18",
+      "category": "medicine",
+      "speaker": "staff",
+      "vi": "Thuốc này uống trong năm ngày.",
+      "en": "Take this medicine for five days.",
+      "zh": "这个药吃五天。",
+      "zh_pinyin": "Zhè gè yào chī wǔ tiān.",
+      "ko": "이 약은 오 일 동안 드세요.",
+      "ko_rr": "I yageun o il dongan deuseyo."
+    },
+    {
+      "id": "medicine-19",
+      "category": "medicine",
+      "speaker": "staff",
+      "vi": "Uống thuốc theo đúng hướng dẫn trên nhãn.",
+      "en": "Take it as the label says.",
+      "zh": "请按照说明服用。",
+      "zh_pinyin": "Qǐng ànzhào shuōmíng fúyòng.",
+      "ko": "약 봉투에 적힌 대로 드세요.",
+      "ko_rr": "Yak bongtue jeokin daero deuseyo."
+    },
+    {
+      "id": "medicine-20",
+      "category": "medicine",
+      "speaker": "patient",
+      "vi": "Thuốc này có tác dụng phụ không?",
+      "en": "Does this medicine have side effects?",
+      "zh": "这个药有副作用吗？",
+      "zh_pinyin": "Zhè gè yào yǒu fùzuòyòng ma?",
+      "ko": "이 약은 부작용이 있어요?",
+      "ko_rr": "I yageun bujagyongi isseoyo?"
+    },
+    {
+      "id": "medicine-21",
+      "category": "medicine",
+      "speaker": "patient",
+      "vi": "Tôi uống thuốc này trong bao lâu?",
+      "en": "How long do I take this medicine?",
+      "zh": "这个药要吃多久？",
+      "zh_pinyin": "Zhè gè yào yào chī duōjiǔ?",
+      "ko": "이 약은 얼마 동안 먹어요?",
+      "ko_rr": "I yageun eolma dongan meogeoyo?"
+    },
+    {
+      "id": "medicine-22",
+      "category": "medicine",
+      "speaker": "patient",
+      "vi": "Uống trước hay sau khi ăn?",
+      "en": "Do I take it before or after meals?",
+      "zh": "饭前吃还是饭后吃？",
+      "zh_pinyin": "Fàn qián chī háishi fàn hòu chī?",
+      "ko": "식사 전에 먹어요, 식사 후에 먹어요?",
+      "ko_rr": "Siksa jeone meogeoyo, siksa hue meogeoyo?"
+    },
+    {
+      "id": "allergy-01",
+      "category": "allergy",
+      "speaker": "staff",
+      "vi": "Anh chị có bị dị ứng thuốc gì không?",
+      "en": "Are you allergic to any medicine?",
+      "zh": "您有没有药物过敏？",
+      "zh_pinyin": "Nín yǒu méiyǒu yàowù guòmǐn?",
+      "ko": "약 알레르기 있으세요?",
+      "ko_rr": "Yak allereugi isseuseyo?"
+    },
+    {
+      "id": "allergy-02",
+      "category": "allergy",
+      "speaker": "patient",
+      "vi": "Tôi bị dị ứng penicillin.",
+      "en": "I am allergic to penicillin.",
+      "zh": "我对青霉素过敏。",
+      "zh_pinyin": "Wǒ duì qīngméisù guòmǐn.",
+      "ko": "페니실린 알레르기가 있어요.",
+      "ko_rr": "Penisillin allereugiga isseoyo."
+    },
+    {
+      "id": "allergy-03",
+      "category": "allergy",
+      "speaker": "patient",
+      "vi": "Tôi không bị dị ứng gì.",
+      "en": "I have no allergies.",
+      "zh": "我没有过敏。",
+      "zh_pinyin": "Wǒ méiyǒu guòmǐn.",
+      "ko": "알레르기는 없어요.",
+      "ko_rr": "Allereugineun eopseoyo."
+    },
+    {
+      "id": "allergy-04",
+      "category": "allergy",
+      "speaker": "staff",
+      "vi": "Hiện anh chị có đang uống thuốc gì không?",
+      "en": "Are you taking any medicine now?",
+      "zh": "您现在有没有在吃什么药？",
+      "zh_pinyin": "Nín xiànzài yǒu méiyǒu zài chī shénme yào?",
+      "ko": "지금 드시는 약 있으세요?",
+      "ko_rr": "Jigeum deusineun yak isseuseyo?"
+    },
+    {
+      "id": "allergy-05",
+      "category": "allergy",
+      "speaker": "patient",
+      "vi": "Tôi đang uống thuốc huyết áp.",
+      "en": "I take blood pressure medicine.",
+      "zh": "我在吃降压药。",
+      "zh_pinyin": "Wǒ zài chī jiàngyāyào.",
+      "ko": "고혈압 약을 먹고 있어요.",
+      "ko_rr": "Gohyeorap yageul meokgo isseoyo."
+    },
+    {
+      "id": "allergy-06",
+      "category": "allergy",
+      "speaker": "patient",
+      "vi": "Tôi bị tiểu đường.",
+      "en": "I have diabetes.",
+      "zh": "我有糖尿病。",
+      "zh_pinyin": "Wǒ yǒu tángniàobìng.",
+      "ko": "당뇨가 있어요.",
+      "ko_rr": "Dangnyoga isseoyo."
+    },
+    {
+      "id": "allergy-07",
+      "category": "allergy",
+      "speaker": "patient",
+      "vi": "Tôi bị cao huyết áp.",
+      "en": "I have high blood pressure.",
+      "zh": "我有高血压。",
+      "zh_pinyin": "Wǒ yǒu gāoxuèyā.",
+      "ko": "고혈압이 있어요.",
+      "ko_rr": "Gohyeorabi isseoyo."
+    },
+    {
+      "id": "allergy-08",
+      "category": "allergy",
+      "speaker": "patient",
+      "vi": "Tôi bị hen suyễn.",
+      "en": "I have asthma.",
+      "zh": "我有哮喘。",
+      "zh_pinyin": "Wǒ yǒu xiàochuǎn.",
+      "ko": "천식이 있어요.",
+      "ko_rr": "Cheonsigi isseoyo."
+    },
+    {
+      "id": "allergy-09",
+      "category": "allergy",
+      "speaker": "patient",
+      "vi": "Tôi bị bệnh tim.",
+      "en": "I have heart disease.",
+      "zh": "我有心脏病。",
+      "zh_pinyin": "Wǒ yǒu xīnzàngbìng.",
+      "ko": "심장병이 있어요.",
+      "ko_rr": "Simjangbyeongi isseoyo."
+    },
+    {
+      "id": "allergy-10",
+      "category": "allergy",
+      "speaker": "staff",
+      "vi": "Chị có đang mang thai không?",
+      "en": "Are you pregnant?",
+      "zh": "您怀孕了吗？",
+      "zh_pinyin": "Nín huáiyùn le ma?",
+      "ko": "혹시 임신 중이세요?",
+      "ko_rr": "Hoksi imsin jungiseyo?"
+    },
+    {
+      "id": "allergy-11",
+      "category": "allergy",
+      "speaker": "patient",
+      "vi": "Tôi đang mang thai.",
+      "en": "I am pregnant.",
+      "zh": "我怀孕了。",
+      "zh_pinyin": "Wǒ huáiyùn le.",
+      "ko": "임신 중이에요.",
+      "ko_rr": "Imsin jungieyo."
+    },
+    {
+      "id": "allergy-12",
+      "category": "allergy",
+      "speaker": "staff",
+      "vi": "Anh chị đã từng phẫu thuật chưa?",
+      "en": "Have you ever had surgery?",
+      "zh": "您以前做过手术吗？",
+      "zh_pinyin": "Nín yǐqián zuòguo shǒushù ma?",
+      "ko": "수술받으신 적 있으세요?",
+      "ko_rr": "Susulbadeusin jeok isseuseyo?"
+    },
+    {
+      "id": "allergy-13",
+      "category": "allergy",
+      "speaker": "staff",
+      "vi": "Trong gia đình có ai bị bệnh này không?",
+      "en": "Does anyone in your family have this illness?",
+      "zh": "您家里有人得过这种病吗？",
+      "zh_pinyin": "Nín jiālǐ yǒu rén déguo zhè zhǒng bìng ma?",
+      "ko": "가족 중에 이런 병이 있는 분 계세요?",
+      "ko_rr": "Gajok junge ireon byeongi inneun bun gyeseyo?"
+    },
+    {
+      "id": "allergy-14",
+      "category": "allergy",
+      "speaker": "staff",
+      "vi": "Anh chị có bệnh nền gì không?",
+      "en": "Do you have any long-term health conditions?",
+      "zh": "您有什么慢性病吗？",
+      "zh_pinyin": "Nín yǒu shénme mànxìngbìng ma?",
+      "ko": "지병이 있으세요?",
+      "ko_rr": "Jibyeongi isseuseyo?"
+    },
+    {
+      "id": "allergy-15",
+      "category": "allergy",
+      "speaker": "patient",
+      "vi": "Tôi không có bệnh nền.",
+      "en": "I have no long-term health conditions.",
+      "zh": "我没有慢性病。",
+      "zh_pinyin": "Wǒ méiyǒu mànxìngbìng.",
+      "ko": "지병은 없어요.",
+      "ko_rr": "Jibyeongeun eopseoyo."
+    },
+    {
+      "id": "allergy-16",
+      "category": "allergy",
+      "speaker": "patient",
+      "vi": "Tôi không uống thuốc gì.",
+      "en": "I am not taking any medicine.",
+      "zh": "我没有在吃药。",
+      "zh_pinyin": "Wǒ méiyǒu zài chī yào.",
+      "ko": "먹는 약은 없어요.",
+      "ko_rr": "Meongneun yageun eopseoyo."
+    },
+    {
+      "id": "allergy-17",
+      "category": "allergy",
+      "speaker": "staff",
+      "vi": "Anh chị có hút thuốc không?",
+      "en": "Do you smoke?",
+      "zh": "您抽烟吗？",
+      "zh_pinyin": "Nín chōuyān ma?",
+      "ko": "담배 피우세요?",
+      "ko_rr": "Dambae piuseyo?"
+    },
+    {
+      "id": "allergy-18",
+      "category": "allergy",
+      "speaker": "patient",
+      "vi": "Tôi không hút thuốc.",
+      "en": "I don't smoke.",
+      "zh": "我不抽烟。",
+      "zh_pinyin": "Wǒ bù chōuyān.",
+      "ko": "담배 안 피워요.",
+      "ko_rr": "Dambae an piwoyo."
+    },
+    {
+      "id": "exam-01",
+      "category": "exam",
+      "speaker": "staff",
+      "vi": "Anh chị nằm xuống đây.",
+      "en": "Please lie down here.",
+      "zh": "请躺在这里。",
+      "zh_pinyin": "Qǐng tǎng zài zhèlǐ.",
+      "ko": "여기 누우세요.",
+      "ko_rr": "Yeogi nuuseyo."
+    },
+    {
+      "id": "exam-02",
+      "category": "exam",
+      "speaker": "staff",
+      "vi": "Anh chị ngồi dậy.",
+      "en": "Please sit up.",
+      "zh": "请坐起来。",
+      "zh_pinyin": "Qǐng zuò qǐlái.",
+      "ko": "일어나 앉으세요.",
+      "ko_rr": "Ireona anjeuseyo."
+    },
+    {
+      "id": "exam-03",
+      "category": "exam",
+      "speaker": "staff",
+      "vi": "Hít thật sâu vào.",
+      "en": "Take a deep breath.",
+      "zh": "请深呼吸。",
+      "zh_pinyin": "Qǐng shēn hūxī.",
+      "ko": "숨을 깊게 쉬세요.",
+      "ko_rr": "Sumeul gipge swiseyo."
+    },
+    {
+      "id": "exam-04",
+      "category": "exam",
+      "speaker": "staff",
+      "vi": "Thở ra từ từ.",
+      "en": "Breathe out slowly.",
+      "zh": "请慢慢呼气。",
+      "zh_pinyin": "Qǐng mànmàn hūqì.",
+      "ko": "천천히 숨을 내쉬세요.",
+      "ko_rr": "Cheoncheonhi sumeul naeswiseyo."
+    },
+    {
+      "id": "exam-05",
+      "category": "exam",
+      "speaker": "staff",
+      "vi": "Anh chị há miệng ra.",
+      "en": "Open your mouth.",
+      "zh": "请张开嘴。",
+      "zh_pinyin": "Qǐng zhāngkāi zuǐ.",
+      "ko": "입을 벌리세요.",
+      "ko_rr": "Ibeul beolliseyo."
+    },
+    {
+      "id": "exam-06",
+      "category": "exam",
+      "speaker": "staff",
+      "vi": "Tôi đo huyết áp cho anh chị.",
+      "en": "I will take your blood pressure.",
+      "zh": "我给您量一下血压。",
+      "zh_pinyin": "Wǒ gěi nín liáng yīxià xuèyā.",
+      "ko": "혈압을 재 볼게요.",
+      "ko_rr": "Hyeorabeul jae bolgeyo."
+    },
+    {
+      "id": "exam-07",
+      "category": "exam",
+      "speaker": "staff",
+      "vi": "Tôi đo nhiệt độ cho anh chị.",
+      "en": "I will take your temperature.",
+      "zh": "我给您量一下体温。",
+      "zh_pinyin": "Wǒ gěi nín liáng yīxià tǐwēn.",
+      "ko": "체온을 재 볼게요.",
+      "ko_rr": "Cheoneul jae bolgeyo."
+    },
+    {
+      "id": "exam-08",
+      "category": "exam",
+      "speaker": "staff",
+      "vi": "Tôi ấn vào đây có đau không?",
+      "en": "Does it hurt when I press here?",
+      "zh": "我按这里，疼吗？",
+      "zh_pinyin": "Wǒ àn zhèlǐ, téng ma?",
+      "ko": "여기 누르면 아프세요?",
+      "ko_rr": "Yeogi nureumyeon apeuseyo?"
+    },
+    {
+      "id": "exam-09",
+      "category": "exam",
+      "speaker": "staff",
+      "vi": "Anh chị xắn tay áo lên.",
+      "en": "Please roll up your sleeve.",
+      "zh": "请把袖子卷起来。",
+      "zh_pinyin": "Qǐng bǎ xiùzi juǎn qǐlái.",
+      "ko": "소매를 걷어 주세요.",
+      "ko_rr": "Somaereul geodeo juseyo."
+    },
+    {
+      "id": "exam-10",
+      "category": "exam",
+      "speaker": "staff",
+      "vi": "Anh chị cần lấy máu xét nghiệm.",
+      "en": "You need a blood test.",
+      "zh": "您需要抽血化验。",
+      "zh_pinyin": "Nín xūyào chōuxuè huàyàn.",
+      "ko": "혈액 검사를 하셔야 해요.",
+      "ko_rr": "Hyeoraek geomsareul hasyeoya haeyo."
+    },
+    {
+      "id": "exam-11",
+      "category": "exam",
+      "speaker": "staff",
+      "vi": "Anh chị lấy nước tiểu vào cốc này.",
+      "en": "Please collect your urine in this cup.",
+      "zh": "请把尿接到这个杯子里。",
+      "zh_pinyin": "Qǐng bǎ niào jiē dào zhè gè bēizi lǐ.",
+      "ko": "이 컵에 소변을 받아 오세요.",
+      "ko_rr": "I keobe sobyeoneul bada oseyo."
+    },
+    {
+      "id": "exam-12",
+      "category": "exam",
+      "speaker": "staff",
+      "vi": "Anh chị cần chụp X-quang phổi.",
+      "en": "You need a chest X-ray.",
+      "zh": "您需要拍一张胸片。",
+      "zh_pinyin": "Nín xūyào pāi yī zhāng xiōngpiàn.",
+      "ko": "흉부 엑스레이를 찍으셔야 해요.",
+      "ko_rr": "Hyungbu ekseureireul jjigeusyeoya haeyo."
+    },
+    {
+      "id": "exam-13",
+      "category": "exam",
+      "speaker": "staff",
+      "vi": "Khoảng một tiếng nữa có kết quả.",
+      "en": "The results will be ready in about an hour.",
+      "zh": "大概一个小时后出结果。",
+      "zh_pinyin": "Dàgài yī gè xiǎoshí hòu chū jiéguǒ.",
+      "ko": "결과는 한 시간쯤 후에 나와요.",
+      "ko_rr": "Gyeolgwaneun han siganjjeum hue nawayo."
+    },
+    {
+      "id": "exam-14",
+      "category": "exam",
+      "speaker": "staff",
+      "vi": "Tôi khám cho anh chị nhé?",
+      "en": "May I examine you now?",
+      "zh": "我现在给您检查一下，可以吗？",
+      "zh_pinyin": "Wǒ xiànzài gěi nín jiǎnchá yīxià, kěyǐ ma?",
+      "ko": "지금 진찰해도 될까요?",
+      "ko_rr": "Jigeum jinchalhaedo doelkkayo?"
+    },
+    {
+      "id": "exam-15",
+      "category": "exam",
+      "speaker": "staff",
+      "vi": "Sẽ không đau đâu.",
+      "en": "It will not hurt.",
+      "zh": "不会疼的。",
+      "zh_pinyin": "Bù huì téng de.",
+      "ko": "아프지 않을 거예요.",
+      "ko_rr": "Apeuji aneul geoyeyo."
+    },
+    {
+      "id": "exam-16",
+      "category": "exam",
+      "speaker": "staff",
+      "vi": "Sẽ hơi đau một chút.",
+      "en": "It may hurt a little.",
+      "zh": "可能会有点疼。",
+      "zh_pinyin": "Kěnéng huì yǒudiǎn téng.",
+      "ko": "조금 아플 수 있어요.",
+      "ko_rr": "Jogeum apeul su isseoyo."
+    },
+    {
+      "id": "exam-17",
+      "category": "exam",
+      "speaker": "staff",
+      "vi": "Anh chị thả lỏng người.",
+      "en": "Please relax.",
+      "zh": "请放松。",
+      "zh_pinyin": "Qǐng fàngsōng.",
+      "ko": "몸에 힘을 빼세요.",
+      "ko_rr": "Mome himeul ppaeseyo."
+    },
+    {
+      "id": "exam-18",
+      "category": "exam",
+      "speaker": "staff",
+      "vi": "Anh chị giữ yên nhé.",
+      "en": "Please hold still.",
+      "zh": "请保持不动。",
+      "zh_pinyin": "Qǐng bǎochí bù dòng.",
+      "ko": "움직이지 말고 가만히 계세요.",
+      "ko_rr": "Umjigiji malgo gamanhi gyeseyo."
+    },
+    {
+      "id": "exam-19",
+      "category": "exam",
+      "speaker": "staff",
+      "vi": "Hít vào rồi nín thở.",
+      "en": "Breathe in and hold your breath.",
+      "zh": "请吸气，然后屏住呼吸。",
+      "zh_pinyin": "Qǐng xīqì, ránhòu bǐngzhù hūxī.",
+      "ko": "숨을 들이마시고 참으세요.",
+      "ko_rr": "Sumeul deurimasigo chameuseyo."
+    },
+    {
+      "id": "exam-20",
+      "category": "exam",
+      "speaker": "staff",
+      "vi": "Anh chị thở bình thường.",
+      "en": "Breathe normally.",
+      "zh": "请正常呼吸。",
+      "zh_pinyin": "Qǐng zhèngcháng hūxī.",
+      "ko": "편하게 숨 쉬세요.",
+      "ko_rr": "Pyeonhage sum swiseyo."
+    },
+    {
+      "id": "exam-21",
+      "category": "exam",
+      "speaker": "staff",
+      "vi": "Huyết áp của anh chị bình thường.",
+      "en": "Your blood pressure is normal.",
+      "zh": "您的血压正常。",
+      "zh_pinyin": "Nín de xuèyā zhèngcháng.",
+      "ko": "혈압은 정상이에요.",
+      "ko_rr": "Hyeorabeun jeongsangieyo."
+    },
+    {
+      "id": "exam-22",
+      "category": "exam",
+      "speaker": "patient",
+      "vi": "Khi nào có kết quả?",
+      "en": "When will the results be ready?",
+      "zh": "结果什么时候出来？",
+      "zh_pinyin": "Jiéguǒ shénme shíhou chūlái?",
+      "ko": "결과는 언제 나와요?",
+      "ko_rr": "Gyeolgwaneun eonje nawayo?"
+    },
+    {
+      "id": "exam-23",
+      "category": "exam",
+      "speaker": "patient",
+      "vi": "Có đau không?",
+      "en": "Will it hurt?",
+      "zh": "会疼吗？",
+      "zh_pinyin": "Huì téng ma?",
+      "ko": "아플까요?",
+      "ko_rr": "Apeulkkayo?"
+    },
+    {
+      "id": "exam-24",
+      "category": "exam",
+      "speaker": "staff",
+      "vi": "Xong rồi.",
+      "en": "All done.",
+      "zh": "好了。",
+      "zh_pinyin": "Hǎo le.",
+      "ko": "다 됐어요.",
+      "ko_rr": "Da dwaesseoyo."
+    },
+    {
+      "id": "exam-25",
+      "category": "exam",
+      "speaker": "staff",
+      "vi": "Không có gì nghiêm trọng.",
+      "en": "It is nothing serious.",
+      "zh": "没什么大问题。",
+      "zh_pinyin": "Méi shénme dà wèntí.",
+      "ko": "심각한 건 아니에요.",
+      "ko_rr": "Simgakan geon anieyo."
+    },
+    {
+      "id": "payment-01",
+      "category": "payment",
+      "speaker": "staff",
+      "vi": "Anh chị thanh toán ở quầy thu ngân.",
+      "en": "Please pay at the cashier.",
+      "zh": "请到收费处付款。",
+      "zh_pinyin": "Qǐng dào shōufèichù fùkuǎn.",
+      "ko": "수납 창구에서 계산해 주세요.",
+      "ko_rr": "Sunap changgueseo gyesanhae juseyo."
+    },
+    {
+      "id": "payment-02",
+      "category": "payment",
+      "speaker": "patient",
+      "vi": "Hết bao nhiêu tiền?",
+      "en": "How much is it?",
+      "zh": "一共多少钱？",
+      "zh_pinyin": "Yīgòng duōshao qián?",
+      "ko": "모두 얼마예요?",
+      "ko_rr": "Modu eolmayeyo?"
+    },
+    {
+      "id": "payment-03",
+      "category": "payment",
+      "speaker": "staff",
+      "vi": "Tổng cộng là hai trăm nghìn đồng.",
+      "en": "The total is two hundred thousand dong.",
+      "zh": "一共二十万越南盾。",
+      "zh_pinyin": "Yīgòng èrshí wàn Yuènándùn.",
+      "ko": "모두 이십만 동이에요.",
+      "ko_rr": "Modu isimman dongieyo."
+    },
+    {
+      "id": "payment-04",
+      "category": "payment",
+      "speaker": "patient",
+      "vi": "Tôi trả bằng thẻ được không?",
+      "en": "Can I pay by card?",
+      "zh": "可以刷卡吗？",
+      "zh_pinyin": "Kěyǐ shuā kǎ ma?",
+      "ko": "카드로 계산해도 돼요?",
+      "ko_rr": "Kadeuro gyesanhaedo dwaeyo?"
+    },
+    {
+      "id": "payment-05",
+      "category": "payment",
+      "speaker": "patient",
+      "vi": "Tôi trả tiền mặt.",
+      "en": "I will pay in cash.",
+      "zh": "我付现金。",
+      "zh_pinyin": "Wǒ fù xiànjīn.",
+      "ko": "현금으로 낼게요.",
+      "ko_rr": "Hyeongeumeuro naelgeyo."
+    },
+    {
+      "id": "payment-06",
+      "category": "payment",
+      "speaker": "staff",
+      "vi": "Anh chị trả tiền mặt hay quẹt thẻ?",
+      "en": "Will you pay by cash or by card?",
+      "zh": "您付现金还是刷卡？",
+      "zh_pinyin": "Nín fù xiànjīn háishi shuā kǎ?",
+      "ko": "현금으로 하시겠어요, 카드로 하시겠어요?",
+      "ko_rr": "Hyeongeumeuro hasigesseoyo, kadeuro hasigesseoyo?"
+    },
+    {
+      "id": "payment-07",
+      "category": "payment",
+      "speaker": "staff",
+      "vi": "Đây là hóa đơn của anh chị.",
+      "en": "Here is your receipt.",
+      "zh": "这是您的收据。",
+      "zh_pinyin": "Zhè shì nín de shōujù.",
+      "ko": "영수증 여기 있어요.",
+      "ko_rr": "Yeongsujeung yeogi isseoyo."
+    },
+    {
+      "id": "payment-08",
+      "category": "payment",
+      "speaker": "patient",
+      "vi": "Bảo hiểm có chi trả không?",
+      "en": "Does insurance cover this?",
+      "zh": "保险可以报销吗？",
+      "zh_pinyin": "Bǎoxiǎn kěyǐ bàoxiāo ma?",
+      "ko": "보험 적용이 돼요?",
+      "ko_rr": "Boheom jeogyongi dwaeyo?"
+    },
+    {
+      "id": "payment-09",
+      "category": "payment",
+      "speaker": "staff",
+      "vi": "Cho tôi xem thẻ bảo hiểm của anh chị.",
+      "en": "Please show me your insurance card.",
+      "zh": "请给我看一下您的医保卡。",
+      "zh_pinyin": "Qǐng gěi wǒ kàn yīxià nín de yībǎokǎ.",
+      "ko": "건강보험증을 보여 주세요.",
+      "ko_rr": "Geongangboheomjeungeul boyeo juseyo."
+    },
+    {
+      "id": "payment-10",
+      "category": "payment",
+      "speaker": "patient",
+      "vi": "Tôi không có bảo hiểm.",
+      "en": "I don't have insurance.",
+      "zh": "我没有保险。",
+      "zh_pinyin": "Wǒ méiyǒu bǎoxiǎn.",
+      "ko": "보험이 없어요.",
+      "ko_rr": "Boheomi eopseoyo."
+    },
+    {
+      "id": "emergency-01",
+      "category": "emergency",
+      "speaker": "both",
+      "vi": "Cứu tôi với!",
+      "en": "Help!",
+      "zh": "救命！",
+      "zh_pinyin": "Jiùmìng!",
+      "ko": "도와주세요!",
+      "ko_rr": "Dowajuseyo!"
+    },
+    {
+      "id": "emergency-02",
+      "category": "emergency",
+      "speaker": "both",
+      "vi": "Gọi bác sĩ ngay!",
+      "en": "Call a doctor now!",
+      "zh": "快叫医生！",
+      "zh_pinyin": "Kuài jiào yīshēng!",
+      "ko": "빨리 의사 불러 주세요!",
+      "ko_rr": "Ppalli uisa bulleo juseyo!"
+    },
+    {
+      "id": "emergency-03",
+      "category": "emergency",
+      "speaker": "both",
+      "vi": "Gọi xe cấp cứu!",
+      "en": "Call an ambulance!",
+      "zh": "快叫救护车！",
+      "zh_pinyin": "Kuài jiào jiùhùchē!",
+      "ko": "구급차 불러 주세요!",
+      "ko_rr": "Gugeupcha bulleo juseyo!"
+    },
+    {
+      "id": "emergency-04",
+      "category": "emergency",
+      "speaker": "both",
+      "vi": "Phòng cấp cứu ở đâu?",
+      "en": "Where is the emergency room?",
+      "zh": "急诊室在哪里？",
+      "zh_pinyin": "Jízhěnshì zài nǎlǐ?",
+      "ko": "응급실이 어디예요?",
+      "ko_rr": "Eunggeupsiri eodiyeyo?"
+    },
+    {
+      "id": "emergency-05",
+      "category": "emergency",
+      "speaker": "patient",
+      "vi": "Tôi không thở được.",
+      "en": "I can't breathe.",
+      "zh": "我喘不上气。",
+      "zh_pinyin": "Wǒ chuǎn bù shàng qì.",
+      "ko": "숨을 못 쉬겠어요.",
+      "ko_rr": "Sumeul mot swigesseoyo."
+    },
+    {
+      "id": "emergency-06",
+      "category": "emergency",
+      "speaker": "patient",
+      "vi": "Tôi đau ngực dữ dội.",
+      "en": "My chest hurts badly.",
+      "zh": "我胸口疼得厉害。",
+      "zh_pinyin": "Wǒ xiōngkǒu téng de lìhai.",
+      "ko": "가슴이 너무 아파요.",
+      "ko_rr": "Gaseumi neomu apayo."
+    },
+    {
+      "id": "emergency-07",
+      "category": "emergency",
+      "speaker": "both",
+      "vi": "Anh ấy bị ngất.",
+      "en": "He has fainted.",
+      "zh": "他晕倒了。",
+      "zh_pinyin": "Tā yūndǎo le.",
+      "ko": "그분이 기절했어요.",
+      "ko_rr": "Geubuni gijeolhaesseoyo."
+    },
+    {
+      "id": "emergency-08",
+      "category": "emergency",
+      "speaker": "both",
+      "vi": "Chảy máu nhiều quá.",
+      "en": "There is a lot of bleeding.",
+      "zh": "出血很多。",
+      "zh_pinyin": "Chūxuè hěn duō.",
+      "ko": "피가 많이 나요.",
+      "ko_rr": "Piga mani nayo."
+    },
+    {
+      "id": "emergency-09",
+      "category": "emergency",
+      "speaker": "both",
+      "vi": "Đứa bé bị co giật.",
+      "en": "The child is having a seizure.",
+      "zh": "孩子在抽搐。",
+      "zh_pinyin": "Háizi zài chōuchù.",
+      "ko": "아이가 경련을 일으켜요.",
+      "ko_rr": "Aiga gyeongnyeoneul ireukyeoyo."
+    },
+    {
+      "id": "emergency-10",
+      "category": "emergency",
+      "speaker": "patient",
+      "vi": "Tôi bị dị ứng nặng.",
+      "en": "I am having a severe allergic reaction.",
+      "zh": "我过敏反应很严重。",
+      "zh_pinyin": "Wǒ guòmǐn fǎnyìng hěn yánzhòng.",
+      "ko": "알레르기 반응이 심해요.",
+      "ko_rr": "Allereugi baneungi simhaeyo."
+    },
+    {
+      "id": "emergency-11",
+      "category": "emergency",
+      "speaker": "staff",
+      "vi": "Đừng cử động.",
+      "en": "Don't move.",
+      "zh": "别动。",
+      "zh_pinyin": "Bié dòng.",
+      "ko": "움직이지 마세요.",
+      "ko_rr": "Umjigiji maseyo."
+    },
+    {
+      "id": "emergency-12",
+      "category": "emergency",
+      "speaker": "staff",
+      "vi": "Bình tĩnh, chúng tôi đang giúp anh chị.",
+      "en": "Stay calm, we are helping you.",
+      "zh": "别紧张，我们在帮您。",
+      "zh_pinyin": "Bié jǐnzhāng, wǒmen zài bāng nín.",
+      "ko": "진정하세요, 저희가 도와드릴게요.",
+      "ko_rr": "Jinjeonghaseyo, jeohuiga dowadeurilgeyo."
+    },
+    {
+      "id": "emergency-13",
+      "category": "emergency",
+      "speaker": "staff",
+      "vi": "Anh chị có nghe tôi nói không?",
+      "en": "Can you hear me?",
+      "zh": "您能听见我说话吗？",
+      "zh_pinyin": "Nín néng tīngjiàn wǒ shuōhuà ma?",
+      "ko": "제 말 들리세요?",
+      "ko_rr": "Je mal deulliseyo?"
+    },
+    {
+      "id": "emergency-14",
+      "category": "emergency",
+      "speaker": "both",
+      "vi": "Ở đây có người cần giúp!",
+      "en": "Someone here needs help!",
+      "zh": "这里有人需要帮助！",
+      "zh_pinyin": "Zhèlǐ yǒu rén xūyào bāngzhù!",
+      "ko": "여기 도움이 필요한 사람이 있어요!",
+      "ko_rr": "Yeogi doumi piryohan sarami isseoyo!"
+    },
+    {
+      "id": "emergency-15",
+      "category": "emergency",
+      "speaker": "patient",
+      "vi": "Tôi thấy rất khó chịu.",
+      "en": "I feel very unwell.",
+      "zh": "我很不舒服。",
+      "zh_pinyin": "Wǒ hěn bù shūfu.",
+      "ko": "몸이 너무 안 좋아요.",
+      "ko_rr": "Momi neomu an joayo."
+    },
+    {
+      "id": "emergency-16",
+      "category": "emergency",
+      "speaker": "staff",
+      "vi": "Bác sĩ đang đến.",
+      "en": "The doctor is coming.",
+      "zh": "医生马上就来。",
+      "zh_pinyin": "Yīshēng mǎshàng jiù lái.",
+      "ko": "의사 선생님이 곧 오실 거예요.",
+      "ko_rr": "Uisa seonsaengnimi got osil geoyeyo."
+    },
+    {
+      "id": "emergency-17",
+      "category": "emergency",
+      "speaker": "staff",
+      "vi": "Chúng tôi sẽ đưa anh chị vào phòng cấp cứu.",
+      "en": "We will take you to the emergency room.",
+      "zh": "我们送您去急诊室。",
+      "zh_pinyin": "Wǒmen sòng nín qù jízhěnshì.",
+      "ko": "응급실로 모셔다 드릴게요.",
+      "ko_rr": "Eunggeupsillo mosyeoda deurilgeyo."
+    },
+    {
+      "id": "followup-01",
+      "category": "followup",
+      "speaker": "staff",
+      "vi": "Anh chị nghỉ ngơi nhiều nhé.",
+      "en": "Get plenty of rest.",
+      "zh": "您要多休息。",
+      "zh_pinyin": "Nín yào duō xiūxi.",
+      "ko": "푹 쉬세요.",
+      "ko_rr": "Puk swiseyo."
+    },
+    {
+      "id": "followup-02",
+      "category": "followup",
+      "speaker": "staff",
+      "vi": "Uống nhiều nước nhé.",
+      "en": "Drink plenty of water.",
+      "zh": "多喝水。",
+      "zh_pinyin": "Duō hē shuǐ.",
+      "ko": "물을 많이 드세요.",
+      "ko_rr": "Mureul mani deuseyo."
+    },
+    {
+      "id": "followup-03",
+      "category": "followup",
+      "speaker": "staff",
+      "vi": "Ăn đồ dễ tiêu.",
+      "en": "Eat food that is easy to digest.",
+      "zh": "吃容易消化的东西。",
+      "zh_pinyin": "Chī róngyì xiāohuà de dōngxi.",
+      "ko": "소화가 잘 되는 음식을 드세요.",
+      "ko_rr": "Sohwaga jal doeneun eumsigeul deuseyo."
+    },
+    {
+      "id": "followup-04",
+      "category": "followup",
+      "speaker": "staff",
+      "vi": "Đừng uống rượu bia.",
+      "en": "Do not drink alcohol.",
+      "zh": "不要喝酒。",
+      "zh_pinyin": "Bù yào hē jiǔ.",
+      "ko": "술은 드시지 마세요.",
+      "ko_rr": "Sureun deusiji maseyo."
+    },
+    {
+      "id": "followup-05",
+      "category": "followup",
+      "speaker": "staff",
+      "vi": "Đừng hút thuốc.",
+      "en": "Do not smoke.",
+      "zh": "不要抽烟。",
+      "zh_pinyin": "Bù yào chōuyān.",
+      "ko": "담배는 피우지 마세요.",
+      "ko_rr": "Dambaeneun piuji maseyo."
+    },
+    {
+      "id": "followup-06",
+      "category": "followup",
+      "speaker": "staff",
+      "vi": "Ba ngày nữa anh chị quay lại khám.",
+      "en": "Come back in three days.",
+      "zh": "三天后再来复查。",
+      "zh_pinyin": "Sān tiān hòu zài lái fùchá.",
+      "ko": "삼 일 후에 다시 오세요.",
+      "ko_rr": "Sam il hue dasi oseyo."
+    },
+    {
+      "id": "followup-07",
+      "category": "followup",
+      "speaker": "staff",
+      "vi": "Một tuần nữa anh chị tái khám.",
+      "en": "Come back for a check-up in one week.",
+      "zh": "一个星期后来复诊。",
+      "zh_pinyin": "Yī gè xīngqī hòu lái fùzhěn.",
+      "ko": "일주일 후에 다시 진료 보러 오세요.",
+      "ko_rr": "Iljuil hue dasi jillyo boreo oseyo."
+    },
+    {
+      "id": "followup-08",
+      "category": "followup",
+      "speaker": "staff",
+      "vi": "Nếu nặng hơn thì quay lại ngay.",
+      "en": "If it gets worse, come back right away.",
+      "zh": "如果加重了，请马上回来。",
+      "zh_pinyin": "Rúguǒ jiāzhòng le, qǐng mǎshàng huílái.",
+      "ko": "더 심해지면 바로 다시 오세요.",
+      "ko_rr": "Deo simhaejimyeon baro dasi oseyo."
+    },
+    {
+      "id": "followup-09",
+      "category": "followup",
+      "speaker": "staff",
+      "vi": "Nếu sốt cao thì đến bệnh viện ngay.",
+      "en": "If you have a high fever, go to the hospital at once.",
+      "zh": "如果发高烧，请马上去医院。",
+      "zh_pinyin": "Rúguǒ fā gāoshāo, qǐng mǎshàng qù yīyuàn.",
+      "ko": "열이 많이 나면 바로 병원에 가세요.",
+      "ko_rr": "Yeori mani namyeon baro byeongwone gaseyo."
+    },
+    {
+      "id": "followup-10",
+      "category": "followup",
+      "speaker": "staff",
+      "vi": "Lần sau mang theo kết quả xét nghiệm.",
+      "en": "Bring your test results next time.",
+      "zh": "下次复诊请带上检查结果。",
+      "zh_pinyin": "Xià cì fùzhěn qǐng dàishàng jiǎnchá jiéguǒ.",
+      "ko": "다음에 오실 때 검사 결과를 가져오세요.",
+      "ko_rr": "Daeume osil ttae geomsa gyeolgwareul gajyeooseyo."
+    },
+    {
+      "id": "followup-11",
+      "category": "followup",
+      "speaker": "staff",
+      "vi": "Anh chị có hỏi gì nữa không?",
+      "en": "Do you have any questions?",
+      "zh": "您还有什么问题吗？",
+      "zh_pinyin": "Nín hái yǒu shénme wèntí ma?",
+      "ko": "궁금한 점 있으세요?",
+      "ko_rr": "Gunggeumhan jeom isseuseyo?"
+    },
+    {
+      "id": "followup-12",
+      "category": "followup",
+      "speaker": "patient",
+      "vi": "Khi nào tôi phải tái khám?",
+      "en": "When should I come back?",
+      "zh": "我什么时候来复诊？",
+      "zh_pinyin": "Wǒ shénme shíhou lái fùzhěn?",
+      "ko": "언제 다시 와야 해요?",
+      "ko_rr": "Eonje dasi waya haeyo?"
+    },
+    {
+      "id": "followup-13",
+      "category": "followup",
+      "speaker": "staff",
+      "vi": "Hôm nay anh chị có thể về nhà.",
+      "en": "You can go home today.",
+      "zh": "您今天可以回家了。",
+      "zh_pinyin": "Nín jīntiān kěyǐ huí jiā le.",
+      "ko": "오늘 집에 가셔도 돼요.",
+      "ko_rr": "Oneul jibe gasyeodo dwaeyo."
+    },
+    {
+      "id": "followup-14",
+      "category": "followup",
+      "speaker": "staff",
+      "vi": "Anh chị đặt lịch tái khám ở quầy lễ tân.",
+      "en": "Please book your follow-up visit at reception.",
+      "zh": "请在前台预约复诊。",
+      "zh_pinyin": "Qǐng zài qiántái yùyuē fùzhěn.",
+      "ko": "접수처에서 다음 진료를 예약해 주세요.",
+      "ko_rr": "Jeopsucheoeseo daeum jillyoreul yeyakae juseyo."
+    },
+    {
+      "id": "followup-15",
+      "category": "followup",
+      "speaker": "patient",
+      "vi": "Tôi có cần chú ý điều gì không?",
+      "en": "Is there anything I should be careful about?",
+      "zh": "有什么需要注意的吗？",
+      "zh_pinyin": "Yǒu shénme xūyào zhùyì de ma?",
+      "ko": "조심해야 할 것이 있어요?",
+      "ko_rr": "Josimhaeya hal geosi isseoyo?"
+    },
+    {
+      "id": "followup-16",
+      "category": "followup",
+      "speaker": "staff",
+      "vi": "Lịch hẹn của anh chị là chín giờ sáng thứ hai tuần sau.",
+      "en": "Your appointment is next Monday at nine in the morning.",
+      "zh": "您的预约是下星期一上午九点。",
+      "zh_pinyin": "Nín de yùyuē shì xià xīngqīyī shàngwǔ jiǔ diǎn.",
+      "ko": "예약은 다음 주 월요일 오전 아홉 시예요.",
+      "ko_rr": "Yeyageun daeum ju woryoil ojeon ahop siyeyo."
+    },
+    {
+      "id": "followup-17",
+      "category": "followup",
+      "speaker": "patient",
+      "vi": "Tôi có thể đổi lịch hẹn không?",
+      "en": "Can I change my appointment?",
+      "zh": "我可以改预约时间吗？",
+      "zh_pinyin": "Wǒ kěyǐ gǎi yùyuē shíjiān ma?",
+      "ko": "예약을 바꿀 수 있어요?",
+      "ko_rr": "Yeyageul bakkul su isseoyo?"
+    },
+    {
+      "id": "thanks-01",
+      "category": "thanks",
+      "speaker": "both",
+      "vi": "Cảm ơn.",
+      "en": "Thank you.",
+      "zh": "谢谢。",
+      "zh_pinyin": "Xièxie.",
+      "ko": "감사합니다.",
+      "ko_rr": "Gamsahamnida."
+    },
+    {
+      "id": "thanks-02",
+      "category": "thanks",
+      "speaker": "patient",
+      "vi": "Cảm ơn bác sĩ nhiều.",
+      "en": "Thank you so much, doctor.",
+      "zh": "非常感谢您，医生。",
+      "zh_pinyin": "Fēicháng gǎnxiè nín, yīshēng.",
+      "ko": "선생님, 정말 감사합니다.",
+      "ko_rr": "Seonsaengnim, jeongmal gamsahamnida."
+    },
+    {
+      "id": "thanks-03",
+      "category": "thanks",
+      "speaker": "patient",
+      "vi": "Cảm ơn đã giúp tôi.",
+      "en": "Thank you for your help.",
+      "zh": "谢谢您的帮助。",
+      "zh_pinyin": "Xièxie nín de bāngzhù.",
+      "ko": "도와주셔서 감사합니다.",
+      "ko_rr": "Dowajusyeoseo gamsahamnida."
+    },
+    {
+      "id": "thanks-04",
+      "category": "thanks",
+      "speaker": "both",
+      "vi": "Không có gì.",
+      "en": "You're welcome.",
+      "zh": "不客气。",
+      "zh_pinyin": "Bù kèqi.",
+      "ko": "천만에요.",
+      "ko_rr": "Cheonmaneyo."
+    },
+    {
+      "id": "thanks-05",
+      "category": "thanks",
+      "speaker": "both",
+      "vi": "Xin lỗi.",
+      "en": "I'm sorry.",
+      "zh": "对不起。",
+      "zh_pinyin": "Duìbuqǐ.",
+      "ko": "죄송합니다.",
+      "ko_rr": "Joesonghamnida."
+    },
+    {
+      "id": "thanks-06",
+      "category": "thanks",
+      "speaker": "both",
+      "vi": "Không sao đâu.",
+      "en": "That's all right.",
+      "zh": "没关系。",
+      "zh_pinyin": "Méi guānxi.",
+      "ko": "괜찮아요.",
+      "ko_rr": "Gwaenchanayo."
+    },
+    {
+      "id": "thanks-07",
+      "category": "thanks",
+      "speaker": "staff",
+      "vi": "Chúc anh chị mau khỏe.",
+      "en": "Get well soon.",
+      "zh": "祝您早日康复。",
+      "zh_pinyin": "Zhù nín zǎorì kāngfù.",
+      "ko": "빨리 나으세요.",
+      "ko_rr": "Ppalli naeuseyo."
+    },
+    {
+      "id": "thanks-08",
+      "category": "thanks",
+      "speaker": "staff",
+      "vi": "Đi đường cẩn thận nhé.",
+      "en": "Take care on your way home.",
+      "zh": "路上小心。",
+      "zh_pinyin": "Lùshang xiǎoxīn.",
+      "ko": "조심히 가세요.",
+      "ko_rr": "Josimhi gaseyo."
+    },
+    {
+      "id": "thanks-09",
+      "category": "thanks",
+      "speaker": "staff",
+      "vi": "Tạm biệt.",
+      "en": "Goodbye.",
+      "zh": "再见。",
+      "zh_pinyin": "Zàijiàn.",
+      "ko": "안녕히 가세요.",
+      "ko_rr": "Annyeonghi gaseyo."
+    },
+    {
+      "id": "thanks-10",
+      "category": "thanks",
+      "speaker": "patient",
+      "vi": "Chào bác sĩ, tôi về ạ.",
+      "en": "Goodbye, doctor.",
+      "zh": "医生，再见。",
+      "zh_pinyin": "Yīshēng, zàijiàn.",
+      "ko": "선생님, 안녕히 계세요.",
+      "ko_rr": "Seonsaengnim, annyeonghi gyeseyo."
+    },
+    {
+      "id": "thanks-11",
+      "category": "thanks",
+      "speaker": "both",
+      "vi": "Hẹn gặp lại.",
+      "en": "See you next time.",
+      "zh": "下次见。",
+      "zh_pinyin": "Xià cì jiàn.",
+      "ko": "다음에 뵐게요.",
+      "ko_rr": "Daeume boelgeyo."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "chao-hoi",
+      "vi": "Chào hỏi",
+      "en": "Greetings",
+      "icon": "greetings",
+      "use_vi": "Mở đầu buổi khám, xin nói chậm, nhờ nhắc lại.",
+      "unit": "lam-quen",
+      "level": 1,
+      "phrases": [
+        "greetings-01",
+        "greetings-02",
+        "greetings-03",
+        "greetings-04",
+        "greetings-06",
+        "greetings-07",
+        "greetings-08",
+        "greetings-09"
+      ]
+    },
+    {
+      "id": "co-khong",
+      "vi": "Vâng, không, tôi hiểu",
+      "en": "Yes, no, I understand",
+      "icon": "basics",
+      "use_vi": "Trả lời ngắn: vâng, không, hiểu rồi, không biết, nhờ viết ra.",
+      "unit": "lam-quen",
+      "level": 1,
+      "phrases": [
+        "basics-01",
+        "basics-02",
+        "basics-03",
+        "basics-04",
+        "basics-05",
+        "basics-06",
+        "basics-07"
+      ]
+    },
+    {
+      "id": "hoi-tham",
+      "vi": "Hỏi thăm & nhờ giúp",
+      "en": "Checking in & asking for help",
+      "icon": "greetings",
+      "use_vi": "Gọi nhân viên, hỏi thăm người bệnh, xin người phiên dịch.",
+      "unit": "lam-quen",
+      "level": 1,
+      "phrases": [
+        "greetings-13",
+        "greetings-05",
+        "greetings-12",
+        "greetings-10",
+        "greetings-11",
+        "thanks-03"
+      ]
+    },
+    {
+      "id": "con-so",
+      "vi": "Con số",
+      "en": "Numbers",
+      "icon": "basics",
+      "use_vi": "Đếm từ một đến mười; số thứ tự, số phòng, số tầng, số phút.",
+      "unit": "lam-quen",
+      "level": 1,
+      "phrases": [
+        "basics-08",
+        "basics-09",
+        "intake-20",
+        "intake-11",
+        "intake-22",
+        "directions-05"
+      ]
+    },
+    {
+      "id": "gio-ngay",
+      "vi": "Giờ & ngày",
+      "en": "Time & days",
+      "icon": "basics",
+      "use_vi": "Hỏi và nói giờ, giờ mở cửa, thứ trong tuần.",
+      "unit": "lam-quen",
+      "level": 1,
+      "phrases": [
+        "basics-10",
+        "basics-11",
+        "basics-12",
+        "basics-13",
+        "basics-14",
+        "time-14"
+      ]
+    },
+    {
+      "id": "dang-ky",
+      "vi": "Đăng ký khám",
+      "en": "Registering",
+      "icon": "intake",
+      "use_vi": "Ở quầy lễ tân: đăng ký, đặt lịch, điền phiếu, ký tên.",
+      "unit": "tiep-don",
+      "level": 1,
+      "phrases": [
+        "intake-14",
+        "intake-15",
+        "intake-12",
+        "intake-23",
+        "intake-06",
+        "intake-07",
+        "intake-08"
+      ]
+    },
+    {
+      "id": "thong-tin",
+      "vi": "Thông tin cá nhân",
+      "en": "Personal details",
+      "icon": "intake",
+      "use_vi": "Hỏi tên, tuổi, ngày sinh, số điện thoại, xem hộ chiếu.",
+      "unit": "tiep-don",
+      "level": 1,
+      "phrases": [
+        "intake-01",
+        "intake-02",
+        "intake-03",
+        "intake-19",
+        "intake-16",
+        "intake-17"
+      ]
+    },
+    {
+      "id": "cho-kham",
+      "vi": "Chờ đến lượt",
+      "en": "Waiting your turn",
+      "icon": "intake",
+      "use_vi": "Nhận số thứ tự, hỏi chờ bao lâu, đến lượt vào phòng khám.",
+      "unit": "tiep-don",
+      "level": 1,
+      "phrases": [
+        "intake-20",
+        "intake-13",
+        "intake-22",
+        "intake-09",
+        "intake-10",
+        "intake-21",
+        "intake-11"
+      ]
+    },
+    {
+      "id": "hoi-duong",
+      "vi": "Hỏi đường",
+      "en": "Asking the way",
+      "icon": "directions",
+      "use_vi": "Người bệnh hỏi nhà vệ sinh, quầy đăng ký, nhà thuốc, phòng cấp cứu.",
+      "unit": "tiep-don",
+      "level": 1,
+      "phrases": [
+        "greetings-13",
+        "directions-01",
+        "directions-02",
+        "directions-03",
+        "directions-04",
+        "emergency-04"
+      ]
+    },
+    {
+      "id": "chi-duong",
+      "vi": "Chỉ đường",
+      "en": "Giving directions",
+      "icon": "directions",
+      "use_vi": "Nhân viên chỉ đường: tầng mấy, đi thẳng, rẽ trái, rẽ phải.",
+      "unit": "tiep-don",
+      "level": 2,
+      "phrases": [
+        "directions-05",
+        "directions-06",
+        "directions-07",
+        "directions-08",
+        "directions-09",
+        "directions-10"
+      ]
+    },
+    {
+      "id": "trieu-chung",
+      "vi": "Triệu chứng",
+      "en": "Symptoms",
+      "icon": "symptoms",
+      "use_vi": "Người bệnh kể sốt, ho, buồn nôn, chóng mặt, khó thở.",
+      "unit": "trieu-chung-con-dau",
+      "level": 1,
+      "phrases": [
+        "symptoms-01",
+        "symptoms-02",
+        "symptoms-04",
+        "symptoms-06",
+        "symptoms-08",
+        "symptoms-09",
+        "symptoms-12"
+      ]
+    },
+    {
+      "id": "trieu-chung-khac",
+      "vi": "Triệu chứng khác",
+      "en": "More symptoms",
+      "icon": "symptoms",
+      "use_vi": "Cảm, sổ mũi, nôn, táo bón, nổi mẩn, mất ngủ, chán ăn.",
+      "unit": "trieu-chung-con-dau",
+      "level": 2,
+      "phrases": [
+        "symptoms-14",
+        "symptoms-03",
+        "symptoms-05",
+        "symptoms-07",
+        "symptoms-10",
+        "symptoms-11",
+        "symptoms-13"
+      ]
+    },
+    {
+      "id": "bac-si-hoi",
+      "vi": "Bác sĩ hỏi bệnh",
+      "en": "The doctor's questions",
+      "icon": "symptoms",
+      "use_vi": "Bác sĩ hỏi sốt, ho, triệu chứng khác, đã từng bị chưa; người bệnh trả lời.",
+      "unit": "trieu-chung-con-dau",
+      "level": 2,
+      "phrases": [
+        "intake-05",
+        "symptoms-15",
+        "symptoms-18",
+        "symptoms-16",
+        "symptoms-17",
+        "time-12",
+        "time-16"
+      ]
+    },
+    {
+      "id": "dau-o-dau",
+      "vi": "Đau ở đâu",
+      "en": "Where it hurts",
+      "icon": "pain",
+      "use_vi": "Hỏi và chỉ chỗ đau, mức độ đau.",
+      "unit": "trieu-chung-con-dau",
+      "level": 1,
+      "phrases": [
+        "pain-01",
+        "pain-03",
+        "pain-04",
+        "pain-05",
+        "pain-06",
+        "pain-08",
+        "pain-12",
+        "pain-02"
+      ]
+    },
+    {
+      "id": "dau-cho-khac",
+      "vi": "Đau chỗ khác",
+      "en": "More places that hurt",
+      "icon": "pain",
+      "use_vi": "Đau lưng, răng, tai, chân; đau bên trái hay bên phải.",
+      "unit": "trieu-chung-con-dau",
+      "level": 1,
+      "phrases": [
+        "pain-07",
+        "pain-09",
+        "pain-10",
+        "pain-11",
+        "pain-14",
+        "pain-15"
+      ]
+    },
+    {
+      "id": "dau-the-nao",
+      "vi": "Đau thế nào",
+      "en": "What the pain is like",
+      "icon": "pain",
+      "use_vi": "Tả cơn đau: nhói hay âm ỉ, mức mấy, đau nhiều hay ít.",
+      "unit": "trieu-chung-con-dau",
+      "level": 2,
+      "phrases": [
+        "pain-13",
+        "pain-17",
+        "pain-18",
+        "pain-16",
+        "time-11",
+        "time-17",
+        "time-18"
+      ]
+    },
+    {
+      "id": "tu-khi-nao",
+      "vi": "Bị từ khi nào",
+      "en": "Since when",
+      "icon": "time",
+      "use_vi": "Hỏi và trả lời bị từ khi nào, được bao lâu rồi.",
+      "unit": "trieu-chung-con-dau",
+      "level": 1,
+      "phrases": [
+        "time-01",
+        "time-02",
+        "time-14",
+        "time-15",
+        "time-13",
+        "time-03",
+        "time-04"
+      ]
+    },
+    {
+      "id": "dien-bien",
+      "vi": "Diễn biến",
+      "en": "How it is changing",
+      "icon": "time",
+      "use_vi": "Đau đột ngột, liên tục hay từng cơn, nặng hơn hay đã đỡ.",
+      "unit": "trieu-chung-con-dau",
+      "level": 2,
+      "phrases": [
+        "time-05",
+        "time-06",
+        "time-07",
+        "time-08",
+        "time-09",
+        "time-10"
+      ]
+    },
+    {
+      "id": "di-ung",
+      "vi": "Dị ứng & tiền sử",
+      "en": "Allergies & history",
+      "icon": "allergy",
+      "use_vi": "Hỏi dị ứng thuốc, thuốc đang dùng, bệnh nền, mang thai.",
+      "unit": "tien-su",
+      "level": 2,
+      "phrases": [
+        "allergy-01",
+        "allergy-02",
+        "allergy-03",
+        "allergy-04",
+        "allergy-06",
+        "allergy-07",
+        "allergy-10"
+      ]
+    },
+    {
+      "id": "benh-nen",
+      "vi": "Bệnh nền & thuốc đang dùng",
+      "en": "Conditions & current medicine",
+      "icon": "allergy",
+      "use_vi": "Hỏi bệnh nền và thuốc đang uống: hen suyễn, bệnh tim, thuốc huyết áp.",
+      "unit": "tien-su",
+      "level": 2,
+      "phrases": [
+        "allergy-14",
+        "allergy-15",
+        "allergy-08",
+        "allergy-09",
+        "allergy-05",
+        "allergy-16"
+      ]
+    },
+    {
+      "id": "tien-su-khac",
+      "vi": "Tiền sử khác",
+      "en": "More history",
+      "icon": "allergy",
+      "use_vi": "Hỏi phẫu thuật, bệnh trong gia đình, hút thuốc, mang thai.",
+      "unit": "tien-su",
+      "level": 3,
+      "phrases": [
+        "allergy-12",
+        "allergy-13",
+        "allergy-11",
+        "allergy-17",
+        "allergy-18"
+      ]
+    },
+    {
+      "id": "bat-dau-kham",
+      "vi": "Bắt đầu khám",
+      "en": "Starting the examination",
+      "icon": "exam",
+      "use_vi": "Xin phép khám, mời nằm xuống, thả lỏng, há miệng, ngồi dậy.",
+      "unit": "kham-xet-nghiem",
+      "level": 1,
+      "phrases": [
+        "exam-14",
+        "exam-01",
+        "exam-17",
+        "exam-05",
+        "exam-02",
+        "exam-24"
+      ]
+    },
+    {
+      "id": "hit-tho",
+      "vi": "Hít vào, thở ra",
+      "en": "Breathing instructions",
+      "icon": "exam",
+      "use_vi": "Khi nghe phổi hoặc chụp phim: hít sâu, thở ra, nín thở, giữ yên.",
+      "unit": "kham-xet-nghiem",
+      "level": 2,
+      "phrases": [
+        "exam-03",
+        "exam-04",
+        "exam-19",
+        "exam-20",
+        "exam-18"
+      ]
+    },
+    {
+      "id": "do-kham",
+      "vi": "Đo & ấn khám",
+      "en": "Measuring & pressing",
+      "icon": "exam",
+      "use_vi": "Đo huyết áp, nhiệt độ, ấn chỗ đau; trấn an là không đau.",
+      "unit": "kham-xet-nghiem",
+      "level": 2,
+      "phrases": [
+        "exam-09",
+        "exam-06",
+        "exam-21",
+        "exam-07",
+        "exam-08",
+        "exam-23",
+        "exam-15",
+        "exam-16"
+      ]
+    },
+    {
+      "id": "xet-nghiem",
+      "vi": "Xét nghiệm",
+      "en": "Tests",
+      "icon": "exam",
+      "use_vi": "Lấy máu, nước tiểu, chụp X-quang; hỏi khi nào có kết quả.",
+      "unit": "kham-xet-nghiem",
+      "level": 2,
+      "phrases": [
+        "exam-10",
+        "exam-11",
+        "exam-12",
+        "exam-22",
+        "exam-13",
+        "exam-25",
+        "followup-10"
+      ]
+    },
+    {
+      "id": "thuoc-lieu",
+      "vi": "Thuốc & liều",
+      "en": "Medicine & dose",
+      "icon": "medicine",
+      "use_vi": "Dặn uống mấy viên, mấy lần, trước hay sau ăn.",
+      "unit": "dung-thuoc",
+      "level": 2,
+      "phrases": [
+        "medicine-02",
+        "medicine-03",
+        "medicine-04",
+        "medicine-06",
+        "medicine-08",
+        "medicine-09",
+        "medicine-11"
+      ]
+    },
+    {
+      "id": "don-thuoc",
+      "vi": "Đơn thuốc & cách dùng",
+      "en": "Prescription & how to take it",
+      "icon": "medicine",
+      "use_vi": "Nhận đơn, hỏi uống bao lâu, trước hay sau ăn, theo hướng dẫn trên nhãn.",
+      "unit": "dung-thuoc",
+      "level": 2,
+      "phrases": [
+        "medicine-01",
+        "medicine-05",
+        "medicine-07",
+        "medicine-18",
+        "medicine-21",
+        "medicine-22",
+        "medicine-19"
+      ]
+    },
+    {
+      "id": "luu-y-thuoc",
+      "vi": "Lưu ý khi dùng thuốc",
+      "en": "Things to know about your medicine",
+      "icon": "medicine",
+      "use_vi": "Uống hết thuốc, thuốc gây buồn ngủ, quên liều, tác dụng phụ.",
+      "unit": "dung-thuoc",
+      "level": 3,
+      "phrases": [
+        "medicine-10",
+        "medicine-12",
+        "medicine-13",
+        "medicine-14",
+        "medicine-20"
+      ]
+    },
+    {
+      "id": "thanh-toan",
+      "vi": "Thanh toán",
+      "en": "Paying",
+      "icon": "payment",
+      "use_vi": "Ở quầy thu ngân: hỏi giá, trả tiền mặt hay thẻ, nhận hóa đơn.",
+      "unit": "thanh-toan-nhan-thuoc",
+      "level": 1,
+      "phrases": [
+        "payment-01",
+        "payment-02",
+        "payment-03",
+        "payment-06",
+        "payment-05",
+        "payment-04",
+        "payment-07"
+      ]
+    },
+    {
+      "id": "bao-hiem",
+      "vi": "Bảo hiểm",
+      "en": "Insurance",
+      "icon": "payment",
+      "use_vi": "Hỏi và đưa thẻ bảo hiểm, hỏi bảo hiểm có chi trả không.",
+      "unit": "thanh-toan-nhan-thuoc",
+      "level": 2,
+      "phrases": [
+        "intake-04",
+        "intake-18",
+        "payment-09",
+        "payment-08",
+        "payment-10"
+      ]
+    },
+    {
+      "id": "quay-thuoc",
+      "vi": "Ở quầy thuốc",
+      "en": "At the pharmacy counter",
+      "icon": "medicine",
+      "use_vi": "Đưa đơn, nhận thuốc, hỏi uống trước hay sau ăn.",
+      "unit": "thanh-toan-nhan-thuoc",
+      "level": 2,
+      "phrases": [
+        "medicine-15",
+        "medicine-16",
+        "medicine-17",
+        "basics-06",
+        "medicine-22",
+        "medicine-06"
+      ]
+    },
+    {
+      "id": "khan-cap",
+      "vi": "Khẩn cấp",
+      "en": "Emergency",
+      "icon": "emergency",
+      "use_vi": "Gọi giúp, gọi bác sĩ, xe cấp cứu; không thở được, chảy máu.",
+      "unit": "cap-cuu",
+      "level": 1,
+      "phrases": [
+        "emergency-01",
+        "emergency-02",
+        "emergency-03",
+        "emergency-05",
+        "emergency-06",
+        "emergency-08",
+        "emergency-13"
+      ]
+    },
+    {
+      "id": "goi-giup",
+      "vi": "Gọi người giúp",
+      "en": "Getting help",
+      "icon": "emergency",
+      "use_vi": "Báo có người cần giúp, người ngất, trẻ co giật, dị ứng nặng.",
+      "unit": "cap-cuu",
+      "level": 2,
+      "phrases": [
+        "emergency-14",
+        "emergency-04",
+        "emergency-15",
+        "emergency-07",
+        "emergency-09",
+        "emergency-10"
+      ]
+    },
+    {
+      "id": "tran-an",
+      "vi": "Trấn an người bệnh",
+      "en": "Calming the patient",
+      "icon": "emergency",
+      "use_vi": "Nhân viên trấn an, dặn đừng cử động, báo bác sĩ đang đến.",
+      "unit": "cap-cuu",
+      "level": 2,
+      "phrases": [
+        "emergency-12",
+        "emergency-11",
+        "emergency-13",
+        "emergency-16",
+        "emergency-17"
+      ]
+    },
+    {
+      "id": "dan-do",
+      "vi": "Dặn dò khi về",
+      "en": "Advice for going home",
+      "icon": "followup",
+      "use_vi": "Nghỉ ngơi, uống nhiều nước, ăn đồ dễ tiêu, không rượu bia, không thuốc lá.",
+      "unit": "ra-ve",
+      "level": 1,
+      "phrases": [
+        "followup-13",
+        "followup-01",
+        "followup-02",
+        "followup-03",
+        "followup-04",
+        "followup-05"
+      ]
+    },
+    {
+      "id": "tai-kham",
+      "vi": "Hẹn tái khám",
+      "en": "Booking the follow-up",
+      "icon": "followup",
+      "use_vi": "Hẹn ngày giờ tái khám, đổi lịch, dặn quay lại ngay nếu nặng hơn.",
+      "unit": "ra-ve",
+      "level": 3,
+      "phrases": [
+        "followup-07",
+        "followup-14",
+        "followup-16",
+        "followup-17",
+        "followup-08",
+        "followup-09"
+      ]
+    },
+    {
+      "id": "hoi-truoc-khi-ve",
+      "vi": "Hỏi trước khi về",
+      "en": "Questions before you leave",
+      "icon": "followup",
+      "use_vi": "Hỏi cần chú ý gì, khi nào tái khám, xác nhận đã hiểu.",
+      "unit": "ra-ve",
+      "level": 2,
+      "phrases": [
+        "followup-11",
+        "followup-15",
+        "followup-12",
+        "followup-06",
+        "basics-04"
+      ]
+    },
+    {
+      "id": "cam-on-hen-gap",
+      "vi": "Cảm ơn & hẹn gặp",
+      "en": "Thanks & see you",
+      "icon": "thanks",
+      "use_vi": "Cảm ơn, xin lỗi, chúc mau khỏe, hẹn ngày tái khám.",
+      "unit": "ra-ve",
+      "level": 1,
+      "phrases": [
+        "thanks-01",
+        "thanks-02",
+        "thanks-04",
+        "thanks-05",
+        "thanks-07",
+        "followup-06",
+        "followup-12",
+        "thanks-09"
+      ]
+    },
+    {
+      "id": "tam-biet",
+      "vi": "Tạm biệt",
+      "en": "Saying goodbye",
+      "icon": "thanks",
+      "use_vi": "Cảm ơn vì đã giúp, đáp lời xin lỗi, chào ra về, hẹn gặp lại.",
+      "unit": "ra-ve",
+      "level": 1,
+      "phrases": [
+        "thanks-03",
+        "thanks-06",
+        "thanks-08",
+        "thanks-10",
+        "thanks-11"
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "lam-quen",
+      "vi": "Làm quen",
+      "en": "First contact",
+      "lessons": [
+        "chao-hoi",
+        "co-khong",
+        "hoi-tham",
+        "con-so",
+        "gio-ngay"
+      ]
+    },
+    {
+      "id": "tiep-don",
+      "vi": "Tiếp đón & đăng ký",
+      "en": "Reception & registration",
+      "lessons": [
+        "dang-ky",
+        "thong-tin",
+        "cho-kham",
+        "hoi-duong",
+        "chi-duong"
+      ]
+    },
+    {
+      "id": "trieu-chung-con-dau",
+      "vi": "Triệu chứng & cơn đau",
+      "en": "Symptoms & pain",
+      "lessons": [
+        "trieu-chung",
+        "trieu-chung-khac",
+        "bac-si-hoi",
+        "dau-o-dau",
+        "dau-cho-khac",
+        "dau-the-nao",
+        "tu-khi-nao",
+        "dien-bien"
+      ]
+    },
+    {
+      "id": "tien-su",
+      "vi": "Tiền sử & dị ứng",
+      "en": "History & allergies",
+      "lessons": [
+        "di-ung",
+        "benh-nen",
+        "tien-su-khac"
+      ]
+    },
+    {
+      "id": "kham-xet-nghiem",
+      "vi": "Khám & xét nghiệm",
+      "en": "Examination & tests",
+      "lessons": [
+        "bat-dau-kham",
+        "hit-tho",
+        "do-kham",
+        "xet-nghiem"
+      ]
+    },
+    {
+      "id": "dung-thuoc",
+      "vi": "Dùng thuốc",
+      "en": "Medicine",
+      "lessons": [
+        "thuoc-lieu",
+        "don-thuoc",
+        "luu-y-thuoc"
+      ]
+    },
+    {
+      "id": "thanh-toan-nhan-thuoc",
+      "vi": "Thanh toán & nhận thuốc",
+      "en": "Payment & pharmacy counter",
+      "lessons": [
+        "thanh-toan",
+        "bao-hiem",
+        "quay-thuoc"
+      ]
+    },
+    {
+      "id": "cap-cuu",
+      "vi": "Cần giúp gấp",
+      "en": "Urgent help",
+      "lessons": [
+        "khan-cap",
+        "goi-giup",
+        "tran-an"
+      ]
+    },
+    {
+      "id": "ra-ve",
+      "vi": "Dặn dò & tái khám",
+      "en": "Going home & follow-up",
+      "lessons": [
+        "dan-do",
+        "tai-kham",
+        "hoi-truoc-khi-ve",
+        "cam-on-hen-gap",
+        "tam-biet"
+      ]
+    }
+  ],
+  "native_review": [
+    {
+      "id": "time-03",
+      "lang": "ko",
+      "why": "삼 일 vs the native count 사흘 (both heard in clinics)."
+    },
+    {
+      "id": "followup-06",
+      "lang": "ko",
+      "why": "삼 일 후에 vs 사흘 후에."
+    },
+    {
+      "id": "pain-12",
+      "lang": "ko",
+      "why": "Reworded to 몇 점 정도 (pain score); check it sounds natural."
+    },
+    {
+      "id": "pain-13",
+      "lang": "ko",
+      "why": "Long either/or question; a shorter form may be more natural."
+    },
+    {
+      "id": "emergency-09",
+      "lang": "ko",
+      "why": "경련을 일으켜요 vs 경련을 해요 in speech."
+    },
+    {
+      "id": "intake-10",
+      "lang": "ko",
+      "why": "성함을 부르면 (honorific) chosen over 이름을 부르면."
+    },
+    {
+      "id": "allergy-01",
+      "lang": "zh",
+      "why": "Reworded to 您有没有药物过敏; check register."
+    },
+    {
+      "id": "exam-12",
+      "lang": "zh",
+      "why": "胸片 is colloquial for a chest X-ray; 胸部X光 is the formal term."
+    },
+    {
+      "id": "pain-07",
+      "lang": "zh/ko",
+      "why": "腰 / 허리 are the lower back; 'back' in EN/VI is broader."
+    },
+    {
+      "id": "time-07",
+      "lang": "vi",
+      "why": "'Lúc đau lúc không' is colloquial; confirm with clinicians."
+    },
+    {
+      "id": "basics-01",
+      "lang": "zh",
+      "why": "Chinese has no single word for yes: 是的 answers 是-questions; other questions repeat the verb (有 / 可以 / 对)."
+    },
+    {
+      "id": "basics-02",
+      "lang": "zh",
+      "why": "不是 denies a 是-question only; elsewhere the negated verb is used (没有 / 不可以)."
+    },
+    {
+      "id": "basics-03",
+      "lang": "ko",
+      "why": "네, 알겠습니다 fits an instruction; after a request for consent a plain 네 is more usual."
+    },
+    {
+      "id": "basics-03",
+      "lang": "vi",
+      "why": "'Vâng, được ạ' is the patient's polite agreement; staff would drop 'ạ'."
+    },
+    {
+      "id": "basics-05",
+      "lang": "zh",
+      "why": "知道 written zhīdào; the dictionary allows a neutral second syllable (zhīdao)."
+    },
+    {
+      "id": "basics-12",
+      "lang": "zh/ko",
+      "why": "诊所 / 병원 for 'clinic': use whatever the site is called (医院, 의원, 클리닉)."
+    },
+    {
+      "id": "greetings-12",
+      "lang": "ko",
+      "why": "몸은 좀 어떠세요 suits a patient already known to be unwell; check as a general opener."
+    },
+    {
+      "id": "intake-14",
+      "lang": "zh",
+      "why": "挂号 is mainland hospital usage for registering; other regions may say 登记."
+    },
+    {
+      "id": "intake-14",
+      "lang": "ko",
+      "why": "Reworded as 'I came to register' (접수하러 왔어요)."
+    },
+    {
+      "id": "intake-20",
+      "lang": "zh",
+      "why": "号码 alone can be heard as a phone number; 您是七号 or 排队号 may be clearer."
+    },
+    {
+      "id": "intake-21",
+      "lang": "ko",
+      "why": "Reworded as 'it is your turn to come in'; check it sounds natural at a desk."
+    },
+    {
+      "id": "directions-05",
+      "lang": "vi/en",
+      "why": "Floors are counted differently by region: 'tầng ba' in the North is 'lầu hai' in the South; 'third floor' is US usage."
+    },
+    {
+      "id": "directions-07",
+      "lang": "ko",
+      "why": "'Turn left' given as 왼쪽으로 가세요 (go left); 왼쪽으로 도세요 is the literal turn. Same for directions-08."
+    },
+    {
+      "id": "directions-09",
+      "lang": "zh",
+      "why": "那边 written nàbiān but 左边 / 右边 (pain-14, pain-15) with neutral bian, following the dictionary; check."
+    },
+    {
+      "id": "time-13",
+      "lang": "ko",
+      "why": "Honorific question about how long the symptom has lasted; 언제부터 그러셨어요 is also common."
+    },
+    {
+      "id": "time-16",
+      "lang": "zh",
+      "why": "以前从来没有过 leaves the object out; check it is clear without context."
+    },
+    {
+      "id": "allergy-14",
+      "lang": "vi",
+      "why": "'bệnh nền' is everyday wording; clinicians may prefer 'bệnh mạn tính'. Same for allergy-15."
+    },
+    {
+      "id": "allergy-14",
+      "lang": "ko",
+      "why": "지병 for a long-term condition; 만성 질환 is the formal term. Same for allergy-15."
+    },
+    {
+      "id": "exam-17",
+      "lang": "ko",
+      "why": "'Relax' given as 몸에 힘을 빼세요 (let the body go loose); 편하게 계세요 is an alternative."
+    },
+    {
+      "id": "exam-18",
+      "lang": "zh",
+      "why": "请保持不动 is slightly formal; 请不要动 is more colloquial."
+    },
+    {
+      "id": "exam-19",
+      "lang": "zh",
+      "why": "屏住呼吸 (bǐngzhù); X-ray rooms often say 憋住气."
+    },
+    {
+      "id": "exam-23",
+      "lang": "vi",
+      "why": "'Có đau không?' is also what staff ask; as a patient line it depends on context."
+    },
+    {
+      "id": "exam-25",
+      "lang": "zh/ko",
+      "why": "Colloquial reassurance (没什么大问题 / 심각한 건 아니에요); check the tone for a doctor."
+    },
+    {
+      "id": "medicine-18",
+      "lang": "ko",
+      "why": "오 일 동안 vs the native count 닷새 동안."
+    },
+    {
+      "id": "medicine-19",
+      "lang": "zh/ko",
+      "why": "'Label' rendered as 说明 (instructions) and 약 봉투에 적힌 대로 (as written on the medicine bag)."
+    },
+    {
+      "id": "payment-01",
+      "lang": "ko",
+      "why": "수납 is the hospital word for paying; 계산해 주세요 is everyday wording."
+    },
+    {
+      "id": "payment-03",
+      "lang": "zh/ko",
+      "why": "越南盾 / 동 for đồng; check how staff really say amounts (二十万 / 이십만)."
+    },
+    {
+      "id": "payment-08",
+      "lang": "zh",
+      "why": "报销 (reimburse) is mainland insurance wording."
+    },
+    {
+      "id": "emergency-16",
+      "lang": "zh/ko",
+      "why": "'Is coming' given as 'will come right away' (马上就来 / 곧 오실 거예요)."
+    },
+    {
+      "id": "emergency-17",
+      "lang": "ko",
+      "why": "모셔다 드릴게요 is very deferential; check it is natural in an emergency."
+    },
+    {
+      "id": "followup-14",
+      "lang": "zh",
+      "why": "前台 (front desk) for reception; a hospital may say 挂号处 or 服务台."
+    },
+    {
+      "id": "followup-15",
+      "lang": "ko",
+      "why": "조심해야 할 것이 있어요? vs 주의할 점이 있어요?"
+    }
+  ]
+}

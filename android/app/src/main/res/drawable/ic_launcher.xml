@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Vivi: mint orb with the cobalt headset (same shapes as web/public/vivi.svg). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="160" android:viewportHeight="160">
+    <path android:fillColor="#EDF2F8" android:pathData="M36,0h88a36,36 0,0 1,36 36v88a36,36 0,0 1,-36 36h-88a36,36 0,0 1,-36 -36v-88a36,36 0,0 1,36 -36z"/>
+    <path android:fillColor="#2FD0A8" android:pathData="M54.5,137a11.5,6.8 0,1 0,23 0a11.5,6.8 0,1 0,-23 0z M82.5,137a11.5,6.8 0,1 0,23 0a11.5,6.8 0,1 0,-23 0z"/>
+    <path android:fillColor="#D9F7EE" android:strokeColor="#35C9A5" android:strokeWidth="2.6" android:pathData="M36,84a44,44 0,1 0,88 0a44,44 0,1 0,-88 0z"/>
+    <path android:fillColor="#13203A" android:pathData="M63.8,82a4.2,5.6 0,1 0,8.4 0a4.2,5.6 0,1 0,-8.4 0z M87.8,82a4.2,5.6 0,1 0,8.4 0a4.2,5.6 0,1 0,-8.4 0z"/>
+    <path android:strokeColor="#13203A" android:strokeWidth="3" android:strokeLineCap="round" android:pathData="M72,95q8,8.5 16,0"/>
+    <path android:strokeColor="#1F5BD8" android:strokeWidth="7.5" android:strokeLineCap="round" android:pathData="M39,84C39,29 121,29 121,84"/>
+    <path android:fillColor="#1F5BD8" android:pathData="M37.5,70a7.5,7.5 0,0 1,7.5 7.5v14a7.5,7.5 0,0 1,-15 0v-14a7.5,7.5 0,0 1,7.5 -7.5z M122.5,70a7.5,7.5 0,0 1,7.5 7.5v14a7.5,7.5 0,0 1,-15 0v-14a7.5,7.5 0,0 1,7.5 -7.5z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M121,78.5h3v12h-3z M116.5,83h12v3h-12z"/>
+    <path android:strokeColor="#1F5BD8" android:strokeWidth="3.2" android:strokeLineCap="round" android:pathData="M37,97Q39,116 60,116"/>
+    <path android:fillColor="#DC3E43" android:pathData="M57.4,116a4.6,4.6 0,1 0,9.2 0a4.6,4.6 0,1 0,-9.2 0z"/>
+</vector>

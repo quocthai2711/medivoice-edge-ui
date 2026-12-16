@@ -1,0 +1,193 @@
+# ============================================================
+# MediVoice Edge — Pipeline Configuration
+# OneVoice AI Challenge 2026
+# ============================================================
+
+pipeline:
+  mode: "cascaded"          # cascaded (ASR → MT → TTS) vs end-to-end
+  streaming: false          # VAD segments microphone input; ASR/MT/TTS are still utterance-level
+  language_pairs:
+    - source: "vi"
+      target: "en"
+    - source: "en"
+      target: "vi"
+
+runtime:
+  # Needed only before the first fine-tuned checkpoints exist. Set false after
+  # GPU outputs are synced so a missing checkpoint can never masquerade as it.
+  allow_base_model_fallback: true
+  # ASR/MT remain mandatory. If TTS startup or synthesis alone fails, preserve
+  # a safety-passed text result and expose a structured degradation.
+  allow_text_only_tts_fallback: true
+  # Intra-op threads for CTranslate2 / faster-whisper. 6 matched 12 on a 6-core
+  # Ryzen 5 5500U (ASR p50 2.12 s vs 2.14 s) and leaves headroom for audio I/O.
+  cpu_threads: 6
+
+audio:
+  sample_rate: 16000        # 16 kHz
+  bit_depth: 16             # 16-bit PCM
+  channels: 1               # Mono
+  chunk_duration_ms: 1000   # Frontend frame; Whisper still needs contextual windows
+  vad_threshold: 0.5        # Fraction of voiced WebRTC 10 ms frames
+  vad_backend: "webrtc"     # Local-only; never fetch a model at runtime
+  vad_aggressiveness: 2     # WebRTC mode 0 (least) to 3 (most aggressive)
+  noise_suppression_enabled: false # Explicit pass-through until backend is clinically validated
+  silence_duration_ms: 800  # Silence before end-of-speech detection
+
+asr:
+  max_input_duration_seconds: 30.0 # Fail closed above Whisper's single-window limit
+  max_new_tokens: 225              # Must terminate with EOS before this cap
+  # Desktop runtime (src/pipeline/asr): one engine per language, chosen by spoken language
+  # ID within the active pair. MEDIVOICE_ASR_ENGINE=whisper serves every language from
+  # its fallback; MEDIVOICE_ASR_ENGINE=legacy uses the old worker path.
+  # Results: docs/submission/ASR_RESULTS_2026-11.md (scripts/eval_asr.py).
+  engines:
+    vi:
+      type: "sherpa_transducer"      # gipformer-65M-rnnt (MIT) INT8: WER 1.1% vs 4.8% PhoWhisper-small, ~0.2 s
+      model_dir: "models/asr/onnx/gipformer-65m-rnnt-int8"
+      decoding_method: "modified_beam_search" # needed for hotwords; same WER/BLEU as greedy on BTC, +25 ms
+      hotwords_file: "configs/medical_terms/asr_hotwords_vi.txt"
+      hotwords_lexicon_keys: ["vi_spoken"]   # + "a mốc xi xi lin"-style spoken forms from drug_lexicon.json
+      hotwords_score: 1.5             # drug names (+correct_asr_terms) 19.2% -> 29.8% (PhoWhisper 26.5%)
+    en:
+      type: "sherpa_transducer"      # Parakeet-TDT-0.6B-v2 (CC-BY-4.0) INT8: WER 10.9% vs 14.3% distil-small.en
+      model_type: "nemo_transducer"
+      model_dir: "models/asr/onnx/parakeet-tdt-0.6b-v2-int8"
+      decoding_method: "modified_beam_search" # + hotwords: drug names (+correct_asr_terms) 66.7% -> 71.8%
+      hotwords_file: "configs/medical_terms/asr_hotwords_en.txt"
+      hotwords_lexicon_keys: ["en_spoken"]
+      hotwords_score: 1.5             # BTC BLEU 39.28 -> 39.72 (WER 10.85% -> 11.34%)
+      # 28/11/2026: live microphone turns are trimmed gently (edge of speech at 2 % of the
+      # peak, at most 0.8 s of the room's own lead-in kept: MIC_TRIM_THRESHOLD in
+      # src/desktop/audio_capture.py). Only engines with natural_lead_in hear that lead-in;
+      # language ID and the other engines get the tight trim (8 %, 0.2 s) re-applied in the
+      # router. Parakeet misreads the first words of microphone sentences cut 0.2 s before the
+      # speech ("I need" -> "and it"): the user's English takes 30 -> 16 word errors / 540.
+      # Files and eval mode are trimmed as before (no change on the organiser clips).
+      # false, or MEDIVOICE_MIC_TRIM_THRESHOLD=0.08: previous behaviour for the microphone too.
+      natural_lead_in: true
+  fallback:
+    vi:
+      type: "whisper_ct2"
+      model_dir: "models/asr/ct2/phowhisper-small-int8"
+    en:
+      type: "whisper_ct2"
+      model_dir: "models/asr/ct2/distil-small-en-int8"
+  lid:
+    model_dir: "models/asr/ct2/whisper-tiny-lid"
+    window_seconds: 10
+    thresholds:                      # share of the pair's first language needed to pick it
+      vi-en: 0.06
+      # Calibrated on all BTC clips of the pair (180 vi + 180 zh/ko + 100 vi from VI-EN, app
+      # trimming; data/reports/asr_eval/lid_pairs_share.jsonl): Chinese clips never exceed
+      # 0.018 while Vietnamese ones go down to 0.012. 0.5 -> 11 errors / 460, 0.03 -> 1.
+      vi-zh: 0.03
+      vi-ko: 0.25                    # 0.5 -> 5 errors / 460, 0.25 -> 3
+    verify:
+      # 13/11 evening: whisper-tiny alone misreads short Korean clips as Vietnamese ("Đàm nhân
+      # văn ồn nẻo"). SenseVoice's own language ID (auto mode, ~0.1-0.2 s) says "ko" for
+      # 459/464 Korean BTC clips (155 clips: full, first 1.5 s, first 1 s) and for 14/465
+      # Vietnamese ones (6 in pure Hangul). Rule: SenseVoice says Korean in Hangul -> ko unless
+      # P(vi) share >= 0.5; otherwise vi unless share < 0.02. Errors vi/ko (full / 1.5 s /
+      # 1 s): LID alone 2/3, 6/3, 8/7 -> 0/0, 0/0, 1/5 (docs/submission/PAIRS_RESULTS 13/11).
+      vi-ko: {lang: ko, hi: 0.5, lo: 0.02}
+    dual_decode_band:                # share range where both engines decode and the more confident wins
+      vi-en: [0.05, 0.995]           # LID often says "vi" (share up to 0.98) for English read with a Vietnamese accent
+      # Off for zh/ko: SenseVoice reports no usable confidence (1.0 whenever the forced
+      # language "matches"), so dual decoding turned a correct LID answer into an error
+      # (BTC vi-ko) and doubled ASR time. LID alone decides.
+      vi-zh: [1.0, 0.0]
+      vi-ko: [1.0, 0.0]
+    dual_decode_max_seconds:         # shorter utterances are always decoded in both languages
+      default: 2.5
+      vi-zh: 0
+      vi-ko: 0
+    dual_decode_weights:             # [w_lid, k_conf, bias]: w*(logit(share)-logit(thr)) + k*(conf_a-conf_b) + bias >= 0 -> first language
+      # 13/11 re-fit with the user's real voice (270 takes): bias -3 -> 0. Real Vietnamese
+      # 176 -> 179/180, BTC vi 99 -> 100/100 (app trimming), first-1-s BTC vi 17 -> 19/25;
+      # unchanged: BTC en 100/100, accented English (TTS) 58/60, 1-3 word replies 35/36,
+      # real English 90/90 (data/reports/user_voice/dual_scores.jsonl, asr_eval/lid_*.jsonl).
+      vi-en: [1.0, 16.0, 0.0]
+  # Legacy faster-whisper INT8 exports under models/asr/ct2/
+  # (scripts/convert_ct2_models.py); Transformers checkpoints below are the fallback.
+  ct2_models:
+    vi: "models/asr/ct2/phowhisper-small-int8"
+    en: "models/asr/ct2/distil-small-en-int8"
+  vi:
+    model_name: "phowhisper-small-medical"
+    model_path: "models/asr/phowhisper-small-medical"
+    quantization: "int8"
+    max_length: 448
+    language: "vi"
+    task: "transcribe"
+  en:
+    model_name: "distil-whisper-small-en-base"
+    model_path: "distil-whisper/distil-small.en"
+    quantization: "int8"
+    max_length: 448
+    language: "en"
+    task: "transcribe"
+
+mt:
+  # Desktop default engine: VinAI Translate v2 (CTranslate2 INT8), one model per direction.
+  # Best text overlap on the organizers' samples and the locked blind set
+  # (docs/submission/MODEL_SELECTION_AND_LICENSES.md).
+  default_tier: "vinai_ct2"
+  vinai_ct2_models:
+    vi_to_en: "models/mt/ct2/vinai-vi2en-v2-int8"
+    en_to_vi: "models/mt/ct2/vinai-en2vi-v2-int8"
+  vinai_num_beams: 5       # 0.36 s (VI→EN) / 0.79 s (EN→VI) per sentence on CPU; +2.4 / +1.2 chrF2 over greedy
+  model_name: "nllb_wiseft_general_clinical_winner"
+  model_path: "models/mt/nllb_wiseft_general_clinical_winner"
+  quantization: "int8"
+  max_source_tokens: 256   # Fail closed above the validated context; never truncate clinical text
+  max_source_characters: 4096
+  max_new_tokens: 256
+  num_beams: 1             # NLLB. Beam-6 + gate scores higher (served BLEU +0.6 VI→EN locked val, +1.5 EN→VI selection dev) but EN→VI takes ~3x longer (5–10 s/sentence on CPU); use 6 for batch/offline
+  en_vi_num_beams: 2       # NLLB EN→VI: beam-2 + gate repair = +0.7 served BLEU on selection dev at greedy-like latency (VI→EN beam-2 was slightly worse)
+  marian_num_beams: 6      # Desktop MarianMT VI→EN: beam-6 = +0.9 served BLEU on locked val at ~0.7 s/sentence
+  gate_repair_n_best: 6    # Only outputs that fail the safety gate are re-decoded (beam n-best); 0 = off
+  speculative_decoding: false
+  medical_lexicon_path: null # Built-in reviewed critical terms; no missing-file placeholder
+  temperature: 0.0          # Greedy/beam decoding is deterministic; sampling is disabled
+
+tts:
+  output_sample_rate: 22050
+  max_text_characters: 4096
+  max_duration_seconds: 120.0
+  default_voice: "female"   # user-selectable in the app: female | male
+  vi:
+    engine: "vieneu"        # VieNeu-TTS v3 Turbo INT8 via .venv-tts (scripts/vieneu_tts_server.py)
+    voices:
+      female: "Ngọc Huyền"
+      male: "Hải Đăng"
+    fallback_model_path: "models/tts/vi_VN-vais1000-medium.onnx"
+    model_path: "models/tts/vi_VN-vivos-x_low.onnx"   # legacy single-voice engine
+    speaker_id: 0
+    sample_rate: 22050
+  en:
+    engine: "piper"
+    voices:
+      # Same Cori speaker as cori-high. RB3 14/12/2026: first audio 296 ms vs 1,777 ms, a
+      # two-clause instruction 1.34 s vs 8.1 s; the team heard no quality difference.
+      female: "models/tts/en_GB-cori-medium.onnx"
+      male: "models/tts/en_US-john-medium.onnx"   # public domain (LibriVox); ryan-high was CC BY-NC-SA
+    model_path: "models/tts/en_US-lessac-medium.onnx"  # legacy single-voice engine
+    speaker_id: 0
+    sample_rate: 22050
+
+flash_cache:
+  enabled: true
+  cache_path: null          # Built-in reviewed phrases; set only to an existing validated JSON list
+  fuzzy_matching: false     # Exact intent only; avoid unsafe substring cache hits
+  max_response_ms: 50       # Target < 50ms for cached phrases
+
+performance_targets:
+  status: "targets_not_measurements"
+  total_latency_ms: 2000
+  rtf: 1.0
+  asr_wer_vi: 0.15
+  mt_bleu: 35.0
+  mt_comet: 0.80
+  tts_mos: 4.0
+  required_reporting: [mean, p50, p95, cold_start, warm_start, device_temperature, power_watts]

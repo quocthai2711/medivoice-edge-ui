@@ -1,0 +1,170 @@
+# Measured placement profiles: which compute unit each model runs on, and why.
+#
+# Read by src/pipeline/placement.py. Every number here comes from a run on the named device,
+# with its source; nothing is estimated. A backend is chosen only if it is present on the
+# running device AND its quality check passed (quality: ok). "parity_fail" means the backend
+# ran but its output differed from the app's CPU path beyond the stated limit, so it is kept
+# out until fixed. "untested" backends are listed as next experiments, never selected.
+#
+# p50_ms is the stage time the app sees (as labelled per entry), not a peak or a single run.
+# in_app: false marks a measurement of a path the app does not use (task or unit level):
+# it is shown as an experiment and never chosen.
+version: 1
+updated: "2026-12-14"
+
+devices:
+  rb3_qcs6490:
+    label: "Qualcomm RB3 Gen 2 (QCS6490: Kryo 670, Adreno 643, Hexagon V68)"
+    match:
+      device_tree_compatible: ["qcom,qcs6490", "qcom,qcm6490"]
+  laptop_x86:
+    label: "Laptop x86-64 (Ryzen 5 5500U, Windows)"
+    match:
+      machine: ["amd64", "x86_64"]
+
+tasks:
+  asr_vi:
+    label: "Nhận giọng tiếng Việt (gipformer 65M RNN-T)"
+    rb3_qcs6490:
+      cpu:
+        p50_ms: 102
+        what: "encoder int8, sherpa/ORT CPU 4 threads, 40 vi_to_en clips"
+        quality: ok
+        source: "~/mv_npu/kit/ket_qua_20261214_095213 (scripts/field_testing/asr_encoder_htp.py parity)"
+      htp:
+        p50_ms: 168
+        what: "encoder A8W8 QDQ, fixed 1000 frames, QNN HTP, CPU fallback disabled"
+        quality: parity_fail
+        parity: "33/40 câu trùng bản ứng dụng, CER 1,2%; bản A16W8 0/40"
+        source: "same run; docs/finals/NPU_GPU_QCS6490_CONG_THUC.md section 4"
+    laptop_x86:
+      cpu:
+        p50_ms: 78.5
+        what: "whole ASR stage, Windows benchmark 28/11, 100 clips"
+        quality: ok
+        source: "docs/finals/DOI_CHIEU_11_DOI_VA_THU_RB3.md (Windows run 28/11)"
+
+  asr_en:
+    label: "Nhận giọng tiếng Anh (Parakeet TDT 0.6B)"
+    rb3_qcs6490:
+      cpu:
+        p50_ms: 1227
+        what: "whole ASR stage, smoke 4 WAV 14/12"
+        quality: ok
+        source: "~/mv_npu/smoke_default_medium/smoke/20261214_100637/summary.md"
+      htp:
+        quality: untested
+        note: "thí nghiệm NPU tiếp theo: khâu CPU lớn nhất sau dịch; SEASALT chạy encoder này trên HTP"
+    laptop_x86:
+      cpu:
+        p50_ms: 467.1
+        what: "whole ASR stage, Windows benchmark 28/11"
+        quality: ok
+        source: "docs/finals/DOI_CHIEU_11_DOI_VA_THU_RB3.md"
+
+  mt_vi_en:
+    label: "Dịch Việt → Anh (VinAI, CTranslate2 int8, beam 5)"
+    rb3_qcs6490:
+      cpu:
+        p50_ms: 974
+        what: "MT stage, smoke 4 WAV 14/12, 2 threads"
+        quality: ok
+        source: "~/mv_npu/smoke_default_medium/smoke/20261214_100637/summary.md"
+      htp:
+        quality: unsupported
+        note: "CTranslate2 không có backend QNN; thời gian nằm ở vòng giải mã từng token"
+    laptop_x86:
+      cpu:
+        p50_ms: 291.4
+        what: "MT stage, Windows 28/11"
+        quality: ok
+        source: "docs/finals/DOI_CHIEU_11_DOI_VA_THU_RB3.md"
+
+  mt_en_vi:
+    label: "Dịch Anh → Việt (VinAI, CTranslate2 int8, beam 5)"
+    rb3_qcs6490:
+      cpu:
+        p50_ms: 2378
+        what: "MT stage, smoke 4 WAV 14/12, 2 threads"
+        quality: ok
+        source: "~/mv_npu/smoke_default_medium/smoke/20261214_100637/summary.md"
+      htp:
+        quality: unsupported
+        note: "CTranslate2 không có backend QNN"
+    laptop_x86:
+      cpu:
+        p50_ms: 581.9
+        what: "MT stage, Windows 28/11"
+        quality: ok
+        source: "docs/finals/DOI_CHIEU_11_DOI_VA_THU_RB3.md"
+
+  tts_en:
+    label: "Giọng đọc tiếng Anh nữ (Piper cori-medium)"
+    rb3_qcs6490:
+      cpu:
+        p50_ms: 296
+        what: "first audio, warm 293 ms; cori-high was 1,777 ms"
+        quality: ok
+        source: "~/mv_npu/tts_en_medium.json (scripts/exp_tts_speed.py engines)"
+      htp:
+        quality: untested
+        note: "SEASALT chạy Piper (flow + HiFi-GAN) trên HTP; ưu tiên thấp vì âm đầu đã khoảng 0,3 s"
+  tts_vi:
+    label: "Giọng đọc tiếng Việt (Piper vais1000)"
+    rb3_qcs6490:
+      cpu:
+        p50_ms: 314
+        what: "first audio, cold"
+        quality: ok
+        source: "~/mv_npu/tts_en_board.json"
+    laptop_x86:
+      cpu:
+        p50_ms: 216
+        what: "whole sentence, repeat runs, Ryzen 5 5500U 14/12"
+        quality: ok
+        source: "data/reports/tts_voices_final_20261214.json (Onevoice)"
+
+  sign_vsl:
+    label: "Phân loại ký hiệu VSL (1.084 ký hiệu, [1,32,160])"
+    rb3_qcs6490:
+      browser:
+        quality: ok
+        note: "chạy trong trình duyệt đang mở trang (ONNX Runtime Web, CPU wasm, 1 luồng)"
+      cpu:
+        p95_ms: 26.5
+        what: "p95 while running next to the MT probe, ORT CPU 1 thread, 40 runs"
+        quality: ok
+        in_app: false   # benchmark only: the app classifies signs in the browser
+        source: "~/rb3-20261205-122306-i944ws5j/report.md (probe)"
+      htp:
+        quality: unsupported
+        note: "HTP V68 không chạy FP32/FP16: Sqrt, Div, StridedSlice bị từ chối; chưa lượng tử hóa được"
+      gpu:
+        quality: unsupported
+        note: "onnxruntime-qnn 2.7.0 không đăng ký GPU trên bo này; đã có driver OpenCL của Adreno"
+    laptop_x86:
+      browser:
+        quality: ok
+        note: "ONNX Runtime Web trong trình duyệt của laptop"
+      cpu:
+        p50_ms: 22.72
+        what: "classification only, 1 thread, 2,813 clips, standard three views"
+        quality: ok
+        in_app: false   # benchmark only: the app classifies signs in the browser
+        source: "docs/finals/vsl_views_2026-12-14.json (Onevoice)"
+
+  probe_marian_encoder:
+    label: "Encoder Marian thử tải (không dùng trong ứng dụng)"
+    in_app: false
+    rb3_qcs6490:
+      htp:
+        p50_ms: 1.88
+        what: "W8A8 QDQ, 10 runs after warm-up, CPU fallback disabled"
+        quality: parity_fail
+        parity: "cosine dưới 0,99 so với chính mô hình QDQ chạy CPU; chỉ hiệu chuẩn bằng 1 mẫu"
+        source: "scripts/field_testing/qnn_doctor.py on the board, 14/12"
+      cpu:
+        p50_ms: 43.0
+        what: "Marian + VSL sequential pair on CPU (probe)"
+        quality: ok
+        source: "~/rb3-20261205-122306-i944ws5j/report.md"

@@ -1,0 +1,866 @@
+/* Học câu cơ bản: the module shell, the atoms every view shares, and "Hôm nay".
+   Tokens from styles/base.css. Classes are prefixed lx- so nothing here leaks into, or
+   depends on, the other screens' stylesheets. The player and the browse views have their own
+   files (player.css, views.css), loaded with their chunks. */
+
+.learn {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+/* The page scrolls; its sections keep their own height (a flex item with overflow would
+   otherwise be squeezed to nothing when the page is taller than the window). */
+.learn > * {
+  flex-shrink: 0;
+}
+.learn input,
+.lx-player input {
+  caret-color: var(--cobalt);
+}
+
+/* ------------------------------------------------------------------ header */
+.lx-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 20px;
+  flex-wrap: wrap;
+}
+.lx-head-tools {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+.lx-lang {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+.lx-lang-seg button {
+  flex-direction: column;
+  gap: 0;
+  justify-content: center;
+  line-height: 1.2;
+  min-height: 46px;
+}
+.lx-lang-seg small {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+.lx-meaning {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.lx-mode-btn {
+  min-height: 54px;
+  border-radius: 14px;
+}
+.lx-mode-btn .chip {
+  min-height: 22px;
+  font-size: 12px;
+}
+
+.lx-learner {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 6px 14px 6px 9px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  color: var(--ink);
+  text-align: left;
+  transition: border-color 0.15s var(--ease-out), background 0.15s var(--ease-out);
+}
+.lx-learner:hover {
+  border-color: var(--line-strong);
+  background: var(--paper-2);
+}
+.lx-learner-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+.lx-learner-text strong {
+  font-size: 14.5px;
+  font-weight: 600;
+  max-width: 190px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lx-learner-text small {
+  font-size: 12px;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.lx-learner > svg {
+  color: var(--ink-3);
+  flex: none;
+}
+
+.lx-avatar {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  color: #fff;
+  font-weight: 700;
+  line-height: 1;
+}
+/* Profile colours 0-7. White initials read at >= 4.5:1 on each. */
+.lx-c0 {
+  background: #1f5bd8;
+}
+.lx-c1 {
+  background: #00796b;
+}
+.lx-c2 {
+  background: #0f7a40;
+}
+.lx-c3 {
+  background: #9a5b00;
+}
+.lx-c4 {
+  background: #c2353a;
+}
+.lx-c5 {
+  background: #6b4bc8;
+}
+.lx-c6 {
+  background: #56657d;
+}
+.lx-c7 {
+  background: #a23b7a;
+}
+
+/* Native popovers (top layer). Placed under their button by placeUnder(). */
+.lx-pop {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: min(380px, calc(100vw - 24px));
+  max-height: calc(100vh - 90px);
+  overflow-y: auto;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--shadow-2);
+}
+.lx-pop h2 {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.lx-pop-lede {
+  font-size: 13px;
+  color: var(--ink-3);
+  margin-bottom: 8px;
+}
+.lx-pop-row {
+  display: flex;
+  align-items: flex-start;
+  padding: 10px 0;
+  border-top: 1px solid #edf1f6;
+  font-size: 15px;
+}
+.lx-pop-row input {
+  margin-top: 1px;
+}
+.lx-pop-row small {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--ink-3);
+}
+.lx-pop-foot {
+  width: 100%;
+  margin-top: 10px;
+}
+.lx-people-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.lx-people-list button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+}
+.lx-people-list button:hover:not(:disabled) {
+  background: var(--paper-2);
+}
+.lx-people-list button[aria-current="true"] {
+  background: var(--cobalt-mist);
+}
+.lx-people-list button > svg {
+  margin-left: auto;
+  color: var(--cobalt);
+}
+.lx-people-list .lx-learner-text {
+  flex: 1;
+}
+
+/* ------------------------------------------------------------------ tabs */
+.lx-tabs {
+  position: sticky;
+  top: -27px;
+  z-index: 5;
+  display: flex;
+  gap: 2px;
+  margin: 0 -4px;
+  padding: 0 4px;
+  border-bottom: 1px solid var(--line);
+  background: var(--hall);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.lx-tabs::-webkit-scrollbar {
+  display: none;
+}
+.lx-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 14px 10px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color 0.15s var(--ease-out), border-color 0.15s var(--ease-out);
+}
+.lx-tabs button:hover {
+  color: var(--ink);
+}
+.lx-tabs button[aria-current="page"] {
+  color: var(--cobalt-deep);
+  border-bottom-color: var(--cobalt);
+}
+.lx-tabs button:focus-visible {
+  outline-offset: -3px;
+}
+.lx-tab-n {
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--hall-deep);
+  color: var(--ink-2);
+  font-size: 12px;
+  line-height: 20px;
+  text-align: center;
+}
+
+/* ------------------------------------------------------------------ atoms */
+.lx-muted {
+  color: var(--ink-3);
+  font-size: 13.5px;
+}
+.lx-spacer {
+  flex: 1;
+}
+.lx-roman {
+  font-family: var(--font);
+  font-weight: 500;
+  color: var(--cobalt-deep);
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+.lx-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: var(--cobalt);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+}
+.lx-link:hover {
+  color: var(--cobalt-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.lx-link.inline {
+  display: inline;
+  padding: 0;
+  font-size: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.stars {
+  display: inline-flex;
+  gap: 2px;
+  vertical-align: -2px;
+}
+.star {
+  color: var(--line-strong);
+  fill: none;
+}
+.star.on {
+  color: var(--amber);
+  fill: var(--amber);
+}
+
+.lx-bar {
+  display: block;
+  height: 8px;
+  border-radius: 8px;
+  background: var(--cobalt-tint);
+  overflow: hidden;
+}
+.lx-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 8px;
+  background: var(--cobalt);
+  transform-origin: left center;
+  transition: transform 0.42s var(--ease-out);
+}
+.lx-bar.ok {
+  background: var(--green-tint);
+}
+.lx-bar.ok > span {
+  background: var(--green);
+}
+
+.lx-strength {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.lx-strength-steps {
+  display: inline-flex;
+  gap: 3px;
+}
+.lx-strength-steps i {
+  width: 5px;
+  height: 15px;
+  border-radius: 2px;
+  background: var(--line-strong);
+}
+.lx-strength-steps i.on {
+  background: var(--cobalt);
+}
+.lx-strength.due .lx-strength-steps i.on {
+  background: var(--amber);
+}
+.lx-strength-word {
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+.lx-strength.due .lx-strength-word {
+  color: var(--amber-ink);
+  font-weight: 600;
+}
+
+.lx-hear-pair {
+  display: inline-flex;
+  gap: 8px;
+  flex: none;
+}
+.lx-hear.is-playing,
+.lx-attempt.is-playing {
+  color: var(--cobalt-deep);
+  border-color: var(--cobalt);
+  background: var(--cobalt-mist);
+}
+.lx-icon-btn {
+  width: 42px;
+  padding: 0;
+}
+.lx-icon-btn.btn-sm {
+  width: 36px;
+  min-height: 36px;
+}
+.lx-wave {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5px;
+  height: 18px;
+}
+.lx-wave i {
+  width: 3px;
+  height: 16px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: scaleY(0.35);
+  animation: lx-wave 0.9s ease-in-out infinite alternate;
+}
+.lx-wave i:nth-child(2) {
+  animation-delay: -0.3s;
+}
+.lx-wave i:nth-child(3) {
+  animation-delay: -0.6s;
+}
+@keyframes lx-wave {
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.lx-note {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--paper-2);
+  color: var(--ink-2);
+  font-size: 14px;
+}
+.lx-note > svg {
+  flex: none;
+  margin-top: 2px;
+}
+.lx-note.warn {
+  background: var(--amber-tint);
+  border-color: #f3d9a4;
+  color: var(--amber-ink);
+}
+.lx-note.info {
+  background: var(--cobalt-mist);
+  border-color: #d5e2fb;
+}
+.lx-note.info > svg {
+  color: var(--cobalt);
+}
+
+.lx-problem {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  max-width: 720px;
+  padding: 18px 20px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.lx-problem > svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--amber-ink);
+}
+.lx-problem strong {
+  display: block;
+  font-size: 16.5px;
+}
+.lx-problem p {
+  margin: 3px 0 10px;
+  color: var(--ink-2);
+}
+.lx-problem-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.lx-skel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 12px 0;
+}
+.lx-skel span {
+  height: 22px;
+  border-radius: 8px;
+  background: var(--hall-deep);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+.lx-skel span:first-child {
+  height: 34px;
+}
+
+.lx-draft {
+  max-width: 96ch;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+.lx-confirm {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+/* ------------------------------------------------------------------ the ticket
+   The app's queue-ticket motif: a numbered stub, a dashed perforation, then the matter. */
+.lx-ticket {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-1);
+  overflow: hidden;
+}
+.lx-stub {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 18px 8px;
+  background: var(--cobalt-mist);
+  border-right: 2px dashed var(--line-strong);
+  color: var(--ink-2);
+  text-align: center;
+}
+.lx-stub-n {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink);
+}
+.lx-stub-t {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+.lx-ticket-body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 20px 24px 22px;
+  min-width: 0;
+}
+.lx-ticket-body h2 {
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.lx-ticket-body p {
+  max-width: 64ch;
+  color: var(--ink-2);
+  font-size: 15.5px;
+}
+.lx-ticket-body .lx-ticket-meta {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+.lx-ticket-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.lx-ticket-body .lx-due-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+  max-width: none;
+  font-size: 14px;
+}
+.lx-due-list span {
+  padding: 3px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--paper-2);
+  color: var(--ink-2);
+}
+.lx-due-list .lx-muted {
+  border: 0;
+  background: transparent;
+  padding-left: 2px;
+}
+
+/* ------------------------------------------------------------------ Hôm nay */
+.lx-home {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 20px;
+  align-items: start;
+}
+.lx-home-main,
+.lx-home-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.lx-offer {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: var(--radius);
+  color: var(--ink-2);
+}
+.lx-offer > svg {
+  color: var(--ink-3);
+}
+.lx-offer h2 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.lx-offer p {
+  font-size: 14px;
+  max-width: 68ch;
+}
+.lx-offer-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.lx-rows {
+  padding: 4px 0 6px;
+}
+.lx-rows-title {
+  padding: 14px 20px 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+.lx-rows ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.lx-rows li + li {
+  border-top: 1px solid #edf1f6;
+}
+.lx-row {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 11px 20px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+}
+button.lx-row-nav {
+  transition: background 0.15s var(--ease-out);
+}
+button.lx-row-nav:hover {
+  background: var(--paper-2);
+}
+button.lx-row-nav:focus-visible {
+  outline-offset: -3px;
+}
+button.lx-row-nav > svg {
+  color: var(--ink-4);
+}
+.lx-row-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--hall);
+  color: var(--ink-2);
+}
+.lx-row-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.lx-row-text strong {
+  font-size: 16px;
+  font-weight: 600;
+}
+.lx-row-text small {
+  font-size: 13.5px;
+  color: var(--ink-3);
+}
+
+.lx-side {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 20px;
+}
+.lx-side h2 {
+  font-size: 16px;
+  font-weight: 700;
+}
+.lx-xp {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  flex-wrap: wrap;
+  color: var(--ink-3);
+  font-size: 15px;
+}
+.lx-xp strong {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink);
+}
+.lx-xp .chip {
+  margin-left: auto;
+  align-self: center;
+}
+.lx-streak {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-2);
+}
+.lx-streak strong {
+  color: var(--ink);
+  font-size: 17px;
+}
+.lx-streak svg {
+  color: var(--ink-4);
+  flex: none;
+}
+.lx-streak svg.on {
+  color: var(--amber);
+  fill: var(--amber-tint);
+}
+.lx-week {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.lx-week li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+.lx-week i {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line-strong);
+  color: #fff;
+}
+.lx-week .some i {
+  background: var(--cobalt-tint);
+  border-color: var(--cobalt);
+}
+.lx-week .goal i {
+  background: var(--green);
+  border-color: var(--green);
+}
+.lx-level {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+}
+.lx-level small {
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+.lx-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+.lx-facts dt {
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+.lx-facts dd {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+}
+.lx-facts dd small {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+
+@media (max-width: 1320px) {
+  .lx-home {
+    grid-template-columns: minmax(0, 1fr) 288px;
+  }
+  .lx-mode-btn,
+  .lx-learner {
+    min-height: 46px;
+  }
+}
+@media (max-height: 720px) {
+  .learn {
+    gap: 12px;
+  }
+  .learn .page-title {
+    font-size: 22px;
+  }
+}
+@media (max-width: 1100px) {
+  .lx-home {
+    grid-template-columns: minmax(0, 1fr) 264px;
+    gap: 16px;
+  }
+  .lx-ticket {
+    grid-template-columns: 92px minmax(0, 1fr);
+  }
+  .lx-stub-n {
+    font-size: 30px;
+  }
+  .lx-ticket-body h2 {
+    font-size: 22px;
+  }
+  .lx-offer {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .lx-offer-actions {
+    grid-column: 2;
+  }
+  .lx-learner-text strong {
+    max-width: 120px;
+  }
+  .lx-tabs button {
+    padding-inline: 11px;
+  }
+}

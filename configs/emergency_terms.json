@@ -1,0 +1,414 @@
+{
+  "version": 1,
+  "description": "Curated emergency phrases for the red 'Cảnh báo cấp cứu' alert (src/clinical/emergency.py). One concept per entry; spellings per language (vi, en, zh, ko). '<lang>_standalone' forms only count when they are the whole clause ('Help!', 'Cứu với!'), because they are ordinary words inside longer sentences. Review this list with a clinician before use; it is matched on the spoken sentence and on its machine translation.",
+  "rule": "A phrase raises the red alert (severity critical or high) unless, in the same clause, it is negated ('không khó thở', 'no chest pain', '没有胸痛', '가슴 통증은 없어요'), asked as a question ('Chị có khó thở không?'), or stated as a condition ('Nếu đau ngực thì quay lại ngay', 'come back if...'). Those mentions give a lower-level notice on the turn instead (no banner, no flashing). A negation that is part of the phrase itself ('không thở được', 'can't breathe') does not count. When the sentence and its translation disagree, the higher level wins.",
+  "severities": {
+    "critical": "Đe dọa tính mạng ngay: báo đỏ nhấp nháy.",
+    "high": "Cần nhân viên y tế ngay: báo đỏ nhấp nháy."
+  },
+  "terms": [
+    {
+      "id": "emergency",
+      "severity": "critical",
+      "label_vi": "Cấp cứu",
+      "vi": [
+        "cấp cứu",
+        "cứu tôi với",
+        "cứu em với",
+        "cứu con tôi",
+        "gọi xe cấp cứu",
+        "gọi 115"
+      ],
+      "vi_standalone": [
+        "cứu",
+        "cứu với",
+        "cứu tôi",
+        "cứu em"
+      ],
+      "en": [
+        "emergency",
+        "call an ambulance",
+        "get an ambulance",
+        "call 911",
+        "call 115",
+        "somebody help",
+        "please help me"
+      ],
+      "en_standalone": [
+        "help",
+        "help me",
+        "help us"
+      ],
+      "zh": [
+        "急救",
+        "救命",
+        "叫救护车",
+        "紧急情况"
+      ],
+      "ko": [
+        "응급",
+        "살려 주세요",
+        "살려주세요",
+        "구급차",
+        "119 불러"
+      ],
+      "exclude": {
+        "en": [
+          "emergency contact",
+          "emergency contacts",
+          "emergency number"
+        ],
+        "vi": [
+          "liên hệ khẩn cấp",
+          "người liên hệ cấp cứu"
+        ]
+      }
+    },
+    {
+      "id": "call_doctor",
+      "severity": "high",
+      "label_vi": "Gọi bác sĩ",
+      "vi": [
+        "gọi bác sĩ",
+        "gọi bác sỹ",
+        "gọi y tá",
+        "gọi điều dưỡng",
+        "gọi người giúp"
+      ],
+      "en": [
+        "call a doctor",
+        "call the doctor",
+        "get a doctor",
+        "get the doctor",
+        "call a nurse",
+        "call the nurse",
+        "need a doctor now"
+      ],
+      "zh": [
+        "叫医生",
+        "快叫医生",
+        "叫护士",
+        "找医生来"
+      ],
+      "ko": [
+        "의사 불러",
+        "의사를 불러",
+        "의사 선생님 불러",
+        "간호사 불러",
+        "간호사를 불러"
+      ]
+    },
+    {
+      "id": "breathing",
+      "severity": "critical",
+      "label_vi": "Khó thở",
+      "vi": [
+        "khó thở",
+        "không thở được",
+        "thở không được",
+        "ngạt thở",
+        "tắc thở",
+        "hụt hơi",
+        "thở dốc"
+      ],
+      "en": [
+        "can't breathe",
+        "cannot breathe",
+        "can not breathe",
+        "unable to breathe",
+        "difficulty breathing",
+        "trouble breathing",
+        "hard to breathe",
+        "short of breath",
+        "shortness of breath",
+        "choking"
+      ],
+      "zh": [
+        "呼吸困难",
+        "喘不过气",
+        "不能呼吸",
+        "无法呼吸",
+        "透不过气",
+        "窒息"
+      ],
+      "ko": [
+        "숨을 못 쉬",
+        "숨을 쉴 수 없",
+        "숨쉬기 힘들",
+        "숨쉬기가 힘들",
+        "숨이 차",
+        "호흡곤란",
+        "호흡 곤란",
+        "숨이 막혀"
+      ]
+    },
+    {
+      "id": "chest_pain",
+      "severity": "critical",
+      "label_vi": "Đau ngực",
+      "vi": [
+        "đau ngực",
+        "tức ngực",
+        "đau thắt ngực",
+        "đè nặng ngực",
+        "nhói ngực"
+      ],
+      "en": [
+        "chest pain",
+        "chest hurts",
+        "pain in my chest",
+        "pain in the chest",
+        "chest tightness",
+        "tight chest",
+        "crushing chest"
+      ],
+      "zh": [
+        "胸痛",
+        "胸口痛",
+        "胸口疼",
+        "胸部疼痛",
+        "胸闷"
+      ],
+      "ko": [
+        "가슴 통증",
+        "가슴이 아파",
+        "가슴이 아프",
+        "흉통",
+        "가슴이 답답",
+        "가슴이 조여"
+      ]
+    },
+    {
+      "id": "unconscious",
+      "severity": "critical",
+      "label_vi": "Bất tỉnh",
+      "vi": [
+        "bất tỉnh",
+        "ngất xỉu",
+        "ngất đi",
+        "bị ngất",
+        "hôn mê",
+        "không tỉnh",
+        "lịm đi",
+        "xỉu"
+      ],
+      "en": [
+        "unconscious",
+        "passed out",
+        "fainted",
+        "not responding",
+        "unresponsive",
+        "collapsed",
+        "won't wake up"
+      ],
+      "zh": [
+        "昏迷",
+        "晕倒",
+        "昏倒",
+        "失去知觉",
+        "不省人事",
+        "叫不醒"
+      ],
+      "ko": [
+        "의식이 없",
+        "의식을 잃",
+        "기절",
+        "쓰러졌",
+        "깨어나지 않"
+      ]
+    },
+    {
+      "id": "seizure",
+      "severity": "critical",
+      "label_vi": "Co giật",
+      "vi": [
+        "co giật",
+        "lên cơn động kinh",
+        "cơn động kinh",
+        "lên cơn giật"
+      ],
+      "en": [
+        "seizure",
+        "seizing",
+        "convulsion",
+        "convulsing",
+        "having a fit"
+      ],
+      "zh": [
+        "抽搐",
+        "癫痫发作",
+        "惊厥"
+      ],
+      "ko": [
+        "경련",
+        "발작"
+      ]
+    },
+    {
+      "id": "heavy_bleeding",
+      "severity": "critical",
+      "label_vi": "Chảy máu nhiều",
+      "vi": [
+        "chảy máu nhiều",
+        "ra máu nhiều",
+        "mất máu nhiều",
+        "chảy máu không cầm",
+        "chảy máu không ngừng",
+        "băng huyết",
+        "nôn ra máu",
+        "ói ra máu",
+        "ho ra máu"
+      ],
+      "en": [
+        "bleeding heavily",
+        "heavy bleeding",
+        "bleeding a lot",
+        "bleeding badly",
+        "won't stop bleeding",
+        "bleeding won't stop",
+        "vomiting blood",
+        "coughing up blood"
+      ],
+      "zh": [
+        "大出血",
+        "出血很多",
+        "流血不止",
+        "血流不止",
+        "吐血",
+        "咳血"
+      ],
+      "ko": [
+        "피가 많이",
+        "과다출혈",
+        "출혈이 심",
+        "피가 멈추지 않",
+        "피를 토",
+        "각혈"
+      ]
+    },
+    {
+      "id": "stroke",
+      "severity": "critical",
+      "label_vi": "Đột quỵ",
+      "vi": [
+        "đột quỵ",
+        "tai biến mạch máu não",
+        "méo miệng",
+        "liệt nửa người",
+        "yếu nửa người",
+        "nói ngọng đột ngột"
+      ],
+      "en": [
+        "stroke",
+        "face drooping",
+        "facial droop",
+        "slurred speech",
+        "one side is weak",
+        "can't move one side"
+      ],
+      "zh": [
+        "中风",
+        "脑卒中",
+        "口角歪斜",
+        "半身不遂",
+        "一侧无力"
+      ],
+      "ko": [
+        "뇌졸중",
+        "중풍",
+        "얼굴이 마비",
+        "한쪽 마비",
+        "반신 마비"
+      ]
+    },
+    {
+      "id": "anaphylaxis",
+      "severity": "critical",
+      "label_vi": "Sốc phản vệ",
+      "vi": [
+        "sốc phản vệ",
+        "phản vệ",
+        "sưng họng",
+        "sưng lưỡi",
+        "sưng môi và khó nuốt"
+      ],
+      "en": [
+        "anaphylaxis",
+        "anaphylactic",
+        "throat is swelling",
+        "throat is closing",
+        "swollen throat",
+        "tongue is swelling"
+      ],
+      "zh": [
+        "过敏性休克",
+        "严重过敏反应",
+        "喉咙肿",
+        "舌头肿"
+      ],
+      "ko": [
+        "아나필락시스",
+        "과민성 쇼크",
+        "목이 부어",
+        "혀가 부어"
+      ]
+    },
+    {
+      "id": "self_harm",
+      "severity": "high",
+      "label_vi": "Tự hại",
+      "vi": [
+        "tự tử",
+        "muốn chết",
+        "tự làm hại",
+        "uống thuốc tự tử"
+      ],
+      "en": [
+        "suicide",
+        "kill myself",
+        "want to die",
+        "hurt myself",
+        "end my life"
+      ],
+      "zh": [
+        "自杀",
+        "想死",
+        "伤害自己"
+      ],
+      "ko": [
+        "자살",
+        "죽고 싶",
+        "자해"
+      ]
+    },
+    {
+      "id": "poisoning",
+      "severity": "high",
+      "label_vi": "Ngộ độc / quá liều",
+      "vi": [
+        "ngộ độc",
+        "uống quá liều",
+        "quá liều"
+      ],
+      "en": [
+        "poisoning",
+        "poisoned",
+        "overdose",
+        "overdosed",
+        "swallowed poison"
+      ],
+      "zh": [
+        "中毒",
+        "服药过量",
+        "吃药过量"
+      ],
+      "ko": [
+        "과다복용",
+        "과다 복용",
+        "독극물",
+        "독을 먹",
+        "약물 중독"
+      ]
+    }
+  ]
+}

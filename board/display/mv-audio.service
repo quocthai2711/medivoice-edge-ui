@@ -1,0 +1,13 @@
+[Unit]
+Description=MediVoice audio: speaker gain and default output
+After=pipewire.service pipewire-pulse.service wireplumber.service
+Wants=pipewire-pulse.service
+
+[Service]
+Type=oneshot
+EnvironmentFile=-/home/ubuntu/mv_display/audio.env
+ExecStart=/home/ubuntu/mv_display/audio-setup.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=default.target

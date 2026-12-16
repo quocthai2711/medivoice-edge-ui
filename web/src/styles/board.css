@@ -1,0 +1,574 @@
+/* Kiosk displays on the RB3 board. The kiosk window (board/display/mv_kiosk.py --auto) picks
+   one profile from the screen it finds and zooms the page; laptop and tablet never carry
+   data-display, so none of this reaches them. Keyboard-only help is hidden on both: nobody
+   types F1 on a kiosk.
+
+   ?display=board: a 24" 1920x1080 screen, zoom 1.5 (the layout sees 1280x720). Two distances
+   share it: the person who taps stands at arm's length; the doctor, the patient and anyone
+   watching read from 2-3 m. Controls become finger-sized, and the words read across the room
+   (translation, the sentence heard, conversation cards, the long-form passage, recognised
+   signs) get a second step up.
+
+   ?display=panel: the 7" MPI7002 touch panel (1024x600). The HDMI bridge cannot send
+   1024x600, so Weston sends 1280x720 and the panel scales it by 0.8; with zoom 1.5 the layout
+   sees about 853x480 and one CSS px is ~0.18 mm. Read and touched at arm's length: one view
+   per task, the sentence and its translation never below the fold (rules at the end). */
+
+/* ------------------------------------------------------------ rail: icon over a short name */
+[data-display="board"] .shell {
+  grid-template-columns: 112px minmax(0, 1fr);
+}
+:is([data-display="board"], [data-display="panel"]) .rail {
+  padding: 14px 8px 12px;
+  gap: 12px;
+  align-items: stretch;
+}
+:is([data-display="board"], [data-display="panel"]) .brand {
+  justify-content: center;
+  padding: 0;
+}
+:is([data-display="board"], [data-display="panel"]) .brand-text,
+:is([data-display="board"], [data-display="panel"]) .nav-main-sub,
+:is([data-display="board"], [data-display="panel"]) .nav-item small,
+:is([data-display="board"], [data-display="panel"]) .nav-live span,
+:is([data-display="board"], [data-display="panel"]) .fake-flag span,
+:is([data-display="board"], [data-display="panel"]) .rail-foot .disclaimer {
+  display: none;
+}
+:is([data-display="board"], [data-display="panel"]) .fake-flag {
+  justify-content: center;
+  padding: 8px;
+}
+:is([data-display="board"], [data-display="panel"]) .nav {
+  gap: 6px;
+}
+:is([data-display="board"], [data-display="panel"]) .nav-main {
+  align-items: center;
+  gap: 6px;
+  padding: 14px 6px 12px;
+  border-radius: 16px;
+}
+:is([data-display="board"], [data-display="panel"]) .nav-main-top {
+  flex-direction: column;
+  gap: 6px;
+  font-size: 15px;
+  line-height: 1.15;
+  text-align: center;
+}
+:is([data-display="board"], [data-display="panel"]) .nav-main-top svg {
+  width: 30px;
+  height: 30px;
+}
+:is([data-display="board"], [data-display="panel"]) .nav-sep {
+  margin: 4px 10px;
+}
+:is([data-display="board"], [data-display="panel"]) .nav-item {
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  min-height: 78px;
+  padding: 10px 4px;
+  border-radius: 14px;
+  font-size: 13.5px;
+  line-height: 1.2;
+  text-align: center;
+}
+:is([data-display="board"], [data-display="panel"]) .nav-item svg {
+  width: 26px;
+  height: 26px;
+}
+:is([data-display="board"], [data-display="panel"]) .rail-foot {
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  text-align: center;
+}
+:is([data-display="board"], [data-display="panel"]) .offline-line,
+:is([data-display="board"], [data-display="panel"]) .model-line {
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  line-height: 1.25;
+}
+:is([data-display="board"], [data-display="panel"]) .model-line .dot {
+  margin: 0;
+}
+
+[data-display="board"] .page {
+  padding: 18px 22px 20px;
+}
+
+/* ------------------------------------------------------------ keyboard-only help */
+:is([data-display="board"], [data-display="panel"]) button[popovertarget="kb-help"],
+:is([data-display="board"], [data-display="panel"]) .key-hint {
+  display: none;
+}
+
+/* ------------------------------------------------------------ Phiên dịch: header and tabs */
+[data-display="board"] .tx-head {
+  gap: 14px;
+  padding: 10px 22px;
+}
+[data-display="board"] .tx-body {
+  padding: 12px 22px 0;
+}
+[data-display="board"] .subtabs {
+  margin-bottom: 12px;
+}
+[data-display="board"] .subtabs button {
+  min-height: 44px;
+  padding: 8px 16px 10px;
+  font-size: 15px;
+}
+
+/* ------------------------------------------------------------ Từng câu */
+[data-display="board"] .single {
+  grid-template-columns: minmax(0, 1fr) 272px;
+  gap: 18px;
+}
+[data-display="board"] .turn {
+  gap: 12px;
+}
+/* Dịch sits at the end of the sentence instead of on a row of its own: 720 px of height
+   has to hold the sentence, its translation and the measured times without scrolling. */
+:is([data-display="board"], [data-display="panel"]) .source-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  column-gap: 16px;
+  row-gap: 2px;
+}
+:is([data-display="board"], [data-display="panel"]) .source-card > * {
+  grid-column: 1 / -1;
+}
+:is([data-display="board"], [data-display="panel"]) .source-card > .source-input {
+  grid-column: 1;
+}
+:is([data-display="board"], [data-display="panel"]) .source-card > .source-foot {
+  grid-column: 2;
+  padding-bottom: 6px;
+}
+[data-display="board"] .source-input {
+  font-size: 36px;
+  min-height: 52px;
+  max-height: 144px;
+}
+[data-display="board"] .source-input::placeholder {
+  font-size: 20px;
+}
+/* the translation card takes whatever height is left: it is what the room reads */
+[data-display="board"] .target-card {
+  flex: 1 0 auto;
+  min-height: 220px;
+}
+[data-display="board"] .tgt-text {
+  font-size: 52px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+[data-display="board"] .tgt-placeholder {
+  font-size: 20px;
+}
+
+/* ------------------------------------------------------------ Hội thoại */
+[data-display="board"] .conv-list {
+  max-width: none;
+}
+[data-display="board"] .conv-card {
+  grid-template-columns: 84px minmax(0, 1fr);
+  contain-intrinsic-block-size: auto 190px;
+}
+[data-display="board"] .conv-src {
+  font-size: 30px;
+}
+[data-display="board"] .conv-tgt {
+  font-size: 42px;
+  line-height: 1.22;
+}
+
+/* ------------------------------------------------------------ emergency: the phrase in both languages */
+[data-display="board"] .em-phrase {
+  font-size: 44px;
+}
+
+/* ------------------------------------------------------------ Đoạn dài */
+[data-display="board"] .lf-src {
+  font-size: 24px;
+}
+[data-display="board"] .lf-tgt {
+  font-size: 32px;
+  line-height: 1.26;
+}
+
+/* ------------------------------------------------------------ Người Điếc
+   Landscape 24": the camera keeps the left column for its whole height; the doctor's
+   microphone (one row) and the conversation cards share the right column, so a recognised
+   sentence lands on screen without anyone scrolling. */
+[data-display="board"] .deaf {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr);
+  grid-template-areas:
+    "head head"
+    "cam mic"
+    "cam feed";
+  gap: 12px 16px;
+  height: 100%;
+}
+[data-display="board"] .df-head {
+  grid-area: head;
+}
+[data-display="board"] .df-top {
+  display: contents;
+}
+[data-display="board"] .df-cambox {
+  grid-area: cam;
+  min-height: 0;
+}
+[data-display="board"] .df-micbox {
+  grid-area: mic;
+}
+[data-display="board"] .df-feedbox {
+  grid-area: feed;
+  min-height: 0;
+  max-height: none;
+}
+[data-display="board"] .df-cam {
+  min-height: 0;
+}
+[data-display="board"] .df-micstage {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  justify-items: start;
+  gap: 2px 18px;
+  min-height: 0;
+  padding: 12px 16px;
+  text-align: left;
+}
+[data-display="board"] .df-micstage > * {
+  grid-column: 2;
+}
+[data-display="board"] .df-micstage > .df-mic {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  width: 84px;
+  height: 84px;
+}
+[data-display="board"] .df-micstage > .df-mic-label {
+  align-self: end;
+}
+[data-display="board"] .df-micstage > .df-mic-label + * {
+  align-self: start;
+}
+[data-display="board"] .df-token-main {
+  font-size: 24px;
+}
+[data-display="board"] .df-compose-text {
+  font-size: 34px;
+}
+[data-display="board"] .df-feed .conv-src {
+  font-size: 26px;
+}
+[data-display="board"] .df-feed .conv-tgt {
+  font-size: 36px;
+}
+
+/* ============================================================ 7" touch panel (?display=panel) */
+
+/* rail: the compact rail's names come back under the icons (the ≤1200 px rules hide them) */
+[data-display="panel"] .shell {
+  grid-template-columns: 84px minmax(0, 1fr);
+}
+[data-display="panel"] .rail {
+  padding: 8px 6px;
+  gap: 6px;
+}
+[data-display="panel"] .brand-mark {
+  width: 32px;
+  height: 32px;
+}
+[data-display="panel"] .nav {
+  gap: 2px;
+}
+[data-display="panel"] .nav-sep {
+  margin: 2px 8px;
+}
+[data-display="panel"] .nav-main-top span,
+[data-display="panel"] .nav-item .nav-text {
+  display: block;
+}
+[data-display="panel"] .nav-main {
+  padding: 10px 4px 8px;
+}
+[data-display="panel"] .nav-main-top {
+  font-size: 12.5px;
+}
+[data-display="panel"] .nav-main-top svg {
+  width: 26px;
+  height: 26px;
+}
+[data-display="panel"] .nav-item {
+  min-height: 54px;
+  gap: 4px;
+  padding: 6px 2px;
+  font-size: 11.5px;
+}
+[data-display="panel"] .nav-item svg {
+  width: 22px;
+  height: 22px;
+}
+[data-display="panel"] .page {
+  padding: 12px 14px 14px;
+}
+[data-display="panel"] .page-title {
+  font-size: 20px;
+}
+[data-display="panel"] .page-lede {
+  display: none;
+}
+
+/* Phiên dịch header: one row */
+[data-display="panel"] .tx-head {
+  flex-wrap: nowrap;
+  gap: 8px;
+  padding: 6px 12px;
+}
+[data-display="panel"] .tx-head .segmented button {
+  min-height: 44px;
+  padding: 0 11px;
+  font-size: 14px;
+}
+[data-display="panel"] .tx-tools {
+  flex-wrap: nowrap;
+}
+[data-display="panel"] .tx-tools .btn {
+  min-height: 44px;
+  min-width: 44px;
+  justify-content: center;
+}
+[data-display="panel"] .tx-body {
+  padding: 8px 12px 0;
+}
+/* Nạp file WAV stays on the laptop: on a 7" kiosk the tab row costs the translation its room */
+[data-display="panel"] .subtabs {
+  display: none;
+}
+
+/* Từng câu: microphone beside the sentence, direction beside the translation, no turn list */
+[data-display="panel"] .single {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+}
+[data-display="panel"] .session {
+  display: none;
+}
+[data-display="panel"] .turn {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas:
+    "mic src"
+    "dir tgt";
+  gap: 10px 12px;
+  height: 100%;
+  overflow: hidden;
+  padding-bottom: 10px;
+}
+[data-display="panel"] .source-row {
+  display: contents;
+}
+[data-display="panel"] .source-row .dock {
+  grid-area: mic;
+  gap: 6px;
+  padding: 8px 4px;
+}
+[data-display="panel"] .rec {
+  width: 72px;
+  height: 72px;
+}
+[data-display="panel"] .source-row .dock-title {
+  font-size: 14px;
+}
+[data-display="panel"] .source-card {
+  grid-area: src;
+  padding: 8px 14px;
+  column-gap: 12px;
+}
+[data-display="panel"] .source-card > .source-foot {
+  padding-bottom: 2px;
+}
+[data-display="panel"] .source-input {
+  font-size: 24px;
+  min-height: 36px;
+  max-height: 96px;
+}
+[data-display="panel"] .source-input::placeholder {
+  font-size: 16px;
+}
+[data-display="panel"] .direction {
+  grid-area: dir;
+  flex-direction: column;
+  align-items: stretch;
+  align-self: start;
+  gap: 8px;
+}
+[data-display="panel"] .direction .segmented {
+  flex-direction: column;
+}
+[data-display="panel"] .direction .segmented button {
+  min-height: 56px;
+  font-size: 15px;
+}
+[data-display="panel"] .target-card {
+  grid-area: tgt;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 10px 16px;
+  gap: 8px;
+}
+[data-display="panel"] .tgt-text {
+  font-size: 32px;
+  line-height: 1.2;
+}
+[data-display="panel"] .tgt-placeholder {
+  font-size: 16px;
+}
+[data-display="panel"] .latency dd {
+  font-size: 14px;
+}
+[data-display="panel"] .latency-total dd {
+  font-size: 16px;
+}
+
+/* Hội thoại */
+[data-display="panel"] .conv-src {
+  font-size: 20px;
+}
+[data-display="panel"] .conv-tgt {
+  font-size: 26px;
+}
+
+/* Người Điếc: camera left, doctor's microphone and the cards right (same plan as the 24") */
+[data-display="panel"] .deaf {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr);
+  grid-template-areas:
+    "head head"
+    "cam mic"
+    "cam feed";
+  gap: 8px 12px;
+  height: 100%;
+}
+[data-display="panel"] .df-head {
+  grid-area: head;
+  gap: 8px;
+}
+[data-display="panel"] .df-head .page-title {
+  display: none;
+}
+[data-display="panel"] .df-top {
+  display: contents;
+}
+[data-display="panel"] .df-cambox {
+  grid-area: cam;
+  min-height: 0;
+  padding: 10px;
+  gap: 8px;
+}
+[data-display="panel"] .df-micbox {
+  grid-area: mic;
+  padding: 10px;
+  gap: 8px;
+}
+[data-display="panel"] .df-feedbox {
+  grid-area: feed;
+  min-height: 0;
+  max-height: none;
+}
+[data-display="panel"] .df-feed {
+  padding: 10px;
+}
+[data-display="panel"] .df-cam {
+  min-height: 0;
+}
+[data-display="panel"] .df-micstage {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  justify-items: start;
+  gap: 2px 12px;
+  min-height: 0;
+  padding: 8px 10px;
+  text-align: left;
+}
+[data-display="panel"] .df-micstage > * {
+  grid-column: 2;
+}
+[data-display="panel"] .df-micstage > .df-mic {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  width: 64px;
+  height: 64px;
+}
+[data-display="panel"] .df-mic-label {
+  font-size: 15px;
+  align-self: end;
+}
+[data-display="panel"] .df-feed .conv-src {
+  font-size: 17px;
+}
+[data-display="panel"] .df-feed .conv-tgt {
+  font-size: 22px;
+}
+/* the three pickers (who signs, sign set, doctor's language) on one row */
+[data-display="panel"] .df-langs {
+  flex-wrap: nowrap;
+  gap: 10px;
+}
+[data-display="panel"] .df-pick {
+  gap: 5px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+[data-display="panel"] .df-pick .segmented button {
+  min-height: 40px;
+  padding: 0 7px;
+  font-size: 13.5px;
+}
+/* "Kí hiệu Việt | Kí hiệu Mỹ (ASL)" names itself; the other two keep their labels */
+[data-display="panel"] .df-pick:first-child > .field-label {
+  display: none;
+}
+/* The guide opens in a new window (target=_blank), which a kiosk window cannot show: on the
+   board the link would do nothing. It stays on the laptop. */
+:is([data-display="board"], [data-display="panel"]) .df-guide-link {
+  display: none;
+}
+
+/* Người Điếc › Tập kí: the guide panel takes the right column (no microphone, no cards) */
+[data-display="board"] .deaf.df-practicing,
+[data-display="panel"] .deaf.df-practicing {
+  grid-template-areas:
+    "head head"
+    "cam practice"
+    "cam practice";
+}
+[data-display="board"] .df-practicebox,
+[data-display="panel"] .df-practicebox {
+  grid-area: practice;
+  min-height: 0;
+  overflow: auto;
+}
+[data-display="panel"] .df-practicebox {
+  padding: 10px;
+  gap: 8px;
+}
+[data-display="panel"] .pr-name {
+  font-size: 24px;
+}
+[data-display="panel"] .pr-verdict-line {
+  font-size: 20px;
+}

@@ -1,0 +1,339 @@
+/* "Phụ đề trực tiếp" — full-screen subtitles (screens/LiveStage.tsx).
+   A deep navy stage so the translation reads from across a ward or a booth (white on navy,
+   contrast > 13:1); cobalt/mint from the app; red only for an emergency turn. */
+
+.stage {
+  --st-bg: #0b1631;
+  --st-bg-2: #13244b;
+  --st-ink: #f4f8ff;
+  --st-ink-2: #b9c7e2;
+  --st-ink-3: #8394b6;
+  --st-line: rgba(185, 199, 226, 0.18);
+  --st-mint: #4fe0bd;
+
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  color: var(--st-ink);
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(31, 91, 216, 0.28), transparent 60%),
+    linear-gradient(180deg, var(--st-bg-2), var(--st-bg) 70%);
+  font-family: var(--font);
+  overflow: hidden;
+  animation: stageIn 0.35s var(--ease-out) both;
+}
+@keyframes stageIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.stage.stage-calm { cursor: none; }
+
+/* ---------- top: brand + controls (fade out when the pointer rests) ---------- */
+.stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 28px;
+  transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
+}
+.stage-calm .stage-actions {
+  opacity: 0;
+  transform: translateY(-8px);
+  pointer-events: none;
+}
+.stage-actions {
+  display: flex;
+  gap: 10px;
+  transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
+}
+.stage-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 17px;
+  color: var(--st-ink-2);
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.stage-brand strong {
+  color: var(--st-ink);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.stage-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--st-ink-3);
+}
+.stage-dot[data-on="true"] {
+  background: #ff5a5f;
+  box-shadow: 0 0 0 0 rgba(255, 90, 95, 0.6);
+  animation: stageRec 1.6s ease-out infinite;
+}
+@keyframes stageRec {
+  to { box-shadow: 0 0 0 12px rgba(255, 90, 95, 0); }
+}
+.stage-pair {
+  padding: 3px 12px;
+  border: 1px solid var(--st-line);
+  border-radius: 999px;
+}
+.stage-clock { color: var(--st-ink-2); font-variant-numeric: tabular-nums; }
+.stage-warn { color: #ffb4a8; }
+.stage-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid var(--st-line);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--st-ink);
+  font: 600 16px/1 var(--font);
+  cursor: pointer;
+}
+.stage-btn:hover { background: rgba(255, 255, 255, 0.12); }
+.stage-btn:focus-visible { outline: 3px solid var(--st-mint); outline-offset: 2px; }
+.stage-go { background: var(--coral); border-color: var(--coral); }
+.stage-go:hover { background: var(--coral-deep); }
+.stage-stop { background: rgba(255, 90, 95, 0.16); border-color: rgba(255, 90, 95, 0.5); }
+
+/* ---------- middle: the translation ---------- */
+.stage-main {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2vh;
+  padding: 0 7vw;
+  text-align: center;
+}
+.stage-prev {
+  max-width: 78vw;
+  font-size: min(2.1vw, 3.6vh);
+  line-height: 1.35;
+  color: var(--st-ink-3);
+  opacity: 0.75;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  animation: stageRise 0.6s var(--ease-out) both;
+}
+@keyframes stageRise {
+  from { transform: translateY(26px); opacity: 0; }
+}
+.stage-turn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.2vh;
+  max-width: 88vw;
+  animation: stageNew 0.55s var(--ease-out) both;
+}
+@keyframes stageNew {
+  from { transform: translateY(22px) scale(0.98); opacity: 0; }
+}
+.stage-meta {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.stage-lang {
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: rgba(79, 224, 189, 0.14);
+  color: var(--st-mint);
+  font-size: min(1.25vw, 2.2vh);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.stage-em {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 16px;
+  border-radius: 999px;
+  background: #d92d20;
+  color: #fff;
+  font-weight: 800;
+  font-size: min(1.5vw, 2.6vh);
+  animation: stageFlash 1s steps(2, jump-none) infinite;
+}
+@keyframes stageFlash {
+  50% { background: #8e1a12; }
+}
+/* Almost as large as the translation (size set in LiveStage.tsx) and bright, not dimmed:
+   the speaker checks what was heard while the listener reads the translation. */
+.stage-src {
+  max-width: 86vw;
+  line-height: 1.25;
+  color: #dbe6fb;
+  font-weight: 500;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.stage-src.cjk {
+  font-family: var(--font-cjk);
+}
+.stage-tgt {
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+  color: var(--st-ink);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.stage-tgt.cjk,
+.stage-prev.cjk {
+  font-family: var(--font-cjk);
+  letter-spacing: 0.02em;
+}
+.stage-blocked {
+  padding: 1.2vh 2.4vw;
+  border: 3px solid #ff6b5f;
+  border-radius: 14px;
+  color: #ffb4a8;
+  font-size: min(2.6vw, 4.6vh);
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+.stage-advisory {
+  color: #ffd58a;
+  font-size: min(1.5vw, 2.6vh);
+  font-weight: 600;
+}
+.stage-pending {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  justify-content: center;
+  max-width: 84vw;
+  color: var(--st-ink-2);
+  font-size: min(2.2vw, 3.8vh);
+}
+.stage-pending-phase {
+  flex: none;
+  color: var(--st-mint);
+  font-weight: 700;
+}
+.stage-pending-phase::after {
+  content: "…";
+  animation: stageEllipsis 1.2s steps(4) infinite;
+}
+@keyframes stageEllipsis {
+  0% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+.stage-pending-src {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.stage-empty { color: var(--st-ink-2); font-size: min(1.8vw, 3vh); }
+.stage-empty-big {
+  font-size: min(4.4vw, 8vh);
+  font-weight: 700;
+  color: var(--st-ink);
+  margin-bottom: 1.5vh;
+}
+
+/* ---------- emergency: a red frame pulses around the whole stage ---------- */
+.stage-alert::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 10px solid #d92d20;
+  pointer-events: none;
+  animation: stageFrame 1s ease-in-out infinite alternate;
+}
+@keyframes stageFrame {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+
+/* ---------- bottom: Vivi's bar ---------- */
+.stage-bar {
+  display: flex;
+  height: 176px;
+  padding: 0 4vw 30px;
+}
+.stage-bar .mv-track::after {
+  border-bottom-color: rgba(185, 199, 226, 0.35);
+}
+.stage-bar .mv-say {
+  font-size: 17px;
+  padding: 5px 14px;
+  background: #fff;
+  color: var(--ink);
+  border: 0;
+}
+.stage-note {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--st-ink-3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage *,
+  .stage::before {
+    animation: none !important;
+  }
+}
+
+/* Buttons never break their words over lines (a pill with three lines of text is a blob);
+   corners a little squarer than a pill. */
+.stage-btn {
+  white-space: nowrap;
+  border-radius: 14px;
+}
+.stage-pair {
+  white-space: nowrap;
+}
+/* Phone / narrow window: the pair and the buttons on one row, labels only on the main action. */
+@media (max-width: 700px) {
+  .stage-top {
+    padding: 12px 14px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .stage-brand {
+    gap: 8px;
+    font-size: 14px;
+  }
+  .stage-name {
+    display: none;
+  }
+  .stage-actions {
+    gap: 8px;
+    margin-left: auto;
+  }
+  .stage-btn {
+    min-height: 40px;
+    padding: 0 12px;
+    font-size: 15px;
+  }
+  .stage-btn .stage-btn-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .stage-main {
+    padding: 0 5vw;
+  }
+}

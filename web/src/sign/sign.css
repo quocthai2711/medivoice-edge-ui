@@ -1,0 +1,677 @@
+/* Giao tiếp với người Điếc. Top: a large camera box and the doctor's microphone box (one is
+   active at a time: the active one gets the cobalt frame). Below: the Hội thoại cards
+   (styles/translate.css .conv-*), unchanged. */
+
+.deaf {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.df-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.df-langs {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.df-pick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.df-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(280px, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+/* Narrow window or tablet in portrait: the camera above the doctor's microphone box. */
+@media (max-width: 1000px), (orientation: portrait) and (max-width: 1200px) {
+  .df-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.df-box {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-width: 2px;
+  transition: border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+}
+.df-box.df-active {
+  border-color: var(--cobalt);
+  box-shadow: 0 0 0 4px var(--cobalt-tint), var(--shadow-2);
+}
+.df-micbox.df-active {
+  border-color: var(--coral);
+  box-shadow: 0 0 0 4px var(--coral-tint), var(--shadow-2);
+}
+
+/* camera */
+.df-cam {
+  aspect-ratio: 16 / 10;
+  min-height: 340px;
+}
+.sg-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.df-cam .viewport-msg > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: #dfe7f5;
+  text-align: center;
+  max-width: 38ch;
+}
+.df-hint,
+.df-signing {
+  position: absolute;
+  left: 12px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.df-hint {
+  bottom: 12px;
+  background: rgba(19, 32, 58, 0.78);
+  color: #fff;
+}
+.df-signing {
+  top: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ink);
+}
+/* several people in the picture: who is followed, and how to choose */
+.df-crowd {
+  position: absolute;
+  left: 12px;
+  right: 60px;
+  bottom: 56px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  max-width: calc(100% - 72px);
+  padding: 6px 8px 6px 12px;
+  border-radius: 14px;
+  background: rgba(19, 32, 58, 0.82);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+.df-crowd small {
+  font-weight: 500;
+  opacity: 0.85;
+}
+.df-crowd .btn {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.45);
+  flex: none;
+}
+.df-cam {
+  cursor: default;
+}
+.df-sets {
+  margin-top: 4px;
+}
+.df-guide-link {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent, #1f5bd8);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.df-camoff {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(19, 32, 58, 0.7);
+  color: #fff;
+  cursor: pointer;
+}
+
+.df-tokens {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--paper-2);
+  border: 1px dashed var(--line-strong);
+}
+.df-placeholder {
+  color: var(--ink-4);
+}
+.df-muted {
+  color: var(--ink-3);
+  font-size: 14px;
+}
+.df-grow {
+  margin-right: auto;
+}
+.df-token {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 10px;
+  border: 1.5px solid var(--cobalt);
+  background: var(--paper);
+  animation: df-pop 0.2s var(--ease-out);
+}
+@keyframes df-pop {
+  from {
+    transform: scale(0.86);
+    opacity: 0;
+  }
+}
+.df-token-main {
+  padding: 6px 4px 6px 11px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+}
+.df-token-x {
+  border: 0;
+  background: none;
+  color: var(--ink-4);
+  padding: 0 8px;
+  cursor: pointer;
+}
+.df-token-unsure {
+  border-color: var(--amber);
+  background: #fffaf0;
+}
+.df-token-urgent {
+  border-color: var(--red);
+  background: var(--red-tint);
+}
+.df-token-plain {
+  border-color: var(--green);
+}
+.df-alts {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  min-width: 170px;
+  padding: 6px;
+  border-radius: 12px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-2);
+}
+.df-alts button {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+.df-alts button:hover,
+.df-alts button[aria-current="true"] {
+  background: var(--cobalt-mist);
+}
+.df-alts small {
+  color: var(--ink-3);
+}
+.df-pending {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--amber-tint);
+  color: var(--amber-ink);
+}
+.df-compose {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.df-compose-text {
+  flex: 1;
+  min-width: 200px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.df-compose-text:lang(zh),
+.df-compose-text:lang(ko) {
+  font-family: var(--font-cjk);
+}
+.df-compose-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.df-typerow {
+  display: flex;
+}
+.df-model {
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+.df-input-line {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  font: inherit;
+  font-size: 17px;
+  background: var(--paper);
+}
+
+/* microphone */
+.df-micstage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 240px;
+  border-radius: var(--radius);
+  background: var(--paper-2);
+  text-align: center;
+  padding: 16px;
+}
+.df-mic {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  border: 0;
+  display: grid;
+  place-items: center;
+  background: var(--coral);
+  color: #fff;
+  box-shadow: var(--shadow-rec);
+  cursor: pointer;
+  transition: transform 0.12s var(--ease-out), background 0.15s;
+}
+.df-mic:hover:not(:disabled) {
+  background: var(--coral-deep);
+}
+.df-mic:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.df-mic:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.df-mic-on {
+  background: var(--ink);
+}
+.df-mic-on:hover:not(:disabled) {
+  background: #22314f;
+}
+.df-mic-ring {
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  border: 4px solid var(--coral);
+  opacity: 0.55;
+  transition: transform 0.12s linear;
+  pointer-events: none;
+}
+.df-mic-label {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* conversation (cards come from translate.css) */
+.df-feedbox {
+  display: flex;
+  flex-direction: column;
+  min-height: 260px;
+  max-height: 62vh;
+  overflow: hidden;
+}
+.df-feed {
+  padding: 16px 18px;
+}
+.df-feed .conv-list {
+  max-width: none;
+}
+
+/* medication card */
+.df-medbuild {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.df-medrow {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+.df-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.df-field .df-input-line {
+  min-width: 220px;
+}
+.df-days.df-input-line {
+  min-width: 0;
+  width: 90px;
+}
+.df-med-times {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 120px));
+  gap: 8px;
+  margin: 6px 0;
+}
+.df-med-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 4px;
+  border-radius: 12px;
+  border: 1.5px dashed var(--line);
+  color: var(--ink-4);
+}
+.df-med-slot[data-on] {
+  border: 2px solid var(--cobalt);
+  background: var(--cobalt-mist);
+  color: var(--cobalt-deep);
+}
+.df-med-label {
+  font-weight: 700;
+  font-size: 15px;
+}
+.df-med-dose {
+  font-size: 28px;
+  font-weight: 800;
+}
+.df-med-other {
+  font-size: 19px;
+}
+
+.df-micbox .df-input-line {
+  flex: none;
+}
+
+/* ------------------------------------------------------------ Tập kí
+   The camera (left) and the chosen sign as the guide shows it (right): animation, ① Bắt đầu /
+   ② Kết thúc pictures, numbered steps. Under the camera, what the model read. */
+.df-pick[hidden] {
+  display: none;
+}
+.df-top.df-top-practice {
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 1fr);
+}
+@media (max-width: 1000px), (orientation: portrait) and (max-width: 1200px) {
+  .df-top.df-top-practice {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.df-practicebox {
+  gap: 10px;
+}
+.pr-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.pr-nav .btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  justify-content: center;
+}
+.pr-select {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+}
+.pr-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.pr-filter input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--cobalt);
+}
+.pr-filter:has(input:disabled) {
+  color: var(--ink-4);
+  cursor: default;
+}
+.pr-title {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.pr-name {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.1;
+  font-weight: 700;
+}
+.pr-tr {
+  color: var(--ink-3);
+  font-size: 16px;
+}
+.pr-count {
+  margin-left: auto;
+  color: var(--ink-4);
+  font-size: 13px;
+}
+.pr-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+.pr-anim,
+.pr-keys canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  background: var(--paper-2);
+  border-radius: 12px;
+}
+.pr-keys {
+  display: grid;
+  gap: 6px;
+}
+.pr-keys figure {
+  margin: 0;
+  display: grid;
+  gap: 2px;
+}
+.pr-keys figcaption {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+  text-align: center;
+}
+.pr-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pr-tools .btn[aria-pressed="true"] {
+  border-color: var(--cobalt);
+  background: var(--cobalt-tint);
+  color: var(--cobalt);
+}
+.pr-steps {
+  margin: 0;
+  padding-left: 1.4em;
+  display: grid;
+  gap: 4px;
+  font-size: 16px;
+  line-height: 1.45;
+}
+.pr-mark {
+  color: var(--cobalt);
+}
+.pr-mark b {
+  font-weight: 600;
+}
+.pr-acc,
+.pr-note {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+.pr-empty {
+  min-height: 200px;
+  display: grid;
+  place-items: center;
+  color: var(--ink-3);
+  text-align: center;
+}
+
+/* the model's reading under the camera */
+.pr-result {
+  display: grid;
+  gap: 8px;
+  min-height: 50px;
+}
+.pr-result > p {
+  margin: 0;
+}
+.pr-verdict {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+}
+.pr-verdict > svg {
+  flex: none;
+}
+.pr-right {
+  background: var(--green-tint);
+  color: var(--green-ink);
+}
+.pr-wrong {
+  background: var(--amber-tint);
+  color: var(--amber-ink);
+}
+.pr-none {
+  background: var(--paper-2);
+  color: var(--ink-2);
+}
+.pr-verdict-line {
+  font-size: 24px;
+  line-height: 1.2;
+}
+.pr-verdict-sub {
+  font-size: 15px;
+}
+.pr-next {
+  margin-left: auto;
+  flex: none;
+}
+.pr-top3 {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+  counter-reset: pr-rank;
+}
+.pr-top3 li {
+  counter-increment: pr-rank;
+  display: grid;
+  grid-template-columns: 1.4em minmax(0, 11em) minmax(40px, 1fr) 3.2em 4em;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 8px;
+  border-radius: 8px;
+  font-size: 15px;
+}
+.pr-top3 li::before {
+  content: counter(pr-rank) ".";
+  color: var(--ink-4);
+}
+.pr-top3 li[data-target] {
+  background: var(--cobalt-mist);
+  font-weight: 700;
+}
+.pr-top3-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pr-bar {
+  height: 10px;
+  border-radius: 5px;
+  background: var(--hall);
+  overflow: hidden;
+}
+.pr-bar u {
+  display: block;
+  height: 100%;
+  border-radius: 5px;
+  background: var(--cobalt);
+}
+.pr-p {
+  text-align: right;
+}

@@ -1,0 +1,30 @@
+{
+ "_note": "Added motions of the simple sets (demo only, not real VSL/ASL): see scripts/sign/marks.py. Only pairs of signs that both have many well-tracked clips get a mark (on one sign of the pair): 2/V, 7/L, 6/S, N/Q, Mời vào/Xúc động, Nghe/Đầu/Thức dậy. Marking the weak signs (few VieSign clips: Sốt, Ho, Cảm cúm, Cấp cứu…) or their strong neighbours (runs v1-v3, 15/12/2026) did not help them: their errors move around from one training run to the next. Chậm lại 'làm 2 lần' (v4) pulled Xin lỗi (a repeated sign) and was dropped. bank = signs whose real open hands are reused for the chest touch and the raised other hand. ASL (15/12/2026, runs in _datasets/runs/asl_basic_dau): pain/hurt, vomit/hate, today/now, mother/fine; stand (shake, against weak) was trained but dropped: stand read 24/24 without it and weak did not improve.",
+ "vsl": {
+  "bank": [
+   "B",
+   "5"
+  ],
+  "signs": {
+   "V": "lac",
+   "L": "lac",
+   "S": "lac",
+   "Q": "lac",
+   "Xúc động": "cham_nguc",
+   "Nghe": "tay_kia"
+  }
+ },
+ "asl": {
+  "bank": [
+   "B",
+   "5",
+   "hello"
+  ],
+  "signs": {
+   "hurt": "cham_nguc",
+   "hate": "cham_nguc",
+   "now": "lac",
+   "fine": "tay_kia"
+  }
+ }
+}

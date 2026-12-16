@@ -1,0 +1,51 @@
+# Desktop app runtime (.venv). Python 3.12, Windows x64, CPU only.
+--extra-index-url https://download.pytorch.org/whl/cpu
+ctranslate2==4.8.4
+faster-whisper==1.2.1
+av==19.0.2
+transformers==4.46.3
+tokenizers==0.20.3
+sentencepiece==0.2.1
+protobuf==6.31.1
+safetensors==0.8.0
+peft==0.13.2
+accelerate==1.1.1
+torch==2.14.0+cpu
+numpy==2.5.3
+scipy==1.18.1
+librosa==0.10.2.post1
+soundfile==0.14.0
+sounddevice==0.5.6
+webrtcvad-wheels==2.0.14.post1
+piper-tts==1.3.0
+onnxruntime==1.30.0
+# ASR engines (Zipformer/Parakeet transducers) + Silero VAD via onnxruntime: src/pipeline/asr
+sherpa-onnx==2.0.1
+sherpa-onnx-core==2.0.1
+# VI<->ZH / VI<->KO MT (src/pipeline/pairs): HY-MT1.5 GGUF. Prebuilt CPU wheel:
+#   pip install llama-cpp-python==0.3.36 --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+llama-cpp-python==0.3.36
+diskcache==5.6.3
+Jinja2==3.1.6
+MarkupSafe==3.0.4
+PyYAML==6.0.3
+psutil==7.2.2
+# Health station (src/health): BP-monitor photo OCR (Apache-2.0) + optional BLE vitals (MIT; pulls winrt-* on Windows, dbus-fast on Linux)
+opencv-python-headless==5.0.0.93
+bleak==3.1.0
+# Local web UI (src/web, served on 127.0.0.1; frontend prebuilt in web/dist)
+fastapi==0.162.5
+starlette==1.10.0
+pydantic==2.14.3
+pydantic_core==2.50.4
+annotated-types==0.8.0
+annotated-doc==0.0.6
+typing-inspection==0.4.5
+uvicorn==0.54.0
+h11==0.16.0
+click==8.5.0
+anyio==4.16.0
+idna==3.20
+# Benchmark/scoring only
+sacrebleu==2.6.0
+jiwer==4.0.0

@@ -1,0 +1,321 @@
+/* Cài đặt: language pair, Korean mode, reading; then the system panels (models, latency, host, log). */
+.set-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.set-card {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.set-card h2 {
+  font-size: 17px;
+  font-weight: 700;
+}
+.set-help {
+  margin-top: -6px;
+  font-size: 13.5px;
+  color: var(--ink-3);
+}
+.set-note {
+  font-size: 13.5px;
+  color: var(--amber-ink);
+}
+
+/* Language pair: one radio row per pair, the active one in cobalt. */
+.pair-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pair-opt {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 12px;
+  min-height: 54px;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  text-align: left;
+  transition: border-color 0.15s var(--ease-out), background 0.15s var(--ease-out);
+}
+.pair-opt:hover:not(:disabled):not(.is-on) {
+  border-color: var(--line-strong);
+  background: var(--paper-2);
+}
+.pair-opt.is-on {
+  border: 1.5px solid var(--cobalt);
+  background: var(--cobalt-mist);
+}
+.pair-opt:disabled:not(.is-on) {
+  cursor: not-allowed;
+  background: var(--paper-2);
+  border-style: dashed;
+}
+.pair-radio {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--line-strong);
+  background: var(--paper);
+  color: #fff;
+}
+.is-on .pair-radio {
+  border-color: var(--cobalt);
+  background: var(--cobalt);
+}
+.pair-name {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.pair-opt:disabled:not(.is-on) .pair-name {
+  color: var(--ink-3);
+}
+.pair-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.pair-note {
+  grid-column: 2 / -1;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+.pair-loading {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+.bar-indeterminate {
+  position: relative;
+  display: block;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--cobalt-tint);
+  overflow: hidden;
+}
+.bar-indeterminate::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 34%;
+  border-radius: inherit;
+  background: var(--cobalt);
+  animation: indeterminate 1.3s var(--ease-out) infinite;
+}
+@keyframes indeterminate {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+
+/* Setting rows: label (+ one line of help) on the left, the control on the right. */
+.set-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #edf1f6;
+}
+.set-card > h2 + .set-row {
+  border-top: 0;
+  padding-top: 0;
+}
+.set-label {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.set-label small {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ink-3);
+}
+.set-switch {
+  align-items: flex-start;
+}
+.set-switch input {
+  margin-top: 2px;
+}
+.mode-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 6px;
+  padding-top: 14px;
+  border-top: 1px solid #edf1f6;
+}
+.mode-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.mode-seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.mode-seg button {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1px;
+  min-height: 54px;
+  padding: 6px 16px;
+  line-height: 1.25;
+  text-align: left;
+}
+.mode-seg small {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+.mode-seg button:disabled small {
+  color: var(--ink-4);
+}
+.mode-tradeoff {
+  margin: 0;
+}
+
+.set-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 30px 0 14px;
+}
+.set-section {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------- system */
+.sys-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+.sys-card {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sys-card h2 {
+  font-size: 16px;
+  font-weight: 700;
+}
+.sys-card .chart-head {
+  margin-bottom: 0;
+}
+.sys-card .set-row .select {
+  max-width: 260px;
+}
+.model-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.model-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid #edf1f6;
+}
+.model-name small {
+  display: block;
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+.model-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+  font-size: 13.5px;
+  white-space: nowrap;
+}
+.lat-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.lat-table th,
+.lat-table td {
+  padding: 7px 8px;
+  border-bottom: 1px solid #edf1f6;
+  text-align: right;
+}
+.lat-table th[scope="row"],
+.lat-table thead th:first-child {
+  text-align: left;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.lat-table thead th {
+  font-size: 12.5px;
+  color: var(--ink-3);
+  font-weight: 600;
+}
+.lat-goal {
+  font-size: 14px;
+}
+.kv {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 16px;
+  margin: 0;
+  font-size: 14px;
+}
+.kv dt {
+  color: var(--ink-3);
+  font-weight: 500;
+}
+.kv dd {
+  margin: 0;
+}
+.audit {
+  margin: 0;
+  max-height: 260px;
+  overflow: auto;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.sys-disclaimer {
+  margin-top: 20px;
+}
+
+@media (max-width: 1280px) {
+  .set-grid,
+  .sys-grid {
+    grid-template-columns: 1fr;
+  }
+}

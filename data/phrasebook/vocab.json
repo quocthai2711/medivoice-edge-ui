@@ -1,0 +1,3637 @@
+{
+ "version": 1,
+ "notes": "Beginner clinic vocabulary for the learning module, written by the MediVoice Edge team as a machine-assisted draft: every word needs review by native speakers of Vietnamese, English, Mandarin Chinese and Korean before it is relied on. One everyday equivalent per language in dictionary form (Korean verbs and adjectives end in -da). Conventions follow phrasebook.json: Simplified characters; zh_pinyin is Hanyu Pinyin with citation tones in lower case, no tone sandhi, neutral-tone syllables unmarked; ko_rr is the Revised Romanization of Korean in lower case, pronunciation-based within each spaced word, without tensification, keeping h after k, t, p in nouns. Numbers are Sino-Korean; native Korean numerals (hana, dul, set) and Chinese liang for two are not listed. \"phrases\" holds up to eight phrasebook phrases whose text contains the word in at least two languages; it may be empty and is rebuilt from the current phrasebook with: python tests/test_learn_content_vocab.py --relink. \"homonyms\" lists texts shared by two words in one language so that exercises do not offer both as different answers. Words that most need a native check are in \"native_review\".",
+ "topics": [
+  {
+   "id": "body",
+   "vi": "Bộ phận cơ thể",
+   "en": "Body parts"
+  },
+  {
+   "id": "symptoms",
+   "vi": "Triệu chứng",
+   "en": "Symptoms"
+  },
+  {
+   "id": "numbers",
+   "vi": "Số đếm",
+   "en": "Numbers"
+  },
+  {
+   "id": "time",
+   "vi": "Thời gian",
+   "en": "Time"
+  },
+  {
+   "id": "medicine",
+   "vi": "Thuốc và cách dùng",
+   "en": "Medicine and how to take it"
+  },
+  {
+   "id": "checkup",
+   "vi": "Thủ tục và khám bệnh",
+   "en": "Check-in and examination"
+  },
+  {
+   "id": "people",
+   "vi": "Người và vai trò",
+   "en": "People and roles"
+  },
+  {
+   "id": "places",
+   "vi": "Nơi chốn trong bệnh viện",
+   "en": "Places in the hospital"
+  },
+  {
+   "id": "verbs",
+   "vi": "Động từ thường dùng",
+   "en": "Common verbs"
+  },
+  {
+   "id": "adjectives",
+   "vi": "Tính từ thường dùng",
+   "en": "Common adjectives"
+  },
+  {
+   "id": "questions",
+   "vi": "Từ để hỏi và trả lời",
+   "en": "Question words and answers"
+  }
+ ],
+ "words": [
+  {
+   "id": "body-body",
+   "topic": "body",
+   "vi": "cơ thể",
+   "en": "body",
+   "zh": "身体",
+   "zh_pinyin": "shēntǐ",
+   "ko": "몸",
+   "ko_rr": "mom",
+   "phrases": []
+  },
+  {
+   "id": "body-head",
+   "topic": "body",
+   "vi": "đầu",
+   "en": "head",
+   "zh": "头",
+   "zh_pinyin": "tóu",
+   "ko": "머리",
+   "ko_rr": "meori",
+   "phrases": [
+    "pain-04"
+   ]
+  },
+  {
+   "id": "body-face",
+   "topic": "body",
+   "vi": "mặt",
+   "en": "face",
+   "zh": "脸",
+   "zh_pinyin": "liǎn",
+   "ko": "얼굴",
+   "ko_rr": "eolgul",
+   "phrases": []
+  },
+  {
+   "id": "body-eye",
+   "topic": "body",
+   "vi": "mắt",
+   "en": "eye",
+   "zh": "眼睛",
+   "zh_pinyin": "yǎnjing",
+   "ko": "눈",
+   "ko_rr": "nun",
+   "phrases": []
+  },
+  {
+   "id": "body-ear",
+   "topic": "body",
+   "vi": "tai",
+   "en": "ear",
+   "zh": "耳朵",
+   "zh_pinyin": "ěrduo",
+   "ko": "귀",
+   "ko_rr": "gwi",
+   "phrases": [
+    "pain-10"
+   ]
+  },
+  {
+   "id": "body-nose",
+   "topic": "body",
+   "vi": "mũi",
+   "en": "nose",
+   "zh": "鼻子",
+   "zh_pinyin": "bízi",
+   "ko": "코",
+   "ko_rr": "ko",
+   "phrases": [
+    "symptoms-03"
+   ]
+  },
+  {
+   "id": "body-mouth",
+   "topic": "body",
+   "vi": "miệng",
+   "en": "mouth",
+   "zh": "嘴",
+   "zh_pinyin": "zuǐ",
+   "ko": "입",
+   "ko_rr": "ip",
+   "phrases": [
+    "exam-05"
+   ]
+  },
+  {
+   "id": "body-tooth",
+   "topic": "body",
+   "vi": "răng",
+   "en": "tooth",
+   "zh": "牙",
+   "zh_pinyin": "yá",
+   "ko": "이",
+   "ko_rr": "i",
+   "phrases": [
+    "pain-09"
+   ]
+  },
+  {
+   "id": "body-tongue",
+   "topic": "body",
+   "vi": "lưỡi",
+   "en": "tongue",
+   "zh": "舌头",
+   "zh_pinyin": "shétou",
+   "ko": "혀",
+   "ko_rr": "hyeo",
+   "phrases": []
+  },
+  {
+   "id": "body-throat",
+   "topic": "body",
+   "vi": "họng",
+   "en": "throat",
+   "zh": "嗓子",
+   "zh_pinyin": "sǎngzi",
+   "ko": "목",
+   "ko_rr": "mok",
+   "phrases": [
+    "pain-08"
+   ]
+  },
+  {
+   "id": "body-neck",
+   "topic": "body",
+   "vi": "cổ",
+   "en": "neck",
+   "zh": "脖子",
+   "zh_pinyin": "bózi",
+   "ko": "목",
+   "ko_rr": "mok",
+   "phrases": []
+  },
+  {
+   "id": "body-shoulder",
+   "topic": "body",
+   "vi": "vai",
+   "en": "shoulder",
+   "zh": "肩膀",
+   "zh_pinyin": "jiānbǎng",
+   "ko": "어깨",
+   "ko_rr": "eokkae",
+   "phrases": []
+  },
+  {
+   "id": "body-chest",
+   "topic": "body",
+   "vi": "ngực",
+   "en": "chest",
+   "zh": "胸口",
+   "zh_pinyin": "xiōngkǒu",
+   "ko": "가슴",
+   "ko_rr": "gaseum",
+   "phrases": [
+    "pain-05",
+    "emergency-06"
+   ]
+  },
+  {
+   "id": "body-back",
+   "topic": "body",
+   "vi": "lưng",
+   "en": "back",
+   "zh": "背",
+   "zh_pinyin": "bèi",
+   "ko": "등",
+   "ko_rr": "deung",
+   "phrases": [
+    "pain-07"
+   ]
+  },
+  {
+   "id": "body-lower-back",
+   "topic": "body",
+   "vi": "thắt lưng",
+   "en": "lower back",
+   "zh": "腰",
+   "zh_pinyin": "yāo",
+   "ko": "허리",
+   "ko_rr": "heori",
+   "phrases": [
+    "pain-07"
+   ]
+  },
+  {
+   "id": "body-belly",
+   "topic": "body",
+   "vi": "bụng",
+   "en": "belly",
+   "zh": "肚子",
+   "zh_pinyin": "dùzi",
+   "ko": "배",
+   "ko_rr": "bae",
+   "phrases": [
+    "pain-06"
+   ]
+  },
+  {
+   "id": "body-arm",
+   "topic": "body",
+   "vi": "cánh tay",
+   "en": "arm",
+   "zh": "胳膊",
+   "zh_pinyin": "gēbo",
+   "ko": "팔",
+   "ko_rr": "pal",
+   "phrases": []
+  },
+  {
+   "id": "body-hand",
+   "topic": "body",
+   "vi": "tay",
+   "en": "hand",
+   "zh": "手",
+   "zh_pinyin": "shǒu",
+   "ko": "손",
+   "ko_rr": "son",
+   "phrases": []
+  },
+  {
+   "id": "body-finger",
+   "topic": "body",
+   "vi": "ngón tay",
+   "en": "finger",
+   "zh": "手指",
+   "zh_pinyin": "shǒuzhǐ",
+   "ko": "손가락",
+   "ko_rr": "songarak",
+   "phrases": []
+  },
+  {
+   "id": "body-leg",
+   "topic": "body",
+   "vi": "chân",
+   "en": "leg",
+   "zh": "腿",
+   "zh_pinyin": "tuǐ",
+   "ko": "다리",
+   "ko_rr": "dari",
+   "phrases": [
+    "pain-11"
+   ]
+  },
+  {
+   "id": "body-knee",
+   "topic": "body",
+   "vi": "đầu gối",
+   "en": "knee",
+   "zh": "膝盖",
+   "zh_pinyin": "xīgài",
+   "ko": "무릎",
+   "ko_rr": "mureup",
+   "phrases": []
+  },
+  {
+   "id": "body-foot",
+   "topic": "body",
+   "vi": "bàn chân",
+   "en": "foot",
+   "zh": "脚",
+   "zh_pinyin": "jiǎo",
+   "ko": "발",
+   "ko_rr": "bal",
+   "phrases": []
+  },
+  {
+   "id": "body-heart",
+   "topic": "body",
+   "vi": "tim",
+   "en": "heart",
+   "zh": "心脏",
+   "zh_pinyin": "xīnzàng",
+   "ko": "심장",
+   "ko_rr": "simjang",
+   "phrases": [
+    "allergy-09"
+   ]
+  },
+  {
+   "id": "body-lung",
+   "topic": "body",
+   "vi": "phổi",
+   "en": "lung",
+   "zh": "肺",
+   "zh_pinyin": "fèi",
+   "ko": "폐",
+   "ko_rr": "pye",
+   "phrases": []
+  },
+  {
+   "id": "body-stomach",
+   "topic": "body",
+   "vi": "dạ dày",
+   "en": "stomach",
+   "zh": "胃",
+   "zh_pinyin": "wèi",
+   "ko": "위",
+   "ko_rr": "wi",
+   "phrases": []
+  },
+  {
+   "id": "body-skin",
+   "topic": "body",
+   "vi": "da",
+   "en": "skin",
+   "zh": "皮肤",
+   "zh_pinyin": "pífū",
+   "ko": "피부",
+   "ko_rr": "pibu",
+   "phrases": []
+  },
+  {
+   "id": "body-blood",
+   "topic": "body",
+   "vi": "máu",
+   "en": "blood",
+   "zh": "血",
+   "zh_pinyin": "xuè",
+   "ko": "피",
+   "ko_rr": "pi",
+   "phrases": [
+    "exam-10",
+    "allergy-07",
+    "exam-06",
+    "exam-21",
+    "emergency-08"
+   ]
+  },
+  {
+   "id": "body-bone",
+   "topic": "body",
+   "vi": "xương",
+   "en": "bone",
+   "zh": "骨头",
+   "zh_pinyin": "gǔtou",
+   "ko": "뼈",
+   "ko_rr": "ppyeo",
+   "phrases": []
+  },
+  {
+   "id": "symptoms-symptom",
+   "topic": "symptoms",
+   "vi": "triệu chứng",
+   "en": "symptom",
+   "zh": "症状",
+   "zh_pinyin": "zhèngzhuàng",
+   "ko": "증상",
+   "ko_rr": "jeungsang",
+   "phrases": [
+    "symptoms-17"
+   ]
+  },
+  {
+   "id": "symptoms-illness",
+   "topic": "symptoms",
+   "vi": "bệnh",
+   "en": "illness",
+   "zh": "病",
+   "zh_pinyin": "bìng",
+   "ko": "병",
+   "ko_rr": "byeong",
+   "phrases": [
+    "allergy-13",
+    "allergy-09",
+    "allergy-14",
+    "allergy-15"
+   ]
+  },
+  {
+   "id": "symptoms-pain",
+   "topic": "symptoms",
+   "vi": "cơn đau",
+   "en": "pain",
+   "zh": "疼痛",
+   "zh_pinyin": "téngtòng",
+   "ko": "통증",
+   "ko_rr": "tongjeung",
+   "phrases": [
+    "pain-12"
+   ]
+  },
+  {
+   "id": "symptoms-fever",
+   "topic": "symptoms",
+   "vi": "sốt",
+   "en": "fever",
+   "zh": "发烧",
+   "zh_pinyin": "fāshāo",
+   "ko": "열",
+   "ko_rr": "yeol",
+   "phrases": [
+    "symptoms-01",
+    "symptoms-15",
+    "symptoms-18",
+    "medicine-13",
+    "followup-09"
+   ]
+  },
+  {
+   "id": "symptoms-cough",
+   "topic": "symptoms",
+   "vi": "ho",
+   "en": "cough",
+   "zh": "咳嗽",
+   "zh_pinyin": "késou",
+   "ko": "기침",
+   "ko_rr": "gichim",
+   "phrases": [
+    "symptoms-02",
+    "symptoms-16"
+   ]
+  },
+  {
+   "id": "symptoms-cold",
+   "topic": "symptoms",
+   "vi": "cảm lạnh",
+   "en": "cold",
+   "zh": "感冒",
+   "zh_pinyin": "gǎnmào",
+   "ko": "감기",
+   "ko_rr": "gamgi",
+   "phrases": [
+    "symptoms-14"
+   ]
+  },
+  {
+   "id": "symptoms-flu",
+   "topic": "symptoms",
+   "vi": "cúm",
+   "en": "flu",
+   "zh": "流感",
+   "zh_pinyin": "liúgǎn",
+   "ko": "독감",
+   "ko_rr": "dokgam",
+   "phrases": []
+  },
+  {
+   "id": "symptoms-headache",
+   "topic": "symptoms",
+   "vi": "đau đầu",
+   "en": "headache",
+   "zh": "头疼",
+   "zh_pinyin": "tóuténg",
+   "ko": "두통",
+   "ko_rr": "dutong",
+   "phrases": [
+    "pain-04"
+   ]
+  },
+  {
+   "id": "symptoms-stomachache",
+   "topic": "symptoms",
+   "vi": "đau bụng",
+   "en": "stomachache",
+   "zh": "肚子疼",
+   "zh_pinyin": "dùzi téng",
+   "ko": "복통",
+   "ko_rr": "boktong",
+   "phrases": [
+    "pain-06"
+   ]
+  },
+  {
+   "id": "symptoms-runny-nose",
+   "topic": "symptoms",
+   "vi": "sổ mũi",
+   "en": "runny nose",
+   "zh": "流鼻涕",
+   "zh_pinyin": "liú bítì",
+   "ko": "콧물",
+   "ko_rr": "konmul",
+   "phrases": [
+    "symptoms-03"
+   ]
+  },
+  {
+   "id": "symptoms-nausea",
+   "topic": "symptoms",
+   "vi": "buồn nôn",
+   "en": "nausea",
+   "zh": "恶心",
+   "zh_pinyin": "ěxin",
+   "ko": "메스꺼움",
+   "ko_rr": "meseukkeoum",
+   "phrases": []
+  },
+  {
+   "id": "symptoms-vomit",
+   "topic": "symptoms",
+   "vi": "nôn",
+   "en": "vomit",
+   "zh": "吐",
+   "zh_pinyin": "tù",
+   "ko": "토하다",
+   "ko_rr": "tohada",
+   "phrases": [
+    "symptoms-04",
+    "symptoms-05"
+   ]
+  },
+  {
+   "id": "symptoms-diarrhea",
+   "topic": "symptoms",
+   "vi": "tiêu chảy",
+   "en": "diarrhea",
+   "zh": "拉肚子",
+   "zh_pinyin": "lā dùzi",
+   "ko": "설사",
+   "ko_rr": "seolsa",
+   "phrases": [
+    "symptoms-06"
+   ]
+  },
+  {
+   "id": "symptoms-constipation",
+   "topic": "symptoms",
+   "vi": "táo bón",
+   "en": "constipation",
+   "zh": "便秘",
+   "zh_pinyin": "biànmì",
+   "ko": "변비",
+   "ko_rr": "byeonbi",
+   "phrases": [
+    "symptoms-07"
+   ]
+  },
+  {
+   "id": "symptoms-dizzy",
+   "topic": "symptoms",
+   "vi": "chóng mặt",
+   "en": "dizzy",
+   "zh": "头晕",
+   "zh_pinyin": "tóuyūn",
+   "ko": "어지럽다",
+   "ko_rr": "eojireopda",
+   "phrases": [
+    "symptoms-08"
+   ]
+  },
+  {
+   "id": "symptoms-short-of-breath",
+   "topic": "symptoms",
+   "vi": "khó thở",
+   "en": "short of breath",
+   "zh": "呼吸困难",
+   "zh_pinyin": "hūxī kùnnan",
+   "ko": "숨이 차다",
+   "ko_rr": "sumi chada",
+   "phrases": [
+    "symptoms-09"
+   ]
+  },
+  {
+   "id": "symptoms-rash",
+   "topic": "symptoms",
+   "vi": "nổi mẩn",
+   "en": "rash",
+   "zh": "疹子",
+   "zh_pinyin": "zhěnzi",
+   "ko": "발진",
+   "ko_rr": "baljin",
+   "phrases": [
+    "symptoms-10"
+   ]
+  },
+  {
+   "id": "symptoms-itchy",
+   "topic": "symptoms",
+   "vi": "ngứa",
+   "en": "itchy",
+   "zh": "痒",
+   "zh_pinyin": "yǎng",
+   "ko": "가렵다",
+   "ko_rr": "garyeopda",
+   "phrases": []
+  },
+  {
+   "id": "symptoms-tired",
+   "topic": "symptoms",
+   "vi": "mệt",
+   "en": "tired",
+   "zh": "累",
+   "zh_pinyin": "lèi",
+   "ko": "피곤하다",
+   "ko_rr": "pigonhada",
+   "phrases": [
+    "symptoms-12"
+   ]
+  },
+  {
+   "id": "symptoms-swollen",
+   "topic": "symptoms",
+   "vi": "sưng",
+   "en": "swollen",
+   "zh": "肿",
+   "zh_pinyin": "zhǒng",
+   "ko": "붓다",
+   "ko_rr": "butda",
+   "phrases": []
+  },
+  {
+   "id": "symptoms-bleeding",
+   "topic": "symptoms",
+   "vi": "chảy máu",
+   "en": "bleeding",
+   "zh": "出血",
+   "zh_pinyin": "chūxuè",
+   "ko": "출혈",
+   "ko_rr": "chulhyeol",
+   "phrases": [
+    "emergency-08"
+   ]
+  },
+  {
+   "id": "symptoms-allergy",
+   "topic": "symptoms",
+   "vi": "dị ứng",
+   "en": "allergy",
+   "zh": "过敏",
+   "zh_pinyin": "guòmǐn",
+   "ko": "알레르기",
+   "ko_rr": "allereugi",
+   "phrases": [
+    "allergy-01",
+    "allergy-02",
+    "allergy-03",
+    "emergency-10"
+   ]
+  },
+  {
+   "id": "symptoms-insomnia",
+   "topic": "symptoms",
+   "vi": "mất ngủ",
+   "en": "insomnia",
+   "zh": "失眠",
+   "zh_pinyin": "shīmián",
+   "ko": "불면증",
+   "ko_rr": "bulmyeonjeung",
+   "phrases": []
+  },
+  {
+   "id": "symptoms-high-blood-pressure",
+   "topic": "symptoms",
+   "vi": "cao huyết áp",
+   "en": "high blood pressure",
+   "zh": "高血压",
+   "zh_pinyin": "gāoxuèyā",
+   "ko": "고혈압",
+   "ko_rr": "gohyeorap",
+   "phrases": [
+    "allergy-07"
+   ]
+  },
+  {
+   "id": "symptoms-diabetes",
+   "topic": "symptoms",
+   "vi": "tiểu đường",
+   "en": "diabetes",
+   "zh": "糖尿病",
+   "zh_pinyin": "tángniàobìng",
+   "ko": "당뇨",
+   "ko_rr": "dangnyo",
+   "phrases": [
+    "allergy-06"
+   ]
+  },
+  {
+   "id": "symptoms-asthma",
+   "topic": "symptoms",
+   "vi": "hen suyễn",
+   "en": "asthma",
+   "zh": "哮喘",
+   "zh_pinyin": "xiàochuǎn",
+   "ko": "천식",
+   "ko_rr": "cheonsik",
+   "phrases": [
+    "allergy-08"
+   ]
+  },
+  {
+   "id": "numbers-zero",
+   "topic": "numbers",
+   "vi": "không",
+   "en": "zero",
+   "zh": "零",
+   "zh_pinyin": "líng",
+   "ko": "영",
+   "ko_rr": "yeong",
+   "phrases": []
+  },
+  {
+   "id": "numbers-one",
+   "topic": "numbers",
+   "vi": "một",
+   "en": "one",
+   "zh": "一",
+   "zh_pinyin": "yī",
+   "ko": "일",
+   "ko_rr": "il",
+   "phrases": [
+    "basics-08",
+    "pain-12",
+    "medicine-03",
+    "followup-07",
+    "greetings-09",
+    "intake-09",
+    "time-04",
+    "exam-13"
+   ]
+  },
+  {
+   "id": "numbers-two",
+   "topic": "numbers",
+   "vi": "hai",
+   "en": "two",
+   "zh": "二",
+   "zh_pinyin": "èr",
+   "ko": "이",
+   "ko_rr": "i",
+   "phrases": [
+    "basics-08",
+    "payment-03",
+    "medicine-05"
+   ]
+  },
+  {
+   "id": "numbers-three",
+   "topic": "numbers",
+   "vi": "ba",
+   "en": "three",
+   "zh": "三",
+   "zh_pinyin": "sān",
+   "ko": "삼",
+   "ko_rr": "sam",
+   "phrases": [
+    "basics-08",
+    "intake-11",
+    "time-03",
+    "medicine-05",
+    "followup-06",
+    "directions-05"
+   ]
+  },
+  {
+   "id": "numbers-four",
+   "topic": "numbers",
+   "vi": "bốn",
+   "en": "four",
+   "zh": "四",
+   "zh_pinyin": "sì",
+   "ko": "사",
+   "ko_rr": "sa",
+   "phrases": [
+    "basics-08"
+   ]
+  },
+  {
+   "id": "numbers-five",
+   "topic": "numbers",
+   "vi": "năm",
+   "en": "five",
+   "zh": "五",
+   "zh_pinyin": "wǔ",
+   "ko": "오",
+   "ko_rr": "o",
+   "phrases": [
+    "basics-08",
+    "medicine-18"
+   ]
+  },
+  {
+   "id": "numbers-six",
+   "topic": "numbers",
+   "vi": "sáu",
+   "en": "six",
+   "zh": "六",
+   "zh_pinyin": "liù",
+   "ko": "육",
+   "ko_rr": "yuk",
+   "phrases": [
+    "basics-09"
+   ]
+  },
+  {
+   "id": "numbers-seven",
+   "topic": "numbers",
+   "vi": "bảy",
+   "en": "seven",
+   "zh": "七",
+   "zh_pinyin": "qī",
+   "ko": "칠",
+   "ko_rr": "chil",
+   "phrases": [
+    "basics-09",
+    "intake-20",
+    "pain-16"
+   ]
+  },
+  {
+   "id": "numbers-eight",
+   "topic": "numbers",
+   "vi": "tám",
+   "en": "eight",
+   "zh": "八",
+   "zh_pinyin": "bā",
+   "ko": "팔",
+   "ko_rr": "pal",
+   "phrases": [
+    "basics-09",
+    "basics-13"
+   ]
+  },
+  {
+   "id": "numbers-nine",
+   "topic": "numbers",
+   "vi": "chín",
+   "en": "nine",
+   "zh": "九",
+   "zh_pinyin": "jiǔ",
+   "ko": "구",
+   "ko_rr": "gu",
+   "phrases": [
+    "basics-09",
+    "basics-11",
+    "followup-16"
+   ]
+  },
+  {
+   "id": "numbers-ten",
+   "topic": "numbers",
+   "vi": "mười",
+   "en": "ten",
+   "zh": "十",
+   "zh_pinyin": "shí",
+   "ko": "십",
+   "ko_rr": "sip",
+   "phrases": [
+    "basics-09",
+    "intake-22",
+    "pain-12"
+   ]
+  },
+  {
+   "id": "numbers-twenty",
+   "topic": "numbers",
+   "vi": "hai mươi",
+   "en": "twenty",
+   "zh": "二十",
+   "zh_pinyin": "èrshí",
+   "ko": "이십",
+   "ko_rr": "isip",
+   "phrases": []
+  },
+  {
+   "id": "numbers-thirty",
+   "topic": "numbers",
+   "vi": "ba mươi",
+   "en": "thirty",
+   "zh": "三十",
+   "zh_pinyin": "sānshí",
+   "ko": "삼십",
+   "ko_rr": "samsip",
+   "phrases": []
+  },
+  {
+   "id": "numbers-forty",
+   "topic": "numbers",
+   "vi": "bốn mươi",
+   "en": "forty",
+   "zh": "四十",
+   "zh_pinyin": "sìshí",
+   "ko": "사십",
+   "ko_rr": "sasip",
+   "phrases": []
+  },
+  {
+   "id": "numbers-fifty",
+   "topic": "numbers",
+   "vi": "năm mươi",
+   "en": "fifty",
+   "zh": "五十",
+   "zh_pinyin": "wǔshí",
+   "ko": "오십",
+   "ko_rr": "osip",
+   "phrases": []
+  },
+  {
+   "id": "numbers-sixty",
+   "topic": "numbers",
+   "vi": "sáu mươi",
+   "en": "sixty",
+   "zh": "六十",
+   "zh_pinyin": "liùshí",
+   "ko": "육십",
+   "ko_rr": "yuksip",
+   "phrases": []
+  },
+  {
+   "id": "numbers-seventy",
+   "topic": "numbers",
+   "vi": "bảy mươi",
+   "en": "seventy",
+   "zh": "七十",
+   "zh_pinyin": "qīshí",
+   "ko": "칠십",
+   "ko_rr": "chilsip",
+   "phrases": []
+  },
+  {
+   "id": "numbers-eighty",
+   "topic": "numbers",
+   "vi": "tám mươi",
+   "en": "eighty",
+   "zh": "八十",
+   "zh_pinyin": "bāshí",
+   "ko": "팔십",
+   "ko_rr": "palsip",
+   "phrases": []
+  },
+  {
+   "id": "numbers-ninety",
+   "topic": "numbers",
+   "vi": "chín mươi",
+   "en": "ninety",
+   "zh": "九十",
+   "zh_pinyin": "jiǔshí",
+   "ko": "구십",
+   "ko_rr": "gusip",
+   "phrases": []
+  },
+  {
+   "id": "numbers-hundred",
+   "topic": "numbers",
+   "vi": "trăm",
+   "en": "hundred",
+   "zh": "百",
+   "zh_pinyin": "bǎi",
+   "ko": "백",
+   "ko_rr": "baek",
+   "phrases": [
+    "payment-03"
+   ]
+  },
+  {
+   "id": "numbers-thousand",
+   "topic": "numbers",
+   "vi": "nghìn",
+   "en": "thousand",
+   "zh": "千",
+   "zh_pinyin": "qiān",
+   "ko": "천",
+   "ko_rr": "cheon",
+   "phrases": [
+    "payment-03"
+   ]
+  },
+  {
+   "id": "numbers-half",
+   "topic": "numbers",
+   "vi": "một nửa",
+   "en": "half",
+   "zh": "一半",
+   "zh_pinyin": "yībàn",
+   "ko": "반",
+   "ko_rr": "ban",
+   "phrases": []
+  },
+  {
+   "id": "time-today",
+   "topic": "time",
+   "vi": "hôm nay",
+   "en": "today",
+   "zh": "今天",
+   "zh_pinyin": "jīntiān",
+   "ko": "오늘",
+   "ko_rr": "oneul",
+   "phrases": [
+    "greetings-12",
+    "basics-14",
+    "intake-05",
+    "followup-13",
+    "time-14"
+   ]
+  },
+  {
+   "id": "time-tomorrow",
+   "topic": "time",
+   "vi": "ngày mai",
+   "en": "tomorrow",
+   "zh": "明天",
+   "zh_pinyin": "míngtiān",
+   "ko": "내일",
+   "ko_rr": "naeil",
+   "phrases": []
+  },
+  {
+   "id": "time-yesterday",
+   "topic": "time",
+   "vi": "hôm qua",
+   "en": "yesterday",
+   "zh": "昨天",
+   "zh_pinyin": "zuótiān",
+   "ko": "어제",
+   "ko_rr": "eoje",
+   "phrases": [
+    "time-02"
+   ]
+  },
+  {
+   "id": "time-now",
+   "topic": "time",
+   "vi": "bây giờ",
+   "en": "now",
+   "zh": "现在",
+   "zh_pinyin": "xiànzài",
+   "ko": "지금",
+   "ko_rr": "jigeum",
+   "phrases": [
+    "time-10",
+    "basics-10",
+    "basics-11",
+    "allergy-04",
+    "exam-14"
+   ]
+  },
+  {
+   "id": "time-morning",
+   "topic": "time",
+   "vi": "buổi sáng",
+   "en": "morning",
+   "zh": "早上",
+   "zh_pinyin": "zǎoshang",
+   "ko": "아침",
+   "ko_rr": "achim",
+   "phrases": [
+    "basics-13",
+    "time-14"
+   ]
+  },
+  {
+   "id": "time-noon",
+   "topic": "time",
+   "vi": "buổi trưa",
+   "en": "noon",
+   "zh": "中午",
+   "zh_pinyin": "zhōngwǔ",
+   "ko": "점심",
+   "ko_rr": "jeomsim",
+   "phrases": []
+  },
+  {
+   "id": "time-afternoon",
+   "topic": "time",
+   "vi": "buổi chiều",
+   "en": "afternoon",
+   "zh": "下午",
+   "zh_pinyin": "xiàwǔ",
+   "ko": "오후",
+   "ko_rr": "ohu",
+   "phrases": []
+  },
+  {
+   "id": "time-evening",
+   "topic": "time",
+   "vi": "buổi tối",
+   "en": "evening",
+   "zh": "晚上",
+   "zh_pinyin": "wǎnshang",
+   "ko": "저녁",
+   "ko_rr": "jeonyeok",
+   "phrases": []
+  },
+  {
+   "id": "time-night",
+   "topic": "time",
+   "vi": "ban đêm",
+   "en": "night",
+   "zh": "夜里",
+   "zh_pinyin": "yèlǐ",
+   "ko": "밤",
+   "ko_rr": "bam",
+   "phrases": [
+    "time-08"
+   ]
+  },
+  {
+   "id": "time-hour",
+   "topic": "time",
+   "vi": "giờ",
+   "en": "hour",
+   "zh": "小时",
+   "zh_pinyin": "xiǎoshí",
+   "ko": "시간",
+   "ko_rr": "sigan",
+   "phrases": [
+    "exam-13"
+   ]
+  },
+  {
+   "id": "time-minute",
+   "topic": "time",
+   "vi": "phút",
+   "en": "minute",
+   "zh": "分钟",
+   "zh_pinyin": "fēnzhōng",
+   "ko": "분",
+   "ko_rr": "bun",
+   "phrases": [
+    "intake-22"
+   ]
+  },
+  {
+   "id": "time-day",
+   "topic": "time",
+   "vi": "ngày",
+   "en": "day",
+   "zh": "天",
+   "zh_pinyin": "tiān",
+   "ko": "날",
+   "ko_rr": "nal",
+   "phrases": [
+    "time-03",
+    "medicine-04",
+    "medicine-05",
+    "medicine-09",
+    "medicine-18",
+    "followup-06"
+   ]
+  },
+  {
+   "id": "time-week",
+   "topic": "time",
+   "vi": "tuần",
+   "en": "week",
+   "zh": "星期",
+   "zh_pinyin": "xīngqī",
+   "ko": "주",
+   "ko_rr": "ju",
+   "phrases": [
+    "time-04",
+    "followup-07",
+    "followup-16"
+   ]
+  },
+  {
+   "id": "time-month",
+   "topic": "time",
+   "vi": "tháng",
+   "en": "month",
+   "zh": "月",
+   "zh_pinyin": "yuè",
+   "ko": "달",
+   "ko_rr": "dal",
+   "phrases": []
+  },
+  {
+   "id": "time-year",
+   "topic": "time",
+   "vi": "năm",
+   "en": "year",
+   "zh": "年",
+   "zh_pinyin": "nián",
+   "ko": "년",
+   "ko_rr": "nyeon",
+   "phrases": []
+  },
+  {
+   "id": "time-occasion",
+   "topic": "time",
+   "vi": "lần",
+   "en": "time",
+   "zh": "次",
+   "zh_pinyin": "cì",
+   "ko": "번",
+   "ko_rr": "beon",
+   "phrases": [
+    "intake-15",
+    "symptoms-05",
+    "medicine-03",
+    "medicine-05",
+    "medicine-09",
+    "followup-10",
+    "medicine-04",
+    "thanks-11"
+   ]
+  },
+  {
+   "id": "time-before",
+   "topic": "time",
+   "vi": "trước",
+   "en": "before",
+   "zh": "以前",
+   "zh_pinyin": "yǐqián",
+   "ko": "전",
+   "ko_rr": "jeon",
+   "phrases": [
+    "time-12",
+    "time-16",
+    "intake-06",
+    "medicine-07",
+    "medicine-22"
+   ]
+  },
+  {
+   "id": "time-after",
+   "topic": "time",
+   "vi": "sau",
+   "en": "after",
+   "zh": "以后",
+   "zh_pinyin": "yǐhòu",
+   "ko": "후",
+   "ko_rr": "hu",
+   "phrases": [
+    "medicine-06",
+    "medicine-22"
+   ]
+  },
+  {
+   "id": "time-every-day",
+   "topic": "time",
+   "vi": "mỗi ngày",
+   "en": "every day",
+   "zh": "每天",
+   "zh_pinyin": "měi tiān",
+   "ko": "매일",
+   "ko_rr": "maeil",
+   "phrases": []
+  },
+  {
+   "id": "time-right-away",
+   "topic": "time",
+   "vi": "ngay",
+   "en": "right away",
+   "zh": "马上",
+   "zh_pinyin": "mǎshàng",
+   "ko": "바로",
+   "ko_rr": "baro",
+   "phrases": [
+    "followup-08",
+    "followup-09",
+    "directions-09"
+   ]
+  },
+  {
+   "id": "time-long-time",
+   "topic": "time",
+   "vi": "lâu",
+   "en": "a long time",
+   "zh": "很久",
+   "zh_pinyin": "hěn jiǔ",
+   "ko": "오래",
+   "ko_rr": "orae",
+   "phrases": []
+  },
+  {
+   "id": "time-next-time",
+   "topic": "time",
+   "vi": "lần sau",
+   "en": "next time",
+   "zh": "下次",
+   "zh_pinyin": "xià cì",
+   "ko": "다음번",
+   "ko_rr": "daeumbeon",
+   "phrases": [
+    "followup-10",
+    "thanks-11"
+   ]
+  },
+  {
+   "id": "medicine-medicine",
+   "topic": "medicine",
+   "vi": "thuốc",
+   "en": "medicine",
+   "zh": "药",
+   "zh_pinyin": "yào",
+   "ko": "약",
+   "ko_rr": "yak",
+   "phrases": [
+    "medicine-02",
+    "medicine-10",
+    "medicine-12",
+    "medicine-13",
+    "medicine-15",
+    "medicine-16",
+    "medicine-18",
+    "medicine-20"
+   ]
+  },
+  {
+   "id": "medicine-tablet",
+   "topic": "medicine",
+   "vi": "viên",
+   "en": "tablet",
+   "zh": "药片",
+   "zh_pinyin": "yàopiàn",
+   "ko": "알약",
+   "ko_rr": "allyak",
+   "phrases": [
+    "medicine-03",
+    "medicine-05"
+   ]
+  },
+  {
+   "id": "medicine-capsule",
+   "topic": "medicine",
+   "vi": "viên nang",
+   "en": "capsule",
+   "zh": "胶囊",
+   "zh_pinyin": "jiāonáng",
+   "ko": "캡슐",
+   "ko_rr": "kaepsyul",
+   "phrases": []
+  },
+  {
+   "id": "medicine-syrup",
+   "topic": "medicine",
+   "vi": "siro",
+   "en": "syrup",
+   "zh": "糖浆",
+   "zh_pinyin": "tángjiāng",
+   "ko": "시럽",
+   "ko_rr": "sireop",
+   "phrases": []
+  },
+  {
+   "id": "medicine-ointment",
+   "topic": "medicine",
+   "vi": "thuốc mỡ",
+   "en": "ointment",
+   "zh": "药膏",
+   "zh_pinyin": "yàogāo",
+   "ko": "연고",
+   "ko_rr": "yeongo",
+   "phrases": []
+  },
+  {
+   "id": "medicine-eye-drops",
+   "topic": "medicine",
+   "vi": "thuốc nhỏ mắt",
+   "en": "eye drops",
+   "zh": "眼药水",
+   "zh_pinyin": "yǎnyàoshuǐ",
+   "ko": "안약",
+   "ko_rr": "anyak",
+   "phrases": []
+  },
+  {
+   "id": "medicine-injection",
+   "topic": "medicine",
+   "vi": "mũi tiêm",
+   "en": "injection",
+   "zh": "打针",
+   "zh_pinyin": "dǎzhēn",
+   "ko": "주사",
+   "ko_rr": "jusa",
+   "phrases": []
+  },
+  {
+   "id": "medicine-prescription",
+   "topic": "medicine",
+   "vi": "đơn thuốc",
+   "en": "prescription",
+   "zh": "处方",
+   "zh_pinyin": "chǔfāng",
+   "ko": "처방전",
+   "ko_rr": "cheobangjeon",
+   "phrases": [
+    "medicine-01",
+    "medicine-17"
+   ]
+  },
+  {
+   "id": "medicine-dose",
+   "topic": "medicine",
+   "vi": "liều",
+   "en": "dose",
+   "zh": "剂量",
+   "zh_pinyin": "jìliàng",
+   "ko": "용량",
+   "ko_rr": "yongnyang",
+   "phrases": []
+  },
+  {
+   "id": "medicine-before-meals",
+   "topic": "medicine",
+   "vi": "trước khi ăn",
+   "en": "before meals",
+   "zh": "饭前",
+   "zh_pinyin": "fàn qián",
+   "ko": "식전",
+   "ko_rr": "sikjeon",
+   "phrases": []
+  },
+  {
+   "id": "medicine-after-meals",
+   "topic": "medicine",
+   "vi": "sau khi ăn",
+   "en": "after meals",
+   "zh": "饭后",
+   "zh_pinyin": "fàn hòu",
+   "ko": "식후",
+   "ko_rr": "sikhu",
+   "phrases": [
+    "medicine-06",
+    "medicine-22"
+   ]
+  },
+  {
+   "id": "medicine-before-bed",
+   "topic": "medicine",
+   "vi": "trước khi đi ngủ",
+   "en": "before bed",
+   "zh": "睡前",
+   "zh_pinyin": "shuì qián",
+   "ko": "자기 전",
+   "ko_rr": "jagi jeon",
+   "phrases": [
+    "medicine-07"
+   ]
+  },
+  {
+   "id": "medicine-empty-stomach",
+   "topic": "medicine",
+   "vi": "lúc đói",
+   "en": "on an empty stomach",
+   "zh": "空腹",
+   "zh_pinyin": "kōngfù",
+   "ko": "공복",
+   "ko_rr": "gongbok",
+   "phrases": [
+    "medicine-08"
+   ]
+  },
+  {
+   "id": "medicine-side-effect",
+   "topic": "medicine",
+   "vi": "tác dụng phụ",
+   "en": "side effect",
+   "zh": "副作用",
+   "zh_pinyin": "fùzuòyòng",
+   "ko": "부작용",
+   "ko_rr": "bujagyong",
+   "phrases": [
+    "medicine-20"
+   ]
+  },
+  {
+   "id": "medicine-painkiller",
+   "topic": "medicine",
+   "vi": "thuốc giảm đau",
+   "en": "painkiller",
+   "zh": "止痛药",
+   "zh_pinyin": "zhǐtòngyào",
+   "ko": "진통제",
+   "ko_rr": "jintongje",
+   "phrases": []
+  },
+  {
+   "id": "medicine-fever-medicine",
+   "topic": "medicine",
+   "vi": "thuốc hạ sốt",
+   "en": "fever medicine",
+   "zh": "退烧药",
+   "zh_pinyin": "tuìshāoyào",
+   "ko": "해열제",
+   "ko_rr": "haeyeolje",
+   "phrases": [
+    "medicine-13"
+   ]
+  },
+  {
+   "id": "medicine-antibiotic",
+   "topic": "medicine",
+   "vi": "thuốc kháng sinh",
+   "en": "antibiotic",
+   "zh": "抗生素",
+   "zh_pinyin": "kàngshēngsù",
+   "ko": "항생제",
+   "ko_rr": "hangsaengje",
+   "phrases": []
+  },
+  {
+   "id": "medicine-vaccine",
+   "topic": "medicine",
+   "vi": "vắc-xin",
+   "en": "vaccine",
+   "zh": "疫苗",
+   "zh_pinyin": "yìmiáo",
+   "ko": "백신",
+   "ko_rr": "baeksin",
+   "phrases": []
+  },
+  {
+   "id": "medicine-bandage",
+   "topic": "medicine",
+   "vi": "băng",
+   "en": "bandage",
+   "zh": "绷带",
+   "zh_pinyin": "bēngdài",
+   "ko": "붕대",
+   "ko_rr": "bungdae",
+   "phrases": []
+  },
+  {
+   "id": "medicine-thermometer",
+   "topic": "medicine",
+   "vi": "nhiệt kế",
+   "en": "thermometer",
+   "zh": "体温计",
+   "zh_pinyin": "tǐwēnjì",
+   "ko": "체온계",
+   "ko_rr": "cheongye",
+   "phrases": []
+  },
+  {
+   "id": "medicine-water",
+   "topic": "medicine",
+   "vi": "nước",
+   "en": "water",
+   "zh": "水",
+   "zh_pinyin": "shuǐ",
+   "ko": "물",
+   "ko_rr": "mul",
+   "phrases": [
+    "followup-02"
+   ]
+  },
+  {
+   "id": "medicine-meal",
+   "topic": "medicine",
+   "vi": "bữa ăn",
+   "en": "meal",
+   "zh": "饭",
+   "zh_pinyin": "fàn",
+   "ko": "식사",
+   "ko_rr": "siksa",
+   "phrases": [
+    "medicine-06",
+    "medicine-22"
+   ]
+  },
+  {
+   "id": "checkup-name",
+   "topic": "checkup",
+   "vi": "tên",
+   "en": "name",
+   "zh": "名字",
+   "zh_pinyin": "míngzi",
+   "ko": "이름",
+   "ko_rr": "ireum",
+   "phrases": [
+    "intake-01",
+    "intake-10"
+   ]
+  },
+  {
+   "id": "checkup-age",
+   "topic": "checkup",
+   "vi": "tuổi",
+   "en": "age",
+   "zh": "年龄",
+   "zh_pinyin": "niánlíng",
+   "ko": "나이",
+   "ko_rr": "nai",
+   "phrases": [
+    "intake-02"
+   ]
+  },
+  {
+   "id": "checkup-form",
+   "topic": "checkup",
+   "vi": "phiếu",
+   "en": "form",
+   "zh": "表格",
+   "zh_pinyin": "biǎogé",
+   "ko": "서류",
+   "ko_rr": "seoryu",
+   "phrases": [
+    "intake-07"
+   ]
+  },
+  {
+   "id": "checkup-insurance-card",
+   "topic": "checkup",
+   "vi": "thẻ bảo hiểm",
+   "en": "insurance card",
+   "zh": "医保卡",
+   "zh_pinyin": "yībǎokǎ",
+   "ko": "보험증",
+   "ko_rr": "boheomjeung",
+   "phrases": [
+    "intake-04",
+    "intake-18",
+    "payment-09"
+   ]
+  },
+  {
+   "id": "checkup-appointment",
+   "topic": "checkup",
+   "vi": "lịch hẹn",
+   "en": "appointment",
+   "zh": "预约",
+   "zh_pinyin": "yùyuē",
+   "ko": "예약",
+   "ko_rr": "yeyak",
+   "phrases": [
+    "followup-16",
+    "followup-17",
+    "intake-12",
+    "intake-23",
+    "followup-14"
+   ]
+  },
+  {
+   "id": "checkup-blood-pressure",
+   "topic": "checkup",
+   "vi": "huyết áp",
+   "en": "blood pressure",
+   "zh": "血压",
+   "zh_pinyin": "xuèyā",
+   "ko": "혈압",
+   "ko_rr": "hyeorap",
+   "phrases": [
+    "allergy-07",
+    "exam-06",
+    "exam-21",
+    "allergy-05"
+   ]
+  },
+  {
+   "id": "checkup-temperature",
+   "topic": "checkup",
+   "vi": "nhiệt độ",
+   "en": "temperature",
+   "zh": "体温",
+   "zh_pinyin": "tǐwēn",
+   "ko": "체온",
+   "ko_rr": "cheon",
+   "phrases": [
+    "exam-07"
+   ]
+  },
+  {
+   "id": "checkup-test",
+   "topic": "checkup",
+   "vi": "xét nghiệm",
+   "en": "test",
+   "zh": "化验",
+   "zh_pinyin": "huàyàn",
+   "ko": "검사",
+   "ko_rr": "geomsa",
+   "phrases": [
+    "exam-10",
+    "directions-04",
+    "followup-10"
+   ]
+  },
+  {
+   "id": "checkup-blood-test",
+   "topic": "checkup",
+   "vi": "xét nghiệm máu",
+   "en": "blood test",
+   "zh": "验血",
+   "zh_pinyin": "yànxuè",
+   "ko": "혈액 검사",
+   "ko_rr": "hyeoraek geomsa",
+   "phrases": [
+    "exam-10"
+   ]
+  },
+  {
+   "id": "checkup-urine",
+   "topic": "checkup",
+   "vi": "nước tiểu",
+   "en": "urine",
+   "zh": "尿",
+   "zh_pinyin": "niào",
+   "ko": "소변",
+   "ko_rr": "sobyeon",
+   "phrases": [
+    "exam-11"
+   ]
+  },
+  {
+   "id": "checkup-result",
+   "topic": "checkup",
+   "vi": "kết quả",
+   "en": "result",
+   "zh": "结果",
+   "zh_pinyin": "jiéguǒ",
+   "ko": "결과",
+   "ko_rr": "gyeolgwa",
+   "phrases": [
+    "exam-13",
+    "exam-22",
+    "followup-10"
+   ]
+  },
+  {
+   "id": "checkup-surgery",
+   "topic": "checkup",
+   "vi": "phẫu thuật",
+   "en": "surgery",
+   "zh": "手术",
+   "zh_pinyin": "shǒushù",
+   "ko": "수술",
+   "ko_rr": "susul",
+   "phrases": [
+    "allergy-12"
+   ]
+  },
+  {
+   "id": "people-doctor",
+   "topic": "people",
+   "vi": "bác sĩ",
+   "en": "doctor",
+   "zh": "医生",
+   "zh_pinyin": "yīshēng",
+   "ko": "의사",
+   "ko_rr": "uisa",
+   "phrases": [
+    "greetings-04",
+    "emergency-02",
+    "emergency-16",
+    "thanks-02",
+    "thanks-10"
+   ]
+  },
+  {
+   "id": "people-nurse",
+   "topic": "people",
+   "vi": "y tá",
+   "en": "nurse",
+   "zh": "护士",
+   "zh_pinyin": "hùshi",
+   "ko": "간호사",
+   "ko_rr": "ganhosa",
+   "phrases": [
+    "greetings-05"
+   ]
+  },
+  {
+   "id": "people-patient",
+   "topic": "people",
+   "vi": "bệnh nhân",
+   "en": "patient",
+   "zh": "病人",
+   "zh_pinyin": "bìngrén",
+   "ko": "환자",
+   "ko_rr": "hwanja",
+   "phrases": []
+  },
+  {
+   "id": "people-pharmacist",
+   "topic": "people",
+   "vi": "dược sĩ",
+   "en": "pharmacist",
+   "zh": "药剂师",
+   "zh_pinyin": "yàojìshī",
+   "ko": "약사",
+   "ko_rr": "yaksa",
+   "phrases": []
+  },
+  {
+   "id": "people-interpreter",
+   "topic": "people",
+   "vi": "người phiên dịch",
+   "en": "interpreter",
+   "zh": "翻译",
+   "zh_pinyin": "fānyì",
+   "ko": "통역사",
+   "ko_rr": "tongyeoksa",
+   "phrases": [
+    "greetings-11"
+   ]
+  },
+  {
+   "id": "people-family",
+   "topic": "people",
+   "vi": "gia đình",
+   "en": "family",
+   "zh": "家人",
+   "zh_pinyin": "jiārén",
+   "ko": "가족",
+   "ko_rr": "gajok",
+   "phrases": [
+    "allergy-13"
+   ]
+  },
+  {
+   "id": "people-relative",
+   "topic": "people",
+   "vi": "người nhà",
+   "en": "relative",
+   "zh": "家属",
+   "zh_pinyin": "jiāshǔ",
+   "ko": "보호자",
+   "ko_rr": "bohoja",
+   "phrases": []
+  },
+  {
+   "id": "people-father",
+   "topic": "people",
+   "vi": "bố",
+   "en": "father",
+   "zh": "爸爸",
+   "zh_pinyin": "bàba",
+   "ko": "아버지",
+   "ko_rr": "abeoji",
+   "phrases": []
+  },
+  {
+   "id": "people-mother",
+   "topic": "people",
+   "vi": "mẹ",
+   "en": "mother",
+   "zh": "妈妈",
+   "zh_pinyin": "māma",
+   "ko": "어머니",
+   "ko_rr": "eomeoni",
+   "phrases": []
+  },
+  {
+   "id": "people-husband",
+   "topic": "people",
+   "vi": "chồng",
+   "en": "husband",
+   "zh": "丈夫",
+   "zh_pinyin": "zhàngfu",
+   "ko": "남편",
+   "ko_rr": "nampyeon",
+   "phrases": []
+  },
+  {
+   "id": "people-wife",
+   "topic": "people",
+   "vi": "vợ",
+   "en": "wife",
+   "zh": "妻子",
+   "zh_pinyin": "qīzi",
+   "ko": "아내",
+   "ko_rr": "anae",
+   "phrases": []
+  },
+  {
+   "id": "people-child",
+   "topic": "people",
+   "vi": "con",
+   "en": "child",
+   "zh": "孩子",
+   "zh_pinyin": "háizi",
+   "ko": "아이",
+   "ko_rr": "ai",
+   "phrases": [
+    "emergency-09"
+   ]
+  },
+  {
+   "id": "people-son",
+   "topic": "people",
+   "vi": "con trai",
+   "en": "son",
+   "zh": "儿子",
+   "zh_pinyin": "érzi",
+   "ko": "아들",
+   "ko_rr": "adeul",
+   "phrases": []
+  },
+  {
+   "id": "people-daughter",
+   "topic": "people",
+   "vi": "con gái",
+   "en": "daughter",
+   "zh": "女儿",
+   "zh_pinyin": "nǚ'ér",
+   "ko": "딸",
+   "ko_rr": "ttal",
+   "phrases": []
+  },
+  {
+   "id": "people-baby",
+   "topic": "people",
+   "vi": "em bé",
+   "en": "baby",
+   "zh": "婴儿",
+   "zh_pinyin": "yīng'ér",
+   "ko": "아기",
+   "ko_rr": "agi",
+   "phrases": []
+  },
+  {
+   "id": "people-friend",
+   "topic": "people",
+   "vi": "bạn",
+   "en": "friend",
+   "zh": "朋友",
+   "zh_pinyin": "péngyou",
+   "ko": "친구",
+   "ko_rr": "chingu",
+   "phrases": []
+  },
+  {
+   "id": "people-man",
+   "topic": "people",
+   "vi": "đàn ông",
+   "en": "man",
+   "zh": "男人",
+   "zh_pinyin": "nánrén",
+   "ko": "남자",
+   "ko_rr": "namja",
+   "phrases": []
+  },
+  {
+   "id": "people-woman",
+   "topic": "people",
+   "vi": "phụ nữ",
+   "en": "woman",
+   "zh": "女人",
+   "zh_pinyin": "nǚrén",
+   "ko": "여자",
+   "ko_rr": "yeoja",
+   "phrases": []
+  },
+  {
+   "id": "people-person",
+   "topic": "people",
+   "vi": "người",
+   "en": "person",
+   "zh": "人",
+   "zh_pinyin": "rén",
+   "ko": "사람",
+   "ko_rr": "saram",
+   "phrases": [
+    "emergency-14"
+   ]
+  },
+  {
+   "id": "people-i",
+   "topic": "people",
+   "vi": "tôi",
+   "en": "I",
+   "zh": "我",
+   "zh_pinyin": "wǒ",
+   "ko": "저",
+   "ko_rr": "jeo",
+   "phrases": [
+    "greetings-04",
+    "greetings-05",
+    "greetings-07",
+    "greetings-11",
+    "basics-04",
+    "basics-05",
+    "intake-12",
+    "intake-13"
+   ]
+  },
+  {
+   "id": "people-we",
+   "topic": "people",
+   "vi": "chúng tôi",
+   "en": "we",
+   "zh": "我们",
+   "zh_pinyin": "wǒmen",
+   "ko": "저희",
+   "ko_rr": "jeohui",
+   "phrases": [
+    "emergency-12",
+    "emergency-17"
+   ]
+  },
+  {
+   "id": "places-hospital",
+   "topic": "places",
+   "vi": "bệnh viện",
+   "en": "hospital",
+   "zh": "医院",
+   "zh_pinyin": "yīyuàn",
+   "ko": "병원",
+   "ko_rr": "byeongwon",
+   "phrases": [
+    "followup-09"
+   ]
+  },
+  {
+   "id": "places-clinic",
+   "topic": "places",
+   "vi": "phòng khám",
+   "en": "clinic",
+   "zh": "诊所",
+   "zh_pinyin": "zhěnsuǒ",
+   "ko": "의원",
+   "ko_rr": "uiwon",
+   "phrases": [
+    "basics-12",
+    "basics-13"
+   ]
+  },
+  {
+   "id": "places-emergency-room",
+   "topic": "places",
+   "vi": "phòng cấp cứu",
+   "en": "emergency room",
+   "zh": "急诊室",
+   "zh_pinyin": "jízhěnshì",
+   "ko": "응급실",
+   "ko_rr": "eunggeupsil",
+   "phrases": [
+    "emergency-04",
+    "emergency-17"
+   ]
+  },
+  {
+   "id": "places-pharmacy",
+   "topic": "places",
+   "vi": "nhà thuốc",
+   "en": "pharmacy",
+   "zh": "药房",
+   "zh_pinyin": "yàofáng",
+   "ko": "약국",
+   "ko_rr": "yakguk",
+   "phrases": [
+    "directions-03",
+    "medicine-15"
+   ]
+  },
+  {
+   "id": "places-registration-desk",
+   "topic": "places",
+   "vi": "quầy đăng ký",
+   "en": "registration desk",
+   "zh": "挂号处",
+   "zh_pinyin": "guàhàochù",
+   "ko": "접수처",
+   "ko_rr": "jeopsucheo",
+   "phrases": [
+    "directions-02"
+   ]
+  },
+  {
+   "id": "places-waiting-room",
+   "topic": "places",
+   "vi": "phòng chờ",
+   "en": "waiting room",
+   "zh": "候诊室",
+   "zh_pinyin": "hòuzhěnshì",
+   "ko": "대기실",
+   "ko_rr": "daegisil",
+   "phrases": []
+  },
+  {
+   "id": "places-exam-room",
+   "topic": "places",
+   "vi": "buồng khám",
+   "en": "examination room",
+   "zh": "诊室",
+   "zh_pinyin": "zhěnshì",
+   "ko": "진료실",
+   "ko_rr": "jillyosil",
+   "phrases": [
+    "intake-11"
+   ]
+  },
+  {
+   "id": "places-laboratory",
+   "topic": "places",
+   "vi": "phòng xét nghiệm",
+   "en": "laboratory",
+   "zh": "化验室",
+   "zh_pinyin": "huàyànshì",
+   "ko": "검사실",
+   "ko_rr": "geomsasil",
+   "phrases": [
+    "directions-04"
+   ]
+  },
+  {
+   "id": "places-ward",
+   "topic": "places",
+   "vi": "phòng bệnh",
+   "en": "ward",
+   "zh": "病房",
+   "zh_pinyin": "bìngfáng",
+   "ko": "병실",
+   "ko_rr": "byeongsil",
+   "phrases": []
+  },
+  {
+   "id": "places-toilet",
+   "topic": "places",
+   "vi": "nhà vệ sinh",
+   "en": "toilet",
+   "zh": "洗手间",
+   "zh_pinyin": "xǐshǒujiān",
+   "ko": "화장실",
+   "ko_rr": "hwajangsil",
+   "phrases": [
+    "directions-01"
+   ]
+  },
+  {
+   "id": "places-entrance",
+   "topic": "places",
+   "vi": "lối vào",
+   "en": "entrance",
+   "zh": "入口",
+   "zh_pinyin": "rùkǒu",
+   "ko": "입구",
+   "ko_rr": "ipgu",
+   "phrases": []
+  },
+  {
+   "id": "places-exit",
+   "topic": "places",
+   "vi": "lối ra",
+   "en": "exit",
+   "zh": "出口",
+   "zh_pinyin": "chūkǒu",
+   "ko": "출구",
+   "ko_rr": "chulgu",
+   "phrases": []
+  },
+  {
+   "id": "places-elevator",
+   "topic": "places",
+   "vi": "thang máy",
+   "en": "elevator",
+   "zh": "电梯",
+   "zh_pinyin": "diàntī",
+   "ko": "엘리베이터",
+   "ko_rr": "ellibeiteo",
+   "phrases": []
+  },
+  {
+   "id": "places-stairs",
+   "topic": "places",
+   "vi": "cầu thang",
+   "en": "stairs",
+   "zh": "楼梯",
+   "zh_pinyin": "lóutī",
+   "ko": "계단",
+   "ko_rr": "gyedan",
+   "phrases": []
+  },
+  {
+   "id": "places-floor",
+   "topic": "places",
+   "vi": "tầng",
+   "en": "floor",
+   "zh": "楼",
+   "zh_pinyin": "lóu",
+   "ko": "층",
+   "ko_rr": "cheung",
+   "phrases": [
+    "directions-04",
+    "directions-05"
+   ]
+  },
+  {
+   "id": "places-here",
+   "topic": "places",
+   "vi": "ở đây",
+   "en": "here",
+   "zh": "这里",
+   "zh_pinyin": "zhèlǐ",
+   "ko": "여기",
+   "ko_rr": "yeogi",
+   "phrases": [
+    "pain-03",
+    "emergency-14",
+    "intake-06",
+    "intake-08",
+    "exam-01",
+    "exam-08",
+    "basics-06",
+    "intake-15"
+   ]
+  },
+  {
+   "id": "places-there",
+   "topic": "places",
+   "vi": "ở kia",
+   "en": "there",
+   "zh": "那里",
+   "zh_pinyin": "nàlǐ",
+   "ko": "저기",
+   "ko_rr": "jeogi",
+   "phrases": [
+    "directions-09"
+   ]
+  },
+  {
+   "id": "places-left",
+   "topic": "places",
+   "vi": "bên trái",
+   "en": "left",
+   "zh": "左边",
+   "zh_pinyin": "zuǒbian",
+   "ko": "왼쪽",
+   "ko_rr": "oenjjok",
+   "phrases": [
+    "pain-14",
+    "directions-07"
+   ]
+  },
+  {
+   "id": "places-right",
+   "topic": "places",
+   "vi": "bên phải",
+   "en": "right",
+   "zh": "右边",
+   "zh_pinyin": "yòubian",
+   "ko": "오른쪽",
+   "ko_rr": "oreunjjok",
+   "phrases": [
+    "pain-15",
+    "directions-08"
+   ]
+  },
+  {
+   "id": "verbs-eat",
+   "topic": "verbs",
+   "vi": "ăn",
+   "en": "eat",
+   "zh": "吃",
+   "zh_pinyin": "chī",
+   "ko": "먹다",
+   "ko_rr": "meokda",
+   "phrases": [
+    "followup-03",
+    "medicine-06",
+    "medicine-22"
+   ]
+  },
+  {
+   "id": "verbs-drink",
+   "topic": "verbs",
+   "vi": "uống",
+   "en": "drink",
+   "zh": "喝",
+   "zh_pinyin": "hē",
+   "ko": "마시다",
+   "ko_rr": "masida",
+   "phrases": [
+    "followup-02",
+    "followup-04"
+   ]
+  },
+  {
+   "id": "verbs-sleep",
+   "topic": "verbs",
+   "vi": "ngủ",
+   "en": "sleep",
+   "zh": "睡觉",
+   "zh_pinyin": "shuìjiào",
+   "ko": "자다",
+   "ko_rr": "jada",
+   "phrases": [
+    "symptoms-11"
+   ]
+  },
+  {
+   "id": "verbs-sit",
+   "topic": "verbs",
+   "vi": "ngồi",
+   "en": "sit",
+   "zh": "坐",
+   "zh_pinyin": "zuò",
+   "ko": "앉다",
+   "ko_rr": "anda",
+   "phrases": [
+    "exam-02",
+    "greetings-03"
+   ]
+  },
+  {
+   "id": "verbs-stand",
+   "topic": "verbs",
+   "vi": "đứng",
+   "en": "stand",
+   "zh": "站",
+   "zh_pinyin": "zhàn",
+   "ko": "서다",
+   "ko_rr": "seoda",
+   "phrases": []
+  },
+  {
+   "id": "verbs-lie-down",
+   "topic": "verbs",
+   "vi": "nằm",
+   "en": "lie down",
+   "zh": "躺",
+   "zh_pinyin": "tǎng",
+   "ko": "눕다",
+   "ko_rr": "nupda",
+   "phrases": [
+    "exam-01"
+   ]
+  },
+  {
+   "id": "verbs-go",
+   "topic": "verbs",
+   "vi": "đi",
+   "en": "go",
+   "zh": "去",
+   "zh_pinyin": "qù",
+   "ko": "가다",
+   "ko_rr": "gada",
+   "phrases": [
+    "directions-06",
+    "followup-09"
+   ]
+  },
+  {
+   "id": "verbs-come",
+   "topic": "verbs",
+   "vi": "đến",
+   "en": "come",
+   "zh": "来",
+   "zh_pinyin": "lái",
+   "ko": "오다",
+   "ko_rr": "oda",
+   "phrases": [
+    "intake-06",
+    "intake-10",
+    "intake-15",
+    "medicine-16",
+    "emergency-16",
+    "followup-06",
+    "followup-07",
+    "followup-08"
+   ]
+  },
+  {
+   "id": "verbs-come-back",
+   "topic": "verbs",
+   "vi": "quay lại",
+   "en": "come back",
+   "zh": "回来",
+   "zh_pinyin": "huílái",
+   "ko": "돌아오다",
+   "ko_rr": "doraoda",
+   "phrases": [
+    "followup-08",
+    "followup-06"
+   ]
+  },
+  {
+   "id": "verbs-wait",
+   "topic": "verbs",
+   "vi": "chờ",
+   "en": "wait",
+   "zh": "等",
+   "zh_pinyin": "děng",
+   "ko": "기다리다",
+   "ko_rr": "gidarida",
+   "phrases": [
+    "intake-09",
+    "intake-13"
+   ]
+  },
+  {
+   "id": "verbs-open",
+   "topic": "verbs",
+   "vi": "mở",
+   "en": "open",
+   "zh": "打开",
+   "zh_pinyin": "dǎkāi",
+   "ko": "열다",
+   "ko_rr": "yeolda",
+   "phrases": [
+    "basics-12",
+    "basics-13"
+   ]
+  },
+  {
+   "id": "verbs-breathe",
+   "topic": "verbs",
+   "vi": "thở",
+   "en": "breathe",
+   "zh": "呼吸",
+   "zh_pinyin": "hūxī",
+   "ko": "숨쉬다",
+   "ko_rr": "sumswida",
+   "phrases": [
+    "exam-19",
+    "exam-20",
+    "symptoms-09",
+    "exam-04",
+    "emergency-05"
+   ]
+  },
+  {
+   "id": "verbs-look",
+   "topic": "verbs",
+   "vi": "nhìn",
+   "en": "look",
+   "zh": "看",
+   "zh_pinyin": "kàn",
+   "ko": "보다",
+   "ko_rr": "boda",
+   "phrases": []
+  },
+  {
+   "id": "verbs-listen",
+   "topic": "verbs",
+   "vi": "nghe",
+   "en": "listen",
+   "zh": "听",
+   "zh_pinyin": "tīng",
+   "ko": "듣다",
+   "ko_rr": "deutda",
+   "phrases": [
+    "emergency-13"
+   ]
+  },
+  {
+   "id": "verbs-speak",
+   "topic": "verbs",
+   "vi": "nói",
+   "en": "speak",
+   "zh": "说",
+   "zh_pinyin": "shuō",
+   "ko": "말하다",
+   "ko_rr": "malhada",
+   "phrases": [
+    "greetings-08",
+    "emergency-13"
+   ]
+  },
+  {
+   "id": "verbs-understand",
+   "topic": "verbs",
+   "vi": "hiểu",
+   "en": "understand",
+   "zh": "懂",
+   "zh_pinyin": "dǒng",
+   "ko": "이해하다",
+   "ko_rr": "ihaehada",
+   "phrases": [
+    "greetings-07",
+    "basics-04"
+   ]
+  },
+  {
+   "id": "verbs-know",
+   "topic": "verbs",
+   "vi": "biết",
+   "en": "know",
+   "zh": "知道",
+   "zh_pinyin": "zhīdào",
+   "ko": "알다",
+   "ko_rr": "alda",
+   "phrases": [
+    "basics-05"
+   ]
+  },
+  {
+   "id": "verbs-help",
+   "topic": "verbs",
+   "vi": "giúp",
+   "en": "help",
+   "zh": "帮",
+   "zh_pinyin": "bāng",
+   "ko": "돕다",
+   "ko_rr": "dopda",
+   "phrases": [
+    "greetings-06",
+    "emergency-14",
+    "thanks-03",
+    "emergency-12"
+   ]
+  },
+  {
+   "id": "verbs-call",
+   "topic": "verbs",
+   "vi": "gọi",
+   "en": "call",
+   "zh": "叫",
+   "zh_pinyin": "jiào",
+   "ko": "부르다",
+   "ko_rr": "bureuda",
+   "phrases": [
+    "emergency-02",
+    "emergency-03",
+    "intake-10"
+   ]
+  },
+  {
+   "id": "verbs-hurt",
+   "topic": "verbs",
+   "vi": "đau",
+   "en": "hurt",
+   "zh": "疼",
+   "zh_pinyin": "téng",
+   "ko": "아프다",
+   "ko_rr": "apeuda",
+   "phrases": [
+    "pain-01",
+    "pain-02",
+    "pain-03",
+    "pain-07",
+    "pain-10",
+    "pain-11",
+    "pain-14",
+    "pain-15"
+   ]
+  },
+  {
+   "id": "verbs-need",
+   "topic": "verbs",
+   "vi": "cần",
+   "en": "need",
+   "zh": "需要",
+   "zh_pinyin": "xūyào",
+   "ko": "필요하다",
+   "ko_rr": "piryohada",
+   "phrases": [
+    "greetings-11",
+    "exam-10",
+    "exam-12",
+    "emergency-14",
+    "followup-15"
+   ]
+  },
+  {
+   "id": "verbs-have",
+   "topic": "verbs",
+   "vi": "có",
+   "en": "have",
+   "zh": "有",
+   "zh_pinyin": "yǒu",
+   "ko": "있다",
+   "ko_rr": "itda",
+   "phrases": [
+    "intake-04",
+    "intake-12",
+    "medicine-20",
+    "allergy-13",
+    "allergy-14",
+    "allergy-15",
+    "payment-10",
+    "followup-11"
+   ]
+  },
+  {
+   "id": "verbs-rest",
+   "topic": "verbs",
+   "vi": "nghỉ ngơi",
+   "en": "rest",
+   "zh": "休息",
+   "zh_pinyin": "xiūxi",
+   "ko": "쉬다",
+   "ko_rr": "swida",
+   "phrases": [
+    "followup-01"
+   ]
+  },
+  {
+   "id": "verbs-move",
+   "topic": "verbs",
+   "vi": "cử động",
+   "en": "move",
+   "zh": "动",
+   "zh_pinyin": "dòng",
+   "ko": "움직이다",
+   "ko_rr": "umjigida",
+   "phrases": [
+    "emergency-11"
+   ]
+  },
+  {
+   "id": "verbs-sign",
+   "topic": "verbs",
+   "vi": "ký tên",
+   "en": "sign",
+   "zh": "签字",
+   "zh_pinyin": "qiānzì",
+   "ko": "서명하다",
+   "ko_rr": "seomyeonghada",
+   "phrases": [
+    "intake-08"
+   ]
+  },
+  {
+   "id": "verbs-ask",
+   "topic": "verbs",
+   "vi": "hỏi",
+   "en": "ask",
+   "zh": "问",
+   "zh_pinyin": "wèn",
+   "ko": "묻다",
+   "ko_rr": "mutda",
+   "phrases": [
+    "greetings-13",
+    "followup-11"
+   ]
+  },
+  {
+   "id": "verbs-bring",
+   "topic": "verbs",
+   "vi": "mang theo",
+   "en": "bring",
+   "zh": "带",
+   "zh_pinyin": "dài",
+   "ko": "가져오다",
+   "ko_rr": "gajyeooda",
+   "phrases": [
+    "followup-10"
+   ]
+  },
+  {
+   "id": "verbs-measure",
+   "topic": "verbs",
+   "vi": "đo",
+   "en": "measure",
+   "zh": "量",
+   "zh_pinyin": "liáng",
+   "ko": "재다",
+   "ko_rr": "jaeda",
+   "phrases": [
+    "exam-06",
+    "exam-07"
+   ]
+  },
+  {
+   "id": "verbs-forget",
+   "topic": "verbs",
+   "vi": "quên",
+   "en": "forget",
+   "zh": "忘",
+   "zh_pinyin": "wàng",
+   "ko": "잊다",
+   "ko_rr": "itda",
+   "phrases": [
+    "medicine-14"
+   ]
+  },
+  {
+   "id": "verbs-press",
+   "topic": "verbs",
+   "vi": "ấn",
+   "en": "press",
+   "zh": "按",
+   "zh_pinyin": "àn",
+   "ko": "누르다",
+   "ko_rr": "nureuda",
+   "phrases": [
+    "exam-08"
+   ]
+  },
+  {
+   "id": "adjectives-good",
+   "topic": "adjectives",
+   "vi": "tốt",
+   "en": "good",
+   "zh": "好",
+   "zh_pinyin": "hǎo",
+   "ko": "좋다",
+   "ko_rr": "jota",
+   "phrases": []
+  },
+  {
+   "id": "adjectives-big",
+   "topic": "adjectives",
+   "vi": "to",
+   "en": "big",
+   "zh": "大",
+   "zh_pinyin": "dà",
+   "ko": "크다",
+   "ko_rr": "keuda",
+   "phrases": []
+  },
+  {
+   "id": "adjectives-small",
+   "topic": "adjectives",
+   "vi": "nhỏ",
+   "en": "small",
+   "zh": "小",
+   "zh_pinyin": "xiǎo",
+   "ko": "작다",
+   "ko_rr": "jakda",
+   "phrases": []
+  },
+  {
+   "id": "adjectives-hot",
+   "topic": "adjectives",
+   "vi": "nóng",
+   "en": "hot",
+   "zh": "热",
+   "zh_pinyin": "rè",
+   "ko": "덥다",
+   "ko_rr": "deopda",
+   "phrases": []
+  },
+  {
+   "id": "adjectives-cold",
+   "topic": "adjectives",
+   "vi": "lạnh",
+   "en": "cold",
+   "zh": "冷",
+   "zh_pinyin": "lěng",
+   "ko": "춥다",
+   "ko_rr": "chupda",
+   "phrases": []
+  },
+  {
+   "id": "adjectives-many",
+   "topic": "adjectives",
+   "vi": "nhiều",
+   "en": "many",
+   "zh": "多",
+   "zh_pinyin": "duō",
+   "ko": "많다",
+   "ko_rr": "manta",
+   "phrases": [
+    "emergency-08",
+    "followup-01",
+    "followup-02"
+   ]
+  },
+  {
+   "id": "adjectives-few",
+   "topic": "adjectives",
+   "vi": "ít",
+   "en": "few",
+   "zh": "少",
+   "zh_pinyin": "shǎo",
+   "ko": "적다",
+   "ko_rr": "jeokda",
+   "phrases": []
+  },
+  {
+   "id": "adjectives-fast",
+   "topic": "adjectives",
+   "vi": "nhanh",
+   "en": "fast",
+   "zh": "快",
+   "zh_pinyin": "kuài",
+   "ko": "빠르다",
+   "ko_rr": "ppareuda",
+   "phrases": []
+  },
+  {
+   "id": "adjectives-slow",
+   "topic": "adjectives",
+   "vi": "chậm",
+   "en": "slow",
+   "zh": "慢",
+   "zh_pinyin": "màn",
+   "ko": "느리다",
+   "ko_rr": "neurida",
+   "phrases": [
+    "greetings-08"
+   ]
+  },
+  {
+   "id": "adjectives-severe",
+   "topic": "adjectives",
+   "vi": "nặng",
+   "en": "severe",
+   "zh": "严重",
+   "zh_pinyin": "yánzhòng",
+   "ko": "심하다",
+   "ko_rr": "simhada",
+   "phrases": [
+    "emergency-10",
+    "time-09"
+   ]
+  },
+  {
+   "id": "adjectives-mild",
+   "topic": "adjectives",
+   "vi": "nhẹ",
+   "en": "mild",
+   "zh": "轻",
+   "zh_pinyin": "qīng",
+   "ko": "가볍다",
+   "ko_rr": "gabyeopda",
+   "phrases": []
+  },
+  {
+   "id": "adjectives-healthy",
+   "topic": "adjectives",
+   "vi": "khỏe",
+   "en": "healthy",
+   "zh": "健康",
+   "zh_pinyin": "jiànkāng",
+   "ko": "건강하다",
+   "ko_rr": "geonganghada",
+   "phrases": []
+  },
+  {
+   "id": "adjectives-hungry",
+   "topic": "adjectives",
+   "vi": "đói",
+   "en": "hungry",
+   "zh": "饿",
+   "zh_pinyin": "è",
+   "ko": "배고프다",
+   "ko_rr": "baegopeuda",
+   "phrases": []
+  },
+  {
+   "id": "adjectives-thirsty",
+   "topic": "adjectives",
+   "vi": "khát",
+   "en": "thirsty",
+   "zh": "渴",
+   "zh_pinyin": "kě",
+   "ko": "목마르다",
+   "ko_rr": "mongmareuda",
+   "phrases": []
+  },
+  {
+   "id": "adjectives-sleepy",
+   "topic": "adjectives",
+   "vi": "buồn ngủ",
+   "en": "sleepy",
+   "zh": "困",
+   "zh_pinyin": "kùn",
+   "ko": "졸리다",
+   "ko_rr": "jollida",
+   "phrases": [
+    "medicine-12"
+   ]
+  },
+  {
+   "id": "adjectives-comfortable",
+   "topic": "adjectives",
+   "vi": "dễ chịu",
+   "en": "comfortable",
+   "zh": "舒服",
+   "zh_pinyin": "shūfu",
+   "ko": "편하다",
+   "ko_rr": "pyeonhada",
+   "phrases": []
+  },
+  {
+   "id": "adjectives-dangerous",
+   "topic": "adjectives",
+   "vi": "nguy hiểm",
+   "en": "dangerous",
+   "zh": "危险",
+   "zh_pinyin": "wēixiǎn",
+   "ko": "위험하다",
+   "ko_rr": "wiheomhada",
+   "phrases": []
+  },
+  {
+   "id": "adjectives-easy",
+   "topic": "adjectives",
+   "vi": "dễ",
+   "en": "easy",
+   "zh": "容易",
+   "zh_pinyin": "róngyì",
+   "ko": "쉽다",
+   "ko_rr": "swipda",
+   "phrases": [
+    "followup-03"
+   ]
+  },
+  {
+   "id": "adjectives-difficult",
+   "topic": "adjectives",
+   "vi": "khó",
+   "en": "difficult",
+   "zh": "难",
+   "zh_pinyin": "nán",
+   "ko": "어렵다",
+   "ko_rr": "eoryeopda",
+   "phrases": [
+    "symptoms-09"
+   ]
+  },
+  {
+   "id": "adjectives-correct",
+   "topic": "adjectives",
+   "vi": "đúng",
+   "en": "correct",
+   "zh": "对",
+   "zh_pinyin": "duì",
+   "ko": "맞다",
+   "ko_rr": "matda",
+   "phrases": []
+  },
+  {
+   "id": "adjectives-high",
+   "topic": "adjectives",
+   "vi": "cao",
+   "en": "high",
+   "zh": "高",
+   "zh_pinyin": "gāo",
+   "ko": "높다",
+   "ko_rr": "nopda",
+   "phrases": [
+    "medicine-13",
+    "allergy-07",
+    "followup-09"
+   ]
+  },
+  {
+   "id": "adjectives-low",
+   "topic": "adjectives",
+   "vi": "thấp",
+   "en": "low",
+   "zh": "低",
+   "zh_pinyin": "dī",
+   "ko": "낮다",
+   "ko_rr": "natda",
+   "phrases": []
+  },
+  {
+   "id": "adjectives-deep",
+   "topic": "adjectives",
+   "vi": "sâu",
+   "en": "deep",
+   "zh": "深",
+   "zh_pinyin": "shēn",
+   "ko": "깊다",
+   "ko_rr": "gipda",
+   "phrases": [
+    "exam-03"
+   ]
+  },
+  {
+   "id": "adjectives-careful",
+   "topic": "adjectives",
+   "vi": "cẩn thận",
+   "en": "careful",
+   "zh": "小心",
+   "zh_pinyin": "xiǎoxīn",
+   "ko": "조심하다",
+   "ko_rr": "josimhada",
+   "phrases": [
+    "thanks-08"
+   ]
+  },
+  {
+   "id": "adjectives-normal",
+   "topic": "adjectives",
+   "vi": "bình thường",
+   "en": "normal",
+   "zh": "正常",
+   "zh_pinyin": "zhèngcháng",
+   "ko": "정상",
+   "ko_rr": "jeongsang",
+   "phrases": [
+    "exam-21",
+    "exam-20"
+   ]
+  },
+  {
+   "id": "questions-what",
+   "topic": "questions",
+   "vi": "gì",
+   "en": "what",
+   "zh": "什么",
+   "zh_pinyin": "shénme",
+   "ko": "무엇",
+   "ko_rr": "mueot",
+   "phrases": [
+    "greetings-06",
+    "intake-01",
+    "allergy-04",
+    "allergy-14",
+    "exam-25",
+    "followup-11",
+    "followup-15"
+   ]
+  },
+  {
+   "id": "questions-where",
+   "topic": "questions",
+   "vi": "ở đâu",
+   "en": "where",
+   "zh": "哪里",
+   "zh_pinyin": "nǎlǐ",
+   "ko": "어디",
+   "ko_rr": "eodi",
+   "phrases": [
+    "directions-01",
+    "directions-02",
+    "directions-03",
+    "pain-01",
+    "emergency-04",
+    "intake-05",
+    "pain-02"
+   ]
+  },
+  {
+   "id": "questions-when",
+   "topic": "questions",
+   "vi": "khi nào",
+   "en": "when",
+   "zh": "什么时候",
+   "zh_pinyin": "shénme shíhou",
+   "ko": "언제",
+   "ko_rr": "eonje",
+   "phrases": [
+    "time-01",
+    "exam-22",
+    "followup-12",
+    "intake-10"
+   ]
+  },
+  {
+   "id": "questions-who",
+   "topic": "questions",
+   "vi": "ai",
+   "en": "who",
+   "zh": "谁",
+   "zh_pinyin": "shéi",
+   "ko": "누구",
+   "ko_rr": "nugu",
+   "phrases": []
+  },
+  {
+   "id": "questions-why",
+   "topic": "questions",
+   "vi": "tại sao",
+   "en": "why",
+   "zh": "为什么",
+   "zh_pinyin": "wèi shénme",
+   "ko": "왜",
+   "ko_rr": "wae",
+   "phrases": []
+  },
+  {
+   "id": "questions-how",
+   "topic": "questions",
+   "vi": "thế nào",
+   "en": "how",
+   "zh": "怎么",
+   "zh_pinyin": "zěnme",
+   "ko": "어떻게",
+   "ko_rr": "eotteoke",
+   "phrases": [
+    "greetings-12",
+    "intake-02",
+    "medicine-14"
+   ]
+  },
+  {
+   "id": "questions-how-much",
+   "topic": "questions",
+   "vi": "bao nhiêu",
+   "en": "how much",
+   "zh": "多少",
+   "zh_pinyin": "duōshao",
+   "ko": "얼마",
+   "ko_rr": "eolma",
+   "phrases": [
+    "payment-02",
+    "intake-19"
+   ]
+  },
+  {
+   "id": "questions-how-many",
+   "topic": "questions",
+   "vi": "mấy",
+   "en": "how many",
+   "zh": "几",
+   "zh_pinyin": "jǐ",
+   "ko": "몇",
+   "ko_rr": "myeot",
+   "phrases": [
+    "medicine-09",
+    "basics-10",
+    "basics-12",
+    "directions-04",
+    "symptoms-05",
+    "pain-12"
+   ]
+  },
+  {
+   "id": "questions-how-long",
+   "topic": "questions",
+   "vi": "bao lâu",
+   "en": "how long",
+   "zh": "多久",
+   "zh_pinyin": "duōjiǔ",
+   "ko": "얼마나",
+   "ko_rr": "eolmana",
+   "phrases": [
+    "intake-13",
+    "time-13",
+    "medicine-21"
+   ]
+  },
+  {
+   "id": "questions-which",
+   "topic": "questions",
+   "vi": "nào",
+   "en": "which",
+   "zh": "哪个",
+   "zh_pinyin": "nǎ gè",
+   "ko": "어느",
+   "ko_rr": "eoneu",
+   "phrases": []
+  },
+  {
+   "id": "questions-what-time",
+   "topic": "questions",
+   "vi": "mấy giờ",
+   "en": "what time",
+   "zh": "几点",
+   "zh_pinyin": "jǐ diǎn",
+   "ko": "몇 시",
+   "ko_rr": "myeot si",
+   "phrases": [
+    "basics-10",
+    "basics-12"
+   ]
+  },
+  {
+   "id": "questions-yes",
+   "topic": "questions",
+   "vi": "vâng",
+   "en": "yes",
+   "zh": "是的",
+   "zh_pinyin": "shì de",
+   "ko": "네",
+   "ko_rr": "ne",
+   "phrases": [
+    "basics-01"
+   ]
+  },
+  {
+   "id": "questions-no",
+   "topic": "questions",
+   "vi": "không",
+   "en": "no",
+   "zh": "不",
+   "zh_pinyin": "bù",
+   "ko": "아니요",
+   "ko_rr": "aniyo",
+   "phrases": [
+    "basics-02",
+    "greetings-07",
+    "basics-05",
+    "symptoms-11",
+    "symptoms-13",
+    "time-07",
+    "allergy-03",
+    "allergy-15"
+   ]
+  }
+ ],
+ "homonyms": [
+  {
+   "lang": "ko",
+   "text": "이",
+   "ids": [
+    "body-tooth",
+    "numbers-two"
+   ]
+  },
+  {
+   "lang": "ko",
+   "text": "목",
+   "ids": [
+    "body-throat",
+    "body-neck"
+   ]
+  },
+  {
+   "lang": "ko",
+   "text": "팔",
+   "ids": [
+    "body-arm",
+    "numbers-eight"
+   ]
+  },
+  {
+   "lang": "en",
+   "text": "cold",
+   "ids": [
+    "symptoms-cold",
+    "adjectives-cold"
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "không",
+   "ids": [
+    "numbers-zero",
+    "questions-no"
+   ]
+  },
+  {
+   "lang": "vi",
+   "text": "năm",
+   "ids": [
+    "numbers-five",
+    "time-year"
+   ]
+  }
+ ],
+ "native_review": [
+  {
+   "id": "body-throat",
+   "lang": "ko",
+   "why": "목 is both throat and neck in everyday Korean (목구멍 names the throat only); the same text is used for body-neck."
+  },
+  {
+   "id": "body-chest",
+   "lang": "zh",
+   "why": "胸口 follows the phrasebook (胸口疼); 胸 or 胸部 is the plain anatomical word."
+  },
+  {
+   "id": "body-back",
+   "lang": "zh/ko",
+   "why": "背 / 등 are the upper back; the phrasebook's 'đau lưng' line uses 腰 / 허리 (see body-lower-back)."
+  },
+  {
+   "id": "body-lower-back",
+   "lang": "vi",
+   "why": "'thắt lưng' is the lumbar region in clinic speech (đau thắt lưng) but also the everyday word for a belt."
+  },
+  {
+   "id": "body-hand",
+   "lang": "vi",
+   "why": "'tay' covers hand and arm in everyday Vietnamese; 'bàn tay' is the hand only."
+  },
+  {
+   "id": "body-leg",
+   "lang": "vi",
+   "why": "'chân' covers leg and foot in everyday Vietnamese."
+  },
+  {
+   "id": "body-blood",
+   "lang": "zh",
+   "why": "血 is written xuè (the reading used in 血压, 出血); as a word on its own it is often said xiě."
+  },
+  {
+   "id": "symptoms-pain",
+   "lang": "ko",
+   "why": "통증 is the clinical noun; in speech people say 아프다 (see verbs-hurt)."
+  },
+  {
+   "id": "symptoms-fever",
+   "lang": "zh/ko",
+   "why": "发烧 is a verb (to have a fever) and 열 a noun (heat, fever); the parts of speech differ."
+  },
+  {
+   "id": "symptoms-stomachache",
+   "lang": "ko",
+   "why": "복통 is a written-style noun; patients usually say 배가 아파요."
+  },
+  {
+   "id": "symptoms-runny-nose",
+   "lang": "zh/ko",
+   "why": "流鼻涕 is a verb phrase and 콧물 the noun; 鼻涕 is written bítì here, often said bíti."
+  },
+  {
+   "id": "symptoms-nausea",
+   "lang": "ko",
+   "why": "메스꺼움 (noun of 메스껍다) chosen over 구역질 and 울렁거림; check it is the natural word."
+  },
+  {
+   "id": "symptoms-rash",
+   "lang": "vi",
+   "why": "'nổi mẩn' follows the phrasebook; 'phát ban' is the other common word."
+  },
+  {
+   "id": "symptoms-bleeding",
+   "lang": "ko",
+   "why": "출혈 is the clinical noun; in speech 피가 나다."
+  },
+  {
+   "id": "symptoms-diabetes",
+   "lang": "ko",
+   "why": "당뇨 follows the phrasebook; the full name is 당뇨병."
+  },
+  {
+   "id": "numbers-zero",
+   "lang": "ko",
+   "why": "영 is the Sino-Korean zero; 공 is used when reading out phone numbers."
+  },
+  {
+   "id": "numbers-one",
+   "lang": "ko",
+   "why": "Sino-Korean numbers are listed (일, 이, 삼); with counters such as 번, 알, 시간 Koreans use the native set (한, 두, 세), as the phrasebook does."
+  },
+  {
+   "id": "numbers-two",
+   "lang": "zh",
+   "why": "二 is the counting form; before a measure word 两 (liǎng) is used, as in the phrasebook (两次, 两片)."
+  },
+  {
+   "id": "numbers-thousand",
+   "lang": "vi",
+   "why": "'nghìn' is northern, 'ngàn' southern."
+  },
+  {
+   "id": "time-noon",
+   "lang": "ko",
+   "why": "점심 is lunchtime, the word used for the midday dose (아침, 점심, 저녁); the clock word for noon is 정오."
+  },
+  {
+   "id": "time-evening",
+   "lang": "zh",
+   "why": "晚上 covers evening and night; the phrasebook uses it for 'at night'."
+  },
+  {
+   "id": "time-night",
+   "lang": "zh",
+   "why": "夜里 is written yèlǐ (里 keeps its tone as in zhèlǐ); it is often said yèli."
+  },
+  {
+   "id": "time-hour",
+   "lang": "vi",
+   "why": "'giờ' is also o'clock; for a length of time people often say 'tiếng' (một tiếng), as the phrasebook does."
+  },
+  {
+   "id": "time-day",
+   "lang": "ko",
+   "why": "날 is the noun; with Sino-Korean numbers the counter 일 is used (삼 일), and one day is 하루."
+  },
+  {
+   "id": "time-month",
+   "lang": "ko",
+   "why": "달 is the native noun (한 달); with Sino-Korean numbers 개월 or 월 is used."
+  },
+  {
+   "id": "time-year",
+   "lang": "ko",
+   "why": "년 is the counter used with numbers (일 년); the native noun is 해."
+  },
+  {
+   "id": "time-occasion",
+   "lang": "en",
+   "why": "'time' here is an occurrence (two times a day), not clock time."
+  },
+  {
+   "id": "time-before",
+   "lang": "zh/ko",
+   "why": "以前 / 전 are the free-standing words; after a verb or noun Chinese uses 前 (饭前, 睡前)."
+  },
+  {
+   "id": "medicine-tablet",
+   "lang": "vi/zh/ko",
+   "why": "'viên' is also the counting word (một viên); when counting Chinese uses 片 and Korean 알, as the phrasebook does."
+  },
+  {
+   "id": "medicine-tablet",
+   "lang": "ko",
+   "why": "알약 is romanised allyak for the spoken form with an inserted n; check."
+  },
+  {
+   "id": "medicine-syrup",
+   "lang": "vi",
+   "why": "Spelling varies: siro, si-rô, xi-rô."
+  },
+  {
+   "id": "medicine-injection",
+   "lang": "zh",
+   "why": "打针 is a verb phrase (to have or give an injection); the noun is 针 or 注射."
+  },
+  {
+   "id": "medicine-dose",
+   "lang": "ko",
+   "why": "용량 is the amount on the label; 복용량 is the amount to take."
+  },
+  {
+   "id": "medicine-after-meals",
+   "lang": "ko",
+   "why": "식후 is romanised sikhu because RR keeps h after k in nouns; a spoken-form spelling would be siku."
+  },
+  {
+   "id": "medicine-before-bed",
+   "lang": "ko",
+   "why": "자기 전 is plain; to a patient the honorific 주무시기 전 is used, as in the phrasebook."
+  },
+  {
+   "id": "medicine-empty-stomach",
+   "lang": "ko",
+   "why": "공복 is the label word; in speech 빈속, as in the phrasebook."
+  },
+  {
+   "id": "medicine-vaccine",
+   "lang": "vi",
+   "why": "Spelling varies: vắc-xin, vắc xin, vaccine."
+  },
+  {
+   "id": "checkup-name",
+   "lang": "ko",
+   "why": "이름 is the plain word; staff ask a patient with the honorific 성함, as in the phrasebook."
+  },
+  {
+   "id": "checkup-form",
+   "lang": "ko",
+   "why": "서류 (papers) follows the phrasebook; 양식 or 신청서 name a form to fill in."
+  },
+  {
+   "id": "checkup-temperature",
+   "lang": "zh/ko",
+   "why": "体温 / 체온 are body temperature; Vietnamese 'nhiệt độ' is temperature in general."
+  },
+  {
+   "id": "checkup-test",
+   "lang": "zh",
+   "why": "化验 is a laboratory test; 检查 is the wider word for an examination."
+  },
+  {
+   "id": "people-doctor",
+   "lang": "ko",
+   "why": "의사 is the job; a doctor is addressed as 선생님, as in the phrasebook."
+  },
+  {
+   "id": "people-interpreter",
+   "lang": "zh/ko",
+   "why": "翻译 is both the person and the act; 통역사 is the person, 통역 the act (the phrasebook says 통역이 필요해요)."
+  },
+  {
+   "id": "people-relative",
+   "lang": "en/zh/ko",
+   "why": "'người nhà' / 家属 / 보호자 is the family member who comes with the patient; English has no single everyday word."
+  },
+  {
+   "id": "people-father",
+   "lang": "vi",
+   "why": "'bố' is northern; southern speakers say 'ba', which is also the number three."
+  },
+  {
+   "id": "people-child",
+   "lang": "vi",
+   "why": "'con' is one's own child; a child in general is 'trẻ em' or 'đứa bé'."
+  },
+  {
+   "id": "people-i",
+   "lang": "ko",
+   "why": "저 is the polite I used in the phrasebook; 나 is the plain form."
+  },
+  {
+   "id": "places-clinic",
+   "lang": "ko",
+   "why": "의원 is a small clinic; 병원 is used loosely for any clinic or hospital."
+  },
+  {
+   "id": "places-pharmacy",
+   "lang": "zh",
+   "why": "药房 is the pharmacy inside a hospital; a shop on the street is 药店."
+  },
+  {
+   "id": "places-registration-desk",
+   "lang": "zh/ko",
+   "why": "Names differ between hospitals: 挂号处 is where patients register; the phrasebook also has 前台 (reception). 접수처 covers both; 원무과 is the office."
+  },
+  {
+   "id": "places-exam-room",
+   "lang": "vi",
+   "why": "'buồng khám' is hospital usage; many clinics just say 'phòng khám' (also the word for clinic) or 'phòng số ...'."
+  },
+  {
+   "id": "places-there",
+   "lang": "ko",
+   "why": "저기 is over there, away from both speakers; 거기 is near the listener."
+  },
+  {
+   "id": "verbs-eat",
+   "lang": "zh/ko",
+   "why": "For taking medicine Chinese says 吃药 (eat) and Vietnamese 'uống thuốc' (drink); Korean uses 먹다, or the honorific 드시다 to a patient."
+  },
+  {
+   "id": "verbs-sit",
+   "lang": "ko",
+   "why": "앉다 is romanised anda (spoken [안따]; tensification is not written)."
+  },
+  {
+   "id": "verbs-come-back",
+   "lang": "ko",
+   "why": "돌아오다 is the dictionary verb; the phrasebook says 다시 오다 (come again)."
+  },
+  {
+   "id": "verbs-breathe",
+   "lang": "ko",
+   "why": "숨쉬다 as one word; also written 숨을 쉬다, as in the phrasebook."
+  },
+  {
+   "id": "verbs-know",
+   "lang": "zh",
+   "why": "知道 is written zhīdào; it is often said zhīdao."
+  },
+  {
+   "id": "verbs-help",
+   "lang": "zh",
+   "why": "帮 is the everyday verb; 帮助 is the fuller form and the noun."
+  },
+  {
+   "id": "verbs-hurt",
+   "lang": "ko",
+   "why": "아프다 is to hurt and also to be ill."
+  },
+  {
+   "id": "verbs-need",
+   "lang": "ko",
+   "why": "필요하다 is an adjective in Korean (to be needed): 통역이 필요해요."
+  },
+  {
+   "id": "verbs-have",
+   "lang": "ko",
+   "why": "있다 is to exist / to have; its honorific is 있으시다."
+  },
+  {
+   "id": "verbs-forget",
+   "lang": "ko",
+   "why": "잊다 and 있다 (verbs-have) are both romanised itda; the Hangul differs."
+  },
+  {
+   "id": "adjectives-hot",
+   "lang": "ko",
+   "why": "덥다 / 춥다 (adjectives-cold) describe how a person or the weather feels; a hot or cold object is 뜨겁다 / 차갑다."
+  },
+  {
+   "id": "adjectives-severe",
+   "lang": "vi",
+   "why": "'nặng' is also heavy; 'nhẹ' (adjectives-mild) is also light."
+  },
+  {
+   "id": "adjectives-thirsty",
+   "lang": "ko",
+   "why": "목마르다 is romanised mongmareuda (k becomes ng before m)."
+  },
+  {
+   "id": "adjectives-sleepy",
+   "lang": "ko",
+   "why": "졸리다 is listed as a verb in Korean dictionaries; used like an adjective."
+  },
+  {
+   "id": "adjectives-correct",
+   "lang": "ko",
+   "why": "맞다 is a verb in Korean dictionaries (to be right)."
+  },
+  {
+   "id": "adjectives-careful",
+   "lang": "ko",
+   "why": "조심하다 is a verb (to take care)."
+  },
+  {
+   "id": "adjectives-normal",
+   "lang": "ko",
+   "why": "정상 is a noun (정상이에요 = it is normal)."
+  },
+  {
+   "id": "questions-what",
+   "lang": "ko",
+   "why": "무엇 is the full form; in speech it shortens to 뭐."
+  },
+  {
+   "id": "questions-who",
+   "lang": "zh",
+   "why": "谁 is written shéi; shuí is the other accepted reading."
+  },
+  {
+   "id": "questions-how-much",
+   "lang": "ko",
+   "why": "얼마 asks a price or amount; 얼마나 (questions-how-long) asks how much or how long."
+  },
+  {
+   "id": "questions-which",
+   "lang": "zh",
+   "why": "哪个 is written nǎ gè, as the phrasebook writes zhè gè; it is usually said nǎge or něige."
+  },
+  {
+   "id": "questions-yes",
+   "lang": "vi/zh",
+   "why": "'vâng' is northern and polite ('dạ' in the south); Chinese has no single yes and usually repeats the verb (是, 对, 有)."
+  },
+  {
+   "id": "questions-no",
+   "lang": "vi/zh",
+   "why": "'không' is also zero and the question tag; Chinese 不 negates a verb (不是, 不疼) and 没有 is used for 'have not'."
+  }
+ ]
+}

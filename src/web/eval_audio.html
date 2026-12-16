@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Log âm thanh · MediVoice Edge</title>
+<style>
+:root{color-scheme:light;--ink:#13203a;--muted:#526179;--line:#d8e1ec;--blue:#184dbb;--teal:#076a65;--paper:#fff;--hall:#edf2f8;font:16px/1.5 "Be Vietnam Pro","Segoe UI",sans-serif;color:var(--ink);background:var(--hall)}
+*{box-sizing:border-box}body{margin:0}header{background:var(--paper);border-bottom:1px solid var(--line)}header div,main{max-width:1050px;margin:auto;padding:0 24px}header div{min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px}a{color:var(--blue)}header strong{font-size:1.1rem}header a{font-weight:600;text-decoration:none}header a:hover{text-decoration:underline}
+main{padding-top:28px;padding-bottom:60px}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.8rem,4vw,2.4rem);line-height:1.15;letter-spacing:-.03em}h2{font-size:1.22rem}h3{font-size:1.05rem}p{color:var(--muted)}.intro{margin-top:8px}.panel,.turn{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px}.panel{margin-top:22px}.heading,.actions,.control-row,.turn-heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.heading{justify-content:space-between}.control-row{align-items:flex-end;margin:16px 0}.field{display:grid;gap:5px;flex:1 1 230px;min-width:0}.field.direction{flex:0 1 185px}label,.audio-label{color:var(--muted);font-size:.85rem;font-weight:650}
+select,button,.download{font:inherit;border-radius:9px;min-height:44px;padding:8px 14px}select{border:1px solid #a9b9cc;background:white;min-width:0;color:var(--ink)}button,.download{display:inline-flex;align-items:center;justify-content:center;border:1px solid #a9b9cc;background:white;color:var(--ink);font-weight:650;cursor:pointer;text-decoration:none}button:hover,.download:hover{background:#f0f5fe}.record{background:var(--blue);border-color:var(--blue);color:white}.record:hover{background:#153f97}.record.stop{background:#ac2833;border-color:#ac2833}.download{color:var(--teal);border-color:#80aaa7}button:disabled,select:disabled,.download[aria-disabled=true]{opacity:.52;cursor:default;pointer-events:none}:focus-visible{outline:3px solid #1f5bd8;outline-offset:3px}.status{min-height:24px;font-size:.94rem;color:var(--teal)}.error{color:#a72524;margin-top:8px}.error:empty{display:none}
+.results{margin-top:26px}.results>.heading{margin-bottom:12px}.turns{display:grid;gap:10px}.turn-heading{justify-content:space-between}.turn-heading h3,.count{font-variant-numeric:tabular-nums}.count,.turn-meta{font-size:.86rem;color:var(--muted)}.empty{padding:18px 20px;border:1px dashed #b7c6d8;border-radius:12px}.translation{font-size:1.13rem;color:var(--ink);margin:10px 0;overflow-wrap:anywhere}.players{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}.player{display:grid;gap:5px;min-width:0}.player audio{width:100%;height:42px}.missing{font-size:.9rem}.error-message{color:#a72524;overflow-wrap:anywhere}
+@media(max-width:600px){header div,main{padding-left:14px;padding-right:14px}main{padding-top:20px}.panel,.turn{padding:15px}.players{grid-template-columns:1fr}.field.direction{flex:1 1 150px}.control-row .record{flex:1 1 135px}.actions{gap:8px}}
+</style>
+</head>
+<body>
+<header><div><strong>MediVoice Edge</strong><a href="/">← Về ứng dụng</a></div></header>
+<main>
+  <h1>Log âm thanh</h1>
+  <p class="intro">Thu từng câu từ mic của thiết bị. Nghe lại tiếng gốc và tiếng dịch trước khi bàn giao cho BGK.</p>
+  <section class="panel" aria-label="Điều khiển phiên">
+    <div class="heading"><h2>Phiên ghi</h2><div class="actions">
+      <button type="button" id="new" disabled>Tạo phiên mới</button>
+      <a class="download" id="download" aria-disabled="true">Tải ZIP của phiên</a>
+    </div></div>
+    <div class="control-row">
+      <div class="field"><label for="session">Thư mục phiên</label><select id="session" disabled><option>Chưa có phiên</option></select></div>
+      <div class="field direction"><label for="direction">Chiều dịch</label><select id="direction" disabled><option>Việt → Anh</option></select></div>
+      <button type="button" class="record" id="record" disabled>Thu một lượt</button>
+    </div>
+    <p id="status" class="status" role="status">Đang kết nối thiết bị…</p>
+    <p id="error" class="error" role="alert"></p>
+  </section>
+  <section class="results" aria-labelledby="turn-title">
+    <div class="heading"><h2 id="turn-title">Các lượt trong phiên</h2><span class="count" id="count"></span></div>
+    <p class="empty" id="empty">Chưa có lượt ghi.</p><div class="turns" id="turns"></div>
+  </section>
+</main>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const api = "/api/eval-audio/";
+const languages = {vi:"Việt", en:"Anh", zh:"Trung", ko:"Hàn"};
+const statuses = {ok:"Thành công", error:"Lỗi", empty:"Không có tiếng nói", unsupported:"Chưa hỗ trợ", timeout:"Hết thời gian"};
+let selected = "", state = null, changing = false, starting = false, stopping = false;
+let pollTimer, sequence = 0, lastApplied = 0, renderedTurns = "";
+
+function endpoint(name, params = {}) {
+  const query = new URLSearchParams(params).toString();
+  return api + name + (query ? "?" + query : "");
+}
+async function request(name, params, method = "GET") {
+  const options = {method, cache:"no-store"};
+  if (method === "POST") options.headers = {"X-MediVoice-Eval":"1"};
+  const response = await fetch(endpoint(name, params), options);
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(typeof data.detail === "string" ? data.detail : "Thiết bị trả lỗi " + response.status);
+  return data;
+}
+function setOptions(select, values, current, label, empty) {
+  const key = JSON.stringify(values);
+  if (select.dataset.options !== key) {
+    select.replaceChildren(...(values.length ? values.map(v => new Option(label(v), v)) : [new Option(empty, "")]));
+    select.dataset.options = key;
+  }
+  if (values.includes(current)) select.value = current;
+}
+function textNode(tag, cssClass, value) {
+  const el = document.createElement(tag);
+  el.className = cssClass;
+  el.textContent = value;
+  return el;
+}
+function makePlayer(turn, source, label) {
+  const player = textNode("div", "player", "");
+  player.append(textNode("span", "audio-label", label));
+  if (turn[source]) {
+    const audio = document.createElement("audio");
+    audio.controls = true;
+    audio.preload = "none";
+    audio.setAttribute("aria-label", label + " " + turn.id);
+    audio.src = endpoint("wav", {session:selected, turn:turn.id, source});
+    player.append(audio);
+  } else {
+    player.append(textNode("p", "missing", "Chưa có file WAV."));
+  }
+  return player;
+}
+function showTurns(turns) {
+  const key = JSON.stringify([selected, turns]);
+  if (key === renderedTurns) return;
+  renderedTurns = key;
+  byId("count").textContent = turns.length ? turns.length + " lượt" : "";
+  byId("empty").hidden = turns.length > 0;
+  const ordered = turns.slice().sort((a,b) => b.id.localeCompare(a.id, "en", {numeric:true}));
+  const items = ordered.map(turn => {
+    const card = textNode("article", "turn", "");
+    const heading = textNode("div", "turn-heading", "");
+    heading.append(textNode("h3", "", turn.id), textNode("span", "turn-meta", statuses[turn.status] || turn.status));
+    card.append(heading);
+    if (turn.output_text) card.append(textNode("p", "translation", turn.output_text));
+    if (turn.message) card.append(textNode("p", turn.status === "ok" ? "turn-meta" : "error-message", turn.message));
+    const players = textNode("div", "players", "");
+    players.append(makePlayer(turn,"input","Input Audio Log · Mic"), makePlayer(turn,"output","Output Audio Log · Bản dịch"));
+    card.append(players);
+    return card;
+  });
+  byId("turns").replaceChildren(...items);
+}
+function render() {
+  if (!state) return;
+  const turns = state.turns || [];
+  const sessions = state.sessions || [];
+  const directions = state.directions || [];
+  const phase = state.phase || "idle";
+  const busy = starting || stopping || phase !== "idle";
+  const live = state.mode === "live";
+  const record = byId("record"), download = byId("download");
+  setOptions(byId("session"), sessions, selected, v => v, "Chưa có phiên");
+  setOptions(byId("direction"), directions, byId("direction").value || "vi2en", v => v.split("2").map(l => languages[l] || l).join(" → "), "Chưa có chiều dịch");
+  byId("new").disabled = !live || changing || busy;
+  byId("session").disabled = changing || busy || sessions.length < 2;
+  byId("direction").disabled = !live || changing || busy || !directions.length;
+  record.textContent = phase === "recording" ? "Dừng thu" : "Thu một lượt";
+  record.classList.toggle("stop", phase === "recording");
+  record.disabled = !live || !selected || !directions.length || changing || stopping || (busy && phase !== "recording");
+  const canExport = !!selected && !!turns.length && !changing && !busy;
+  download.setAttribute("aria-disabled", String(!canExport));
+  if (canExport) download.href = endpoint("export",{session:selected}); else download.removeAttribute("href");
+  const messages = {recording:"Đang thu. Nói vào mic của thiết bị, rồi dừng ở cuối câu.", processing:"Đang nhận dạng, dịch và tạo giọng đọc…", playing:"Đang phát bản dịch qua loa của thiết bị…"};
+  const message = !live ? "Đang ở chế độ mô phỏng hoặc phát lại. Mở ứng dụng với mic thật để thu." :
+    changing ? "Đang mở phiên…" : stopping ? "Đang kết thúc lượt thu…" : messages[phase] ||
+    (starting ? "Đang bắt đầu lượt thu…" : selected ? "Sẵn sàng thu câu tiếp theo." : "Tạo một phiên mới để bắt đầu ghi.");
+  if (byId("status").textContent !== message) byId("status").textContent = message;
+  showTurns(turns);
+}
+function apply(data) {
+  state = data;
+  selected = data.session || "";
+  render();
+}
+async function refresh() {
+  if (changing) return;
+  const version = ++sequence, session = selected;
+  try {
+    const data = await request("state", session ? {session} : {});
+    if (version < lastApplied || changing || selected !== session) return;
+    lastApplied = version;
+    apply(data);
+  } catch (error) {
+    if (version >= lastApplied) byId("error").textContent = error.message;
+  }
+}
+async function poll() {
+  await refresh();
+  pollTimer = setTimeout(poll, starting || state?.phase !== "idle" ? 650 : 2500);
+}
+async function changeSession(create, requested = "") {
+  changing = true;
+  lastApplied = ++sequence;
+  byId("error").textContent = "";
+  render();
+  try {
+    const data = create ? await request("session", {}, "POST") : await request("state", {session:requested});
+    apply(data);
+  } catch (error) {
+    byId("error").textContent = error.message;
+  } finally {
+    changing = false;
+    render();
+  }
+}
+byId("new").onclick = () => changeSession(true);
+byId("session").onchange = event => changeSession(false, event.target.value);
+byId("record").onclick = async () => {
+  const session = selected;
+  const stop = state?.phase === "recording";
+  if (stop) stopping = true; else starting = true;
+  byId("error").textContent = "";
+  render();
+  try {
+    const params = stop ? {session} : {session, direction:byId("direction").value};
+    const data = await request(stop ? "stop" : "turn", params, "POST");
+    if (selected === session) {lastApplied = ++sequence; apply(data);}
+  } catch (error) {
+    byId("error").textContent = error.message;
+  } finally {
+    if (stop) stopping = false; else starting = false;
+    await refresh();
+    render();
+  }
+};
+void poll();
+</script>
+</body>
+</html>

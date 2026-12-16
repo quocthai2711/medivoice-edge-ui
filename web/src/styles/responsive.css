@@ -1,0 +1,207 @@
+/* Small and short screens for every screen but Dịch (its own rules are in translate.css).
+   Loaded after the screens' styles; the screens whose styles load with their code (Học: views,
+   player; Kí hiệu: sign.css) are matched through .shell so these rules still win. */
+
+/* ------------------------------------------------------------ shared controls */
+@media (max-width: 700px) {
+  /* a row of choices scrolls sideways instead of breaking words over lines */
+  .shell .segmented {
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .shell .segmented::-webkit-scrollbar {
+    display: none;
+  }
+  .shell .segmented > button {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .shell .page-head {
+    margin-bottom: 14px;
+    gap: 10px;
+  }
+  .shell .page-title {
+    font-size: 22px;
+  }
+  .shell .page-lede {
+    font-size: 14px;
+  }
+  .shell .panel {
+    border-radius: var(--radius);
+  }
+}
+
+/* ------------------------------------------------------------ two columns -> one */
+@media (max-width: 700px) {
+  .shell .health-grid,
+  .shell .review,
+  .shell .set-grid,
+  .shell .sys-grid,
+  .shell .lx-home,
+  .shell .lx-split,
+  .shell .lx-my,
+  .shell .sum-body,
+  .shell .df-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .shell .lx-progress-grid,
+  .shell .lx-ach {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  }
+  .shell .lx-opts,
+  .shell .lx-match {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ------------------------------------------------------------ Sức khỏe */
+@media (max-width: 700px) {
+  /* the four ways to measure: an even 2 × 2 grid */
+  .shell .method-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    overflow: visible;
+  }
+  .shell .method-tabs button {
+    justify-content: center;
+    padding: 0 10px;
+  }
+}
+
+/* ------------------------------------------------------------ Học */
+@media (max-width: 700px) {
+  /* language switch, study mode and learner: full width, wrapping, nothing off screen */
+  .shell .lx-head-tools,
+  .shell .lx-lang {
+    width: 100%;
+    min-width: 0;
+    margin-left: 0;
+    align-items: stretch;
+    justify-content: flex-start;
+  }
+  /* the four languages: an even 2 × 2 grid, the long one keeps its second line */
+  .shell .lx-lang-seg {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    overflow: visible;
+  }
+  .shell .lx-lang-seg > button {
+    white-space: normal;
+    justify-content: center;
+    min-height: 44px;
+  }
+  /* the next task ("Đến hạn"): compact, so the blocks below come up */
+  .shell .lx-ticket {
+    grid-template-columns: 62px minmax(0, 1fr);
+  }
+  .shell .lx-stub {
+    padding: 10px 4px;
+  }
+  .shell .lx-stub-n {
+    font-size: 26px;
+  }
+  .shell .lx-stub-t {
+    font-size: 11.5px;
+  }
+  .shell .lx-ticket-body {
+    padding: 12px 14px 14px;
+    gap: 4px;
+  }
+  .shell .lx-ticket-body h2 {
+    font-size: 19px;
+  }
+  .shell .lx-ticket-body p {
+    font-size: 14px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .shell .lx-ticket-body .lx-due-list {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    font-size: 13px;
+    display: flex;
+  }
+  .shell .lx-due-list span {
+    white-space: nowrap;
+    flex: none;
+  }
+  .shell .lx-ticket-actions {
+    margin-top: 6px;
+  }
+  .shell .lx-ticket-actions .btn-lg {
+    min-height: 42px;
+    font-size: 15px;
+  }
+  .shell .lx-word-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .shell .lx-sound-group li {
+    grid-template-columns: 96px minmax(0, 1fr) auto;
+  }
+  .shell .lx-person-form {
+    grid-template-columns: 44px minmax(0, 1fr);
+  }
+  .shell .lx-missed li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .shell .lx-ticket {
+    grid-template-columns: 76px minmax(0, 1fr);
+  }
+  .shell .lx-week {
+    gap: 4px;
+  }
+}
+
+/* ------------------------------------------------------------ Người Điếc (kí hiệu) */
+@media (max-width: 700px) {
+  .shell .df-cam {
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+  .shell .df-mic {
+    width: 104px;
+    height: 104px;
+  }
+  .shell .df-feedbox {
+    max-height: none;
+  }
+}
+
+/* ------------------------------------------------------------ short window (landscape phone) */
+@media (max-height: 620px) {
+  .shell .page {
+    padding-top: 12px;
+    padding-bottom: 14px;
+  }
+  .shell .page-head {
+    margin-bottom: 10px;
+  }
+  .shell .page-title {
+    font-size: 21px;
+  }
+  .shell .df-cam {
+    min-height: 0;
+    max-height: 62vh;
+  }
+  .shell .df-mic {
+    width: 96px;
+    height: 96px;
+  }
+}
+
+/* Cài đặt: the two Korean modes are cards side by side; their text wraps instead of scrolling. */
+@media (max-width: 700px) {
+  .shell .segmented.mode-seg {
+    overflow-x: visible;
+  }
+  .shell .segmented.mode-seg > button {
+    white-space: normal;
+    flex-shrink: 1;
+  }
+}

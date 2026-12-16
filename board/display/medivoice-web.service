@@ -1,0 +1,14 @@
+[Unit]
+Description=MediVoice Edge app (web UI on 127.0.0.1:8765)
+After=pipewire.service pipewire-pulse.service wireplumber.service
+Wants=pipewire-pulse.service
+
+[Service]
+Type=simple
+ExecStart=/home/ubuntu/mv_display/start-app.sh
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=30
+
+[Install]
+WantedBy=default.target

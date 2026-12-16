@@ -1,0 +1,569 @@
+{
+ "version": 1,
+ "dialogues": [
+  {
+   "id": "tai-quay-le-tan",
+   "vi": "Ở quầy lễ tân",
+   "en": "At reception",
+   "use_vi": "Người bệnh đến lần đầu: đăng ký, đưa hộ chiếu, nhận số và hỏi chờ bao lâu.",
+   "icon": "intake",
+   "level": 1,
+   "turns": [
+    {
+     "speaker": "staff",
+     "phrase_id": "greetings-01"
+    },
+    {
+     "speaker": "patient",
+     "phrase_id": "intake-14"
+    },
+    {
+     "speaker": "staff",
+     "phrase_id": "intake-06"
+    },
+    {
+     "speaker": "patient",
+     "phrase_id": "intake-15"
+    },
+    {
+     "speaker": "staff",
+     "phrase_id": "intake-16"
+    },
+    {
+     "speaker": "patient",
+     "phrase_id": "intake-17"
+    },
+    {
+     "speaker": "staff",
+     "phrase_id": "intake-20"
+    },
+    {
+     "speaker": "patient",
+     "phrase_id": "intake-13"
+    },
+    {
+     "speaker": "staff",
+     "phrase_id": "intake-22"
+    },
+    {
+     "speaker": "patient",
+     "phrase_id": "thanks-01"
+    }
+   ]
+  },
+  {
+   "id": "hoi-duong-di",
+   "vi": "Hỏi đường trong phòng khám",
+   "en": "Finding your way",
+   "use_vi": "Người bệnh hỏi phòng xét nghiệm ở tầng mấy và nhà vệ sinh ở đâu.",
+   "icon": "directions",
+   "level": 1,
+   "turns": [
+    {
+     "speaker": "patient",
+     "phrase_id": "greetings-13"
+    },
+    {
+     "speaker": "staff",
+     "phrase_id": "greetings-06"
+    },
+    {
+     "speaker": "patient",
+     "phrase_id": "directions-04"
+    },
+    {
+     "speaker": "staff",
+     "phrase_id": "directions-05"
+    },
+    {
+     "speaker": "patient",
+     "phrase_id": "directions-01"
+    },
+    {
+     "speaker": "staff",
+     "phrase_id": "directions-09"
+    },
+    {
+     "speaker": "patient",
+     "phrase_id": "thanks-03"
+    },
+    {
+     "speaker": "staff",
+     "phrase_id": "thanks-04"
+    }
+   ]
+  },
+  {
+   "id": "ke-trieu-chung",
+   "vi": "Kể triệu chứng",
+   "en": "Describing symptoms",
+   "use_vi": "Bác sĩ hỏi bệnh, người bệnh kể sốt, ho, đau họng và bị từ khi nào.",
+   "icon": "symptoms",
+   "level": 1,
+   "turns": [
+    {
+     "speaker": "staff",
+     "phrase_id": "intake-05"
+    },
+    {
+     "speaker": "patient",
+     "phrase_id": "symptoms-01"
+    },
+    {
+     "speaker": "staff",
+     "phrase_id": "symptoms-16"
+    },
+    {
+     "speaker": "patient",
+     "phrase_id": "symptoms-02"
+    },
+    {
+     "speaker": "staff",
+     "phrase_id": "time-01"
+    },
+    {
+     "speaker": "patient",
+     "phrase_id": "time-02"
+    },
+    {
+     "speaker": "staff",
+     "phrase_id": "symptoms-17"
+    },
+    {
+     "speaker": "patient",
+     "phrase_id": "pain-08"
+    },
+    {
+     "speaker": "staff",
+     "phrase_id": "exam-07"
+    },
+    {
+     "speaker": "patient",
+     "phrase_id": "basics-03"
+    }
+   ]
+  },
+  {
+   "id": "chi-cho-dau",
+   "vi": "Chỉ chỗ đau",
+   "en": "Showing where it hurts",
+   "use_vi": "Hỏi đau ở đâu, đau kiểu gì, mức mấy và đau từ khi nào.",
+   "icon": "pain",
+   "level": 2,
+   "turns": [
+    {
+     "speaker": "staff",
+     "phrase_id": "pain-01"
+    },
+    {
+     "speaker": "patient",
+     "phrase_id": "pain-06"
+    },
+    {
+     "speaker": "staff",
+     "phrase_id": "pain-02"
+    },
+    {
+     "speaker": "patient",
+     "phrase_id": "pain-15"
+    },
+    {
+     "speaker": "staff",
+     "phrase_id": "pain-13"
+    },
+    {
+     "speaker": "patient",
+     "phrase_id": "pain-18"
+    },
+    {
+     "speaker": "staff",
+     "phrase_id": "pain-12"
+    },
+    {
+     "speaker": "patient",
+     "phrase_id": "pain-16"
+    },
+    {
+     "speaker": "staff",
+     "phrase_id": "time-13"
+    },
+    {
+     "speaker": "patient",
+     "phrase_id": "time-15"
+    }
+   ]
+  },
+  {
+   "id": "hoi-tien-su",
+   "vi": "Hỏi tiền sử & dị ứng",
+   "en": "History & allergies",
+   "use_vi": "Trước khi kê đơn: hỏi dị ứng thuốc, thuốc đang uống, bệnh nền, hút thuốc.",
+   "icon": "allergy",
+   "level": 2,
+   "turns": [
+    {
+     "speaker": "staff",
+     "phrase_id": "allergy-01"
+    },
+    {
+     "speaker": "patient",
+     "phrase_id": "allergy-02"
+    },
+    {
+     "speaker": "staff",
+     "phrase_id": "allergy-04"
+    },
+    {
+     "speaker": "patient",
+     "phrase_id": "allergy-05"
+    },
+    {
+     "speaker": "staff",
+     "phrase_id": "allergy-14"
+    },
+    {
+     "speaker": "patient",
+     "phrase_id": "allergy-07"
+    },
+    {
+     "speaker": "staff",
+     "phrase_id": "allergy-17"
+    },
+    {
+     "speaker": "patient",
+     "phrase_id": "allergy-18"
+    }
+   ]
+  },
+  {
+   "id": "bac-si-kham",
+   "vi": "Bác sĩ khám",
+   "en": "The examination",
+   "use_vi": "Bác sĩ xin phép khám, ấn chỗ đau và trấn an người bệnh.",
+   "icon": "exam",
+   "level": 2,
+   "turns": [
+    {
+     "speaker": "staff",
+     "phrase_id": "exam-14"
+    },
+    {
+     "speaker": "patient",
+     "phrase_id": "basics-03"
+    },
+    {
+     "speaker": "staff",
+     "phrase_id": "exam-01"
+    },
+    {
+     "speaker": "patient",
+     "phrase_id": "pain-03"
+    },
+    {
+     "speaker": "staff",
+     "phrase_id": "exam-08"
+    },
+    {
+     "speaker": "patient",
+     "phrase_id": "time-18"
+    },
+    {
+     "speaker": "staff",
+     "phrase_id": "exam-25"
+    },
+    {
+     "speaker": "patient",
+     "phrase_id": "thanks-02"
+    }
+   ]
+  },
+  {
+   "id": "lay-mau-xet-nghiem",
+   "vi": "Lấy máu xét nghiệm",
+   "en": "A blood test",
+   "use_vi": "Lấy máu: xắn tay áo, hỏi có đau không, khi nào có kết quả.",
+   "icon": "exam",
+   "level": 2,
+   "turns": [
+    {
+     "speaker": "staff",
+     "phrase_id": "exam-10"
+    },
+    {
+     "speaker": "patient",
+     "phrase_id": "basics-03"
+    },
+    {
+     "speaker": "staff",
+     "phrase_id": "exam-09"
+    },
+    {
+     "speaker": "patient",
+     "phrase_id": "exam-23"
+    },
+    {
+     "speaker": "staff",
+     "phrase_id": "exam-16"
+    },
+    {
+     "speaker": "patient",
+     "phrase_id": "thanks-06"
+    },
+    {
+     "speaker": "staff",
+     "phrase_id": "exam-24"
+    },
+    {
+     "speaker": "patient",
+     "phrase_id": "exam-22"
+    },
+    {
+     "speaker": "staff",
+     "phrase_id": "exam-13"
+    },
+    {
+     "speaker": "patient",
+     "phrase_id": "thanks-01"
+    }
+   ]
+  },
+  {
+   "id": "nhan-don-thuoc",
+   "vi": "Nhận đơn thuốc",
+   "en": "Getting the prescription",
+   "use_vi": "Nhận đơn: hỏi uống bao lâu, tác dụng phụ và lấy thuốc ở đâu.",
+   "icon": "medicine",
+   "level": 3,
+   "turns": [
+    {
+     "speaker": "staff",
+     "phrase_id": "medicine-01"
+    },
+    {
+     "speaker": "patient",
+     "phrase_id": "medicine-21"
+    },
+    {
+     "speaker": "staff",
+     "phrase_id": "medicine-18"
+    },
+    {
+     "speaker": "patient",
+     "phrase_id": "medicine-20"
+    },
+    {
+     "speaker": "staff",
+     "phrase_id": "medicine-12"
+    },
+    {
+     "speaker": "patient",
+     "phrase_id": "basics-04"
+    },
+    {
+     "speaker": "staff",
+     "phrase_id": "medicine-15"
+    },
+    {
+     "speaker": "patient",
+     "phrase_id": "directions-03"
+    },
+    {
+     "speaker": "staff",
+     "phrase_id": "directions-06"
+    },
+    {
+     "speaker": "patient",
+     "phrase_id": "thanks-02"
+    }
+   ]
+  },
+  {
+   "id": "tai-quay-thuoc",
+   "vi": "Ở quầy thuốc",
+   "en": "At the pharmacy counter",
+   "use_vi": "Đưa đơn, nhận thuốc, hỏi ngày uống mấy lần, trước hay sau ăn.",
+   "icon": "medicine",
+   "level": 2,
+   "turns": [
+    {
+     "speaker": "patient",
+     "phrase_id": "medicine-16"
+    },
+    {
+     "speaker": "staff",
+     "phrase_id": "medicine-17"
+    },
+    {
+     "speaker": "patient",
+     "phrase_id": "basics-06"
+    },
+    {
+     "speaker": "staff",
+     "phrase_id": "medicine-02"
+    },
+    {
+     "speaker": "patient",
+     "phrase_id": "medicine-09"
+    },
+    {
+     "speaker": "staff",
+     "phrase_id": "medicine-04"
+    },
+    {
+     "speaker": "patient",
+     "phrase_id": "medicine-22"
+    },
+    {
+     "speaker": "staff",
+     "phrase_id": "medicine-06"
+    },
+    {
+     "speaker": "patient",
+     "phrase_id": "thanks-01"
+    }
+   ]
+  },
+  {
+   "id": "tra-tien",
+   "vi": "Thanh toán",
+   "en": "Paying the bill",
+   "use_vi": "Ở quầy thu ngân: hỏi số tiền, đưa thẻ bảo hiểm, trả tiền mặt, nhận hóa đơn.",
+   "icon": "payment",
+   "level": 2,
+   "turns": [
+    {
+     "speaker": "staff",
+     "phrase_id": "payment-01"
+    },
+    {
+     "speaker": "patient",
+     "phrase_id": "payment-02"
+    },
+    {
+     "speaker": "staff",
+     "phrase_id": "payment-03"
+    },
+    {
+     "speaker": "patient",
+     "phrase_id": "payment-08"
+    },
+    {
+     "speaker": "staff",
+     "phrase_id": "payment-09"
+    },
+    {
+     "speaker": "patient",
+     "phrase_id": "intake-18"
+    },
+    {
+     "speaker": "staff",
+     "phrase_id": "payment-06"
+    },
+    {
+     "speaker": "patient",
+     "phrase_id": "payment-05"
+    },
+    {
+     "speaker": "staff",
+     "phrase_id": "payment-07"
+    },
+    {
+     "speaker": "patient",
+     "phrase_id": "thanks-01"
+    }
+   ]
+  },
+  {
+   "id": "can-giup-gap",
+   "vi": "Cần giúp gấp",
+   "en": "Asking for urgent help",
+   "use_vi": "Người bệnh đau ngực, khó thở trong phòng chờ và gọi nhân viên giúp.",
+   "icon": "emergency",
+   "level": 2,
+   "turns": [
+    {
+     "speaker": "patient",
+     "phrase_id": "emergency-01"
+    },
+    {
+     "speaker": "staff",
+     "phrase_id": "pain-01"
+    },
+    {
+     "speaker": "patient",
+     "phrase_id": "emergency-06"
+    },
+    {
+     "speaker": "staff",
+     "phrase_id": "emergency-12"
+    },
+    {
+     "speaker": "patient",
+     "phrase_id": "emergency-05"
+    },
+    {
+     "speaker": "staff",
+     "phrase_id": "emergency-16"
+    },
+    {
+     "speaker": "patient",
+     "phrase_id": "symptoms-08"
+    },
+    {
+     "speaker": "staff",
+     "phrase_id": "emergency-17"
+    }
+   ]
+  },
+  {
+   "id": "hen-tai-kham",
+   "vi": "Dặn dò & hẹn tái khám",
+   "en": "Going home & follow-up",
+   "use_vi": "Trước khi về: hỏi ngày tái khám, điều cần chú ý, rồi chào bác sĩ.",
+   "icon": "followup",
+   "level": 2,
+   "turns": [
+    {
+     "speaker": "staff",
+     "phrase_id": "followup-13"
+    },
+    {
+     "speaker": "patient",
+     "phrase_id": "followup-12"
+    },
+    {
+     "speaker": "staff",
+     "phrase_id": "followup-07"
+    },
+    {
+     "speaker": "patient",
+     "phrase_id": "followup-15"
+    },
+    {
+     "speaker": "staff",
+     "phrase_id": "followup-08"
+    },
+    {
+     "speaker": "patient",
+     "phrase_id": "basics-04"
+    },
+    {
+     "speaker": "staff",
+     "phrase_id": "followup-14"
+    },
+    {
+     "speaker": "patient",
+     "phrase_id": "thanks-02"
+    },
+    {
+     "speaker": "staff",
+     "phrase_id": "thanks-07"
+    },
+    {
+     "speaker": "patient",
+     "phrase_id": "thanks-10"
+    }
+   ]
+  }
+ ]
+}

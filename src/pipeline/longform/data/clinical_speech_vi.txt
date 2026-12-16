@@ -1,0 +1,141 @@
+# Câu kiểu "bác sĩ giải thích / dặn dò" viết cho việc huấn luyện mô hình ranh giới câu
+# (scripts/eval_longform.py train-text). {X} = cách xưng hô (bác, anh, chị, cô, chú, ông, bà,
+# em, cháu, con). Không chép từ bộ thử nào (BTC, thuốc, giọng người dùng).
+Chào {X}, tôi là bác sĩ phụ trách {X} hôm nay.
+Hôm nay tôi sẽ giải thích kết quả khám cho {X}.
+Kết quả xét nghiệm của {X} đã có rồi.
+Chỉ số đường huyết lúc đói của {X} hơi cao.
+Men gan của {X} tăng nhẹ nhưng chưa đáng lo.
+Phim chụp phổi của {X} không thấy tổn thương mới.
+Siêu âm bụng cho thấy {X} có sỏi nhỏ ở túi mật.
+Huyết áp của {X} sáng nay là một trăm bốn mươi trên chín mươi.
+Mức này là cao so với người bình thường.
+{X} bị viêm phế quản cấp do vi khuẩn.
+Bệnh này điều trị khỏi được nếu {X} uống thuốc đủ ngày.
+Tôi sẽ kê cho {X} một đợt kháng sinh trong bảy ngày.
+{X} uống ngày hai lần, mỗi lần một viên sau bữa ăn.
+Không được tự ý ngừng thuốc khi thấy đỡ.
+Nếu ngừng sớm thì bệnh dễ quay lại và khó chữa hơn.
+Thuốc này có thể làm {X} hơi buồn nôn.
+Nếu bị tiêu chảy nhiều thì {X} báo cho tôi ngay.
+{X} uống nhiều nước, khoảng hai lít mỗi ngày.
+Buổi tối {X} nên đi ngủ sớm, trước mười giờ.
+{X} hạn chế ăn đồ chiên rán và đồ ngọt.
+Mỗi ngày {X} đi bộ khoảng ba mươi phút.
+Thuốc huyết áp thì {X} uống vào buổi sáng.
+Thuốc mỡ máu thì uống vào buổi tối trước khi ngủ.
+{X} nhớ mang theo sổ khám bệnh khi tái khám.
+Một tuần nữa {X} quay lại kiểm tra.
+Trước khi đến {X} nhịn ăn sáng để lấy máu.
+Hai lần uống thuốc hạ sốt cách nhau ít nhất bốn tiếng.
+Nếu sốt cao liên tục hai ngày thì {X} phải đi khám lại.
+Vết mổ của {X} đang lành tốt.
+{X} giữ vết mổ khô sạch, không để nước vào.
+Ba ngày nữa {X} đến trạm y tế thay băng.
+Khi nào cắt chỉ thì điều dưỡng sẽ gọi điện báo.
+{X} tránh mang vác nặng trong một tháng.
+Nếu vết mổ sưng đỏ hoặc chảy dịch thì {X} đến viện ngay.
+{X} có bị dị ứng thuốc gì không?
+{X} có đang uống thuốc gì khác không?
+{X} đau ở chỗ nào?
+Cơn đau kéo dài bao lâu rồi?
+{X} có thấy khó thở khi nằm không?
+Tôi sẽ cho {X} làm thêm điện tâm đồ.
+Kết quả điện tâm đồ bình thường.
+{X} không có dấu hiệu nhồi máu cơ tim.
+Cơn đau ngực của {X} có thể do trào ngược dạ dày.
+Tôi kê thêm thuốc dạ dày uống trước ăn ba mươi phút.
+{X} không nên nằm ngay sau khi ăn.
+Tối {X} kê gối cao một chút khi ngủ.
+{X} bỏ thuốc lá càng sớm càng tốt.
+Hút thuốc làm bệnh phổi của {X} nặng thêm.
+Rượu bia cũng ảnh hưởng đến gan của {X}.
+Đường huyết của {X} cần được theo dõi hằng ngày.
+{X} đo đường huyết trước bữa sáng và ghi vào sổ.
+Nếu đường huyết dưới bốn thì {X} ăn ngay một chút đồ ngọt.
+Tôi tăng liều insulin của {X} lên hai đơn vị.
+{X} tiêm insulin dưới da bụng trước bữa tối.
+Mỗi lần tiêm {X} đổi vị trí khác nhau.
+Bút tiêm chưa dùng thì cất trong ngăn mát tủ lạnh.
+{X} đã hiểu cách tiêm chưa?
+Có gì chưa rõ thì {X} cứ hỏi tôi nhé.
+Con của {X} bị viêm tai giữa.
+Cháu cần uống kháng sinh dạng siro trong mười ngày.
+Mỗi lần cho cháu uống năm mililit.
+{X} lắc đều chai thuốc trước khi rót.
+Nếu cháu quấy khóc nhiều hoặc chảy mủ tai thì đưa cháu đến khám lại.
+Cháu vẫn ăn uống và đi học bình thường được.
+Thai của {X} phát triển tốt.
+Tim thai đều, khoảng một trăm bốn mươi lần mỗi phút.
+{X} uống viên sắt và canxi mỗi ngày.
+Viên sắt uống lúc đói, viên canxi uống sau ăn.
+Hai loại không uống cùng lúc.
+Tuần thứ hai mươi tư {X} làm nghiệm pháp dung nạp đường.
+Nếu ra máu hoặc đau bụng nhiều thì {X} vào viện ngay.
+Mắt của {X} bị đục thủy tinh thể.
+Hiện tại chưa cần mổ.
+Khi nào nhìn mờ nhiều thì mình sẽ tính đến phẫu thuật.
+{X} nhỏ thuốc mắt ngày ba lần.
+Sau khi nhỏ {X} nhắm mắt khoảng một phút.
+Lưng của {X} bị thoái hóa cột sống.
+{X} tập các bài giãn cơ mỗi sáng.
+Không cúi người nhấc vật nặng.
+Nếu tê chân hoặc yếu chân thì {X} báo ngay.
+Tôi giới thiệu {X} sang khoa phục hồi chức năng.
+Ở đó các kỹ thuật viên sẽ hướng dẫn {X} tập.
+Hôm nay {X} được xuất viện.
+Giấy ra viện và đơn thuốc ở trong túi này.
+{X} đọc kỹ hướng dẫn trên từng hộp thuốc.
+Thuốc nào hết thì {X} đến trạm y tế xã lấy thêm.
+Mọi thông tin đều có trong sổ, {X} giữ cẩn thận.
+Chúc {X} mau khỏe.
+Cảm ơn {X} đã hợp tác.
+Bây giờ {X} ra ngoài chờ lấy thuốc nhé.
+Bệnh viêm gan B của {X} đang ở giai đoạn ổn định.
+Sáu tháng một lần {X} xét nghiệm lại chức năng gan.
+Người trong gia đình nên đi tiêm phòng viêm gan B.
+Vắc xin này tiêm ba mũi.
+Mũi thứ hai cách mũi đầu một tháng.
+Sau tiêm có thể hơi sốt nhẹ, không sao cả.
+{X} chườm mát chỗ tiêm nếu bị sưng.
+Kết quả sinh thiết sẽ có sau năm ngày.
+Trong lúc chờ {X} cứ sinh hoạt bình thường.
+Khi có kết quả tôi sẽ gọi điện cho {X}.
+Khối u của {X} là lành tính.
+{X} không cần hóa trị.
+Mình chỉ cần theo dõi định kỳ.
+Ba tháng nữa {X} siêu âm lại.
+Nếu khối u to lên thì mình sẽ mổ.
+{X} bị thiếu máu nhẹ.
+{X} nên ăn thêm thịt bò, rau xanh và trứng.
+Uống thêm viên sắt trong hai tháng.
+Phân có thể có màu đen, đó là do thuốc.
+{X} đừng lo lắng quá.
+Bệnh này rất nhiều người mắc và đều kiểm soát tốt.
+Quan trọng nhất là {X} uống thuốc đều đặn.
+{X} có muốn hỏi thêm gì không?
+Vâng, tôi hiểu rồi.
+Tôi sẽ nhắc lại một lần nữa cho {X} nhớ.
+Sáng một viên huyết áp, tối một viên mỡ máu.
+Ăn nhạt, đi bộ, không hút thuốc.
+Một tháng sau tái khám.
+Nếu chóng mặt, đau ngực, khó thở thì gọi cấp cứu.
+Số điện thoại của trạm y tế ghi ở bìa sổ.
+Ban đêm {X} có thể gọi tổng đài cấp cứu.
+Nhà {X} cách trạm y tế bao xa?
+Nếu đi lại khó khăn thì nhân viên y tế sẽ đến nhà.
+Tuần sau có buổi khám sức khỏe miễn phí cho người cao tuổi.
+{X} rủ thêm hàng xóm cùng đến.
+Buổi khám bắt đầu lúc bảy giờ sáng thứ bảy.
+Mọi người nhớ mang theo thẻ bảo hiểm y tế.
+Thẻ bảo hiểm của {X} sắp hết hạn.
+{X} ra ủy ban xã để gia hạn.
+Có thẻ thì {X} chỉ phải trả một phần tiền thuốc.
+Hôm nay tôi nói về cách phòng bệnh sốt xuất huyết.
+Muỗi vằn đẻ trứng ở những chỗ nước đọng.
+Các gia đình cần úp ngược chum vại và dọn vật dụng chứa nước.
+Ngủ phải mắc màn kể cả ban ngày.
+Khi bị sốt cao đột ngột thì đi khám ngay, không tự truyền dịch.
+Không dùng thuốc giảm đau loại aspirin khi nghi sốt xuất huyết.
+Trẻ nhỏ và người già cần được theo dõi kỹ hơn.
+Tôi cảm ơn mọi người đã lắng nghe.

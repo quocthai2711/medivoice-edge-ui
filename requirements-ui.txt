@@ -1,0 +1,8 @@
+# Just enough to run the web server in mock mode (python -m src.web --fake) for UI work:
+# no speech, translation or TTS models are loaded. The full app needs requirements-runtime.txt.
+fastapi==0.162.5
+uvicorn==0.54.0
+numpy==2.5.3
+PyYAML==6.0.3
+psutil==7.2.2
+sacrebleu==2.6.0

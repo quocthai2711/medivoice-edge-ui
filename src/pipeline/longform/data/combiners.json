@@ -1,0 +1,28 @@
+{
+  "vi": {
+    "a": 0.291,
+    "b": 2.002,
+    "c": 0.0,
+    "d": 0.0,
+    "bias": -1.898,
+    "left_bias": 1.064,
+    "pause_cap": 1.5,
+    "n_gaps": 8591,
+    "positives": 358,
+    "dev": "scen_vi_dev x4 streams",
+    "fitted_at": "2026-11-13 18:06"
+  },
+  "en": {
+    "a": 0.31,
+    "b": 0.781,
+    "c": 5.05,
+    "d": 0.115,
+    "bias": -3.856,
+    "left_bias": 0.278,
+    "pause_cap": 1.5,
+    "n_gaps": 2915,
+    "positives": 151,
+    "dev": "scen_en_dev x3 streams",
+    "fitted_at": "2026-11-13 18:14"
+  }
+}

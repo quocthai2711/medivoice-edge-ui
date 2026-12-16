@@ -1,0 +1,25 @@
+# Models shipped in the board bundle (paths relative to the repo root), read by
+# board/build_board_bundle.py and checked by board/setup_board.sh.
+# = scripts/fetch_models.py --package-paths minus Rosetta-4B (Korean "Chính xác" mode: 4.9 GB RAM,
+# does not fit next to the rest on a 5.2 GiB board).
+models/asr/vad/silero_vad.onnx
+models/asr/ct2/whisper-tiny-lid
+models/asr/onnx/gipformer-65m-rnnt-int8
+models/asr/onnx/parakeet-tdt-0.6b-v2-int8
+models/asr/sherpa/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17
+models/asr/ct2/phowhisper-small-int8
+models/asr/ct2/distil-small-en-int8
+models/mt/ct2/vinai-vi2en-v2-int8
+models/mt/ct2/vinai-en2vi-v2-int8
+models/mt/ct2/nllb-1.3b-int8
+models/mt/gguf/hy-mt1.5-1.8b
+models/tts/vieneu_hf
+models/tts/vi_VN-vais1000-medium.onnx
+models/tts/vi_VN-vais1000-medium.onnx.json
+models/tts/en_GB-cori-high.onnx
+models/tts/en_GB-cori-high.onnx.json
+models/tts/en_US-john-medium.onnx
+models/tts/en_US-john-medium.onnx.json
+models/tts/sherpa/vits-melo-tts-zh_en
+models/tts/sherpa/sherpa-onnx-supertonic-3-tts-int8-2026-05-11
+models/health/ppocrv4_rec.onnx

@@ -1,0 +1,144 @@
+# MediVoice Edge - VI<->ZH and VI<->KO engines (src/pipeline/pairs, PairEngines).
+# Paths are relative to the repository root. Everything runs offline on CPU.
+# Measurements behind these choices: docs/submission/PAIRS_RESULTS_2026-11.md
+
+pairs: [vi-zh, zh-vi, vi-ko, ko-vi]
+
+asr:
+  # SenseVoice-Small int8 (FunASR model licence), one model for zh and ko; ITN on so
+  # numbers come out as digits, like the organizer references.
+  zh: {family: sensevoice, path: models/asr/sherpa/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17, n_threads: 4}
+  ko: {family: sensevoice, path: models/asr/sherpa/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17, n_threads: 4}
+  # Vietnamese: same PhoWhisper-small export as the VI<->EN stack (the worker may inject its own).
+  vi: {family: whisper, path: models/asr/ct2/phowhisper-small-int8, encoder_threads: 4, decoder_threads: 2}
+
+mt:
+  default: hy-mt
+  # VI<->KO: NLLB-200 1.3B direct (13/11/2026, fixed DEV/TEST split of the organizer samples:
+  # DEV = even index, TEST = odd). TEST, text input: BLEU vi->ko 19.20 vs 15.61 for HY-MT +
+  # examples + guard, ko->vi 17.31 vs 15.03; COMET-22 87.21 vs 86.65 / 84.84 vs 84.82.
+  # About 1 s per sentence and HY-MT is not loaded for the Korean pair (it loads only when a
+  # sentence contains a lexicon drug name, see term_backend).
+  directions: {vi-ko: nllb-1.3b, ko-vi: nllb-1.3b}
+  # Sentences with a drug name from the glossary go to this backend (HY-MT terminology prompt),
+  # because NLLB has no terminology control. Never triggers on the organizer samples.
+  term_backend: hy-mt
+  # Session cache (28/11/2026): the last N results per (sentence, direction, mode) are served
+  # again without decoding ("Vâng.", "Cảm ơn." ...; 7 of 119 logged turns of a real session
+  # were exact repeats). The worker's safety gate still runs on every turn; evaluation with
+  # exclude_ids never uses it. 0 = off.
+  repeat_cache: 64
+  backends:
+    # Tencent HY-MT1.5-1.8B Q4_K_M GGUF (Tencent HY Community License: not licensed in the
+    # EU, UK or South Korea). Greedy decoding, glossary prompts from the drug lexicon.
+    # n_threads_batch = threads for reading the prompt (generation keeps n_threads). 29/11/2026,
+    # 40 TEST sentences VI->ZH through PairEngines.translate, each under both settings in one
+    # process: 4 -> 12 prompt threads = mean 1525 -> 1233 ms (-19 %), p90 2322 -> 1761 ms,
+    # 40/40 outputs identical. Capped at the machine's logical cores; remove the key to go back.
+    hy-mt: {family: hy-mt, path: models/mt/gguf/hy-mt1.5-1.8b/HY-MT1.5-1.8B-Q4_K_M.gguf, n_threads: 4, n_threads_batch: 12}
+    # NLLB-200 distilled 1.3B CTranslate2 int8 (CC-BY-NC-4.0, research / non-commercial).
+    # Beam 2 >= beam 4 on DEV (vi->ko 21.36 vs 19.88, ko->vi 18.35 vs 18.40) and faster.
+    # No repetition penalty: 1.1 turned "15,000 원" into "1만 5천 원" (digits must survive).
+    nllb-1.3b: {family: nllb, path: models/mt/ct2/nllb-1.3b-int8, n_threads: 4, beam_size: 2}
+    # VinAI Translate v2 VI<->EN int8 (AGPL-3.0, the VI<->EN stack's models): English pivot leg
+    # of the consensus mode below.
+    vinai: {family: vinai, vi_to_en: models/mt/ct2/vinai-vi2en-v2-int8, en_to_vi: models/mt/ct2/vinai-en2vi-v2-int8, n_threads: 3, beam_size: 2}
+    # YanoljaNEXT-Rosetta-4B-2511 Q4_K_M GGUF (Gemma-3 4B translation fine-tune, Gemma Terms
+    # of Use). Accurate mode only; loaded when "Chính xác" is chosen, freed when back to "Nhanh".
+    rosetta-4b: {family: gemma-mt, style: rosetta, path: models/mt/gguf/rosetta-4b-2511/YanoljaNEXT-Rosetta-4B-2511.Q4_K_M.gguf, n_threads: 6}
+
+  # Translation modes per pair ("Nhanh" / "Chính xác" in Settings; controller.set_translation_mode).
+  # A mode overrides `directions`, `consensus` and `term_backend` above for its pair; "fast" is the
+  # default and keeps them as they are. 13/11/2026 evening study (DEV = even, TEST = odd index of
+  # the organizer samples): docs/submission/PAIRS_RESULTS_2026-11.md.
+  modes:
+    ko:
+      default: fast
+      fast:
+        note: "NLLB-200 1.3B, ~1 s/câu"
+      accurate:
+        note: "Rosetta-4B, ~2 s/câu, thêm ~2,5 GB RAM"
+        # YanoljaNEXT-Rosetta-4B-2511 both ways. DEV (text, 90/90): vi->ko BLEU 19.56 / chrF
+        # 34.16 / COMET-22 87.50 vs fast 21.36 / 28.94 / 85.77; ko->vi 24.16 / 45.16 / 88.34 vs
+        # 18.35 / 35.72 / 84.10. TEST (text): vi->ko 20.32 / 31.82 / 88.80 vs 19.20 / 28.39 /
+        # 87.22; ko->vi 22.34 / 43.27 / 87.84 vs 17.31 / 36.02 / 84.84. An MBR vote (NLLB +
+        # HY-MT1.5-1.8B + Rosetta) led vi->ko on DEV by 0.5 COMET but not on TEST (18.89 /
+        # 31.16 / 88.04); a mode can set `consensus` like the block below (PAIRS_RESULTS 13/11).
+        directions: {vi-ko: rosetta-4b, ko-vi: rosetta-4b}
+
+  # Consensus mode (pairs/ensemble.py), OFF: HY-MT (examples) + NLLB + English pivot (VinAI <->
+  # NLLB), minimum-Bayes-risk vote (sentence BLEU). It won on DEV (vi->ko 22.5 vs 21.4 for
+  # NLLB alone, ko->vi 21.2 vs 18.4) but not on TEST (18.66 vs 19.20, 16.28 vs 17.31; COMET-22
+  # 85.86 vs 87.21, 84.61 vs 84.84), and costs ~3 s per sentence and +1.8 GB RAM. Kept for a
+  # latency-free background pass: list directions here to enable (missing member -> fallback).
+  consensus:
+    directions: []
+    llm: hy-mt
+    direct: nllb-1.3b
+    pivot_en: vinai
+    parallel: true
+
+glossary:
+  path: configs/medical_terms/drug_lexicon.json
+  max_terms: 8
+
+# Vietnamese source going to NLLB: restore "?" when a question particle is followed by a
+# softener ("... không ạ.", "... gì vậy."), which the recogniser's own rule misses
+# (pairs/textnorm.py). DEV, audio -> gipformer -> NLLB vi->ko: 19.07 -> 19.35 BLEU (4 changes).
+preprocess:
+  vi_question_hint: true
+  # Recogniser text has no inner punctuation: put back the comma after a sentence-initial
+  # discourse word ("Vâng anh dùng gì ạ." -> "Vâng, anh dùng gì ạ?"), which NLLB otherwise
+  # drops ("Xin lỗi tôi đánh mất hộ chiếu rồi." -> "여권을 잃어버렸어"). DEV audio -> NLLB vi->ko:
+  # 19.35 -> 19.66 BLEU, chrF 26.85 -> 27.38 (13/11 evening; pairs/textnorm.py::vi_lead_comma).
+  vi_lead_comma: true
+  # Korean recogniser text: SenseVoice sometimes splits a word into syllables ("전 화가
+  # 왔어요." -> NLLB "Tôi đã đến với sự giận dữ"); join a lone syllable to the next word.
+  # DEV audio -> NLLB ko->vi: 16.69 -> 18.02 BLEU, chrF 34.74 -> 34.84 (pairs/textnorm.py).
+  ko_join_syllables: true
+
+# Korean output register: the organizer references use polite 해요체; rewrite sentence-final
+# 합쇼체 (…습니다/…ㅂ니까) into it (pairs/ko_style.py).
+postprocess:
+  ko_style: haeyo
+
+# Translation memory = organizer sample pairs: the k most similar pairs are given to HY-MT as
+# context (register and number style). exact: false (12/11, honesty): a sentence identical to a
+# sample is translated like an unseen one: no reference lookup, and the identical pair is never
+# used as an example. Set true only for a phrasebook of reviewed translations.
+memory:
+  paths: [data/phase3_sample/vi_ko/samples.jsonl, data/phase3_sample/vi_zh/samples.jsonl]
+  k: 2
+  min_sim: 0.3
+  exact: false
+  # Example-hijack guard: also translate without examples and keep the example-guided output
+  # only if the two agree (chrF >= guard_min_chrf) and it adds no sentence. Costs one extra
+  # decode (~1 s). On 4 x 60 held-out samples it kept example-level BLEU and removed hijacks
+  # such as "Bạn có chị gái không?" -> 你还有别的想要的东西吗？ (A/B 13/11/2026).
+  guard: true
+  guard_min_chrf: 20
+  # When the second decode runs (29/11/2026, docs/submission/MT_RESULTS_2026-11.md 3.4).
+  # "always": for every example-guided sentence. "lazy": only when the output borrows from an
+  # example's reference (chrF with an example target >= guard_lazy_min; a hijack has to), and
+  # an output that nearly copies one (>= guard_copy_chrf) must then agree more closely with
+  # the example-free translation (>= guard_copy_agree). VI->ZH, recogniser text, leave-one-out,
+  # TEST half (n=90): BLEU 32.68 -> 33.85, chrF2 33.54 -> 34.26, decodes per sentence
+  # 1.96 -> 1.23, MT time -27 %. Trade-off: on TEST reference text (no recogniser) lazy is
+  # 0.26 BLEU lower (37.79 -> 37.53) and let one borrowed detail through ("... 学习了两年")
+  # that "always" caught; set vi-zh back to "always" to give the speed up for that check.
+  # ZH->VI TEST: 33.00 -> 32.82 with almost no time saved, so it stays "always"; VI<->KO was
+  # not measured and stays "always".
+  guard_mode: {default: always, vi-zh: lazy}
+  guard_lazy_min: 20
+  guard_copy_chrf: 60
+  guard_copy_agree: 50
+
+tts:
+  # MeloTTS zh_en VITS (MIT), Mandarin with embedded English; number FSTs read digits.
+  zh: {family: melo, path: models/tts/sherpa/vits-melo-tts-zh_en, n_threads: 4}
+  # Supertonic 3 int8 (OpenRAIL-M), Korean; digits are spelled by pairs.numbers first.
+  ko: {family: supertonic, path: models/tts/sherpa/sherpa-onnx-supertonic-3-tts-int8-2026-05-11, lang: ko, n_threads: 4, num_steps: 5, sid: 0}
+  # Vietnamese: VieNeu (VI<->EN stack); Supertonic 3 vi when the VieNeu bundle is missing.
+  vi:
+    family: vieneu
+    fallback: {family: supertonic, path: models/tts/sherpa/sherpa-onnx-supertonic-3-tts-int8-2026-05-11, lang: vi, n_threads: 4, num_steps: 5, sid: 0}

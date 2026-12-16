@@ -1,0 +1,32 @@
+/* Học câu cơ bản in the entry stylesheet: only what the translation screens need (the small
+   "lưu vào Câu của tôi" control on a finished turn). Everything else of the learning module is
+   in web/src/learn/*.css and loads with the module's own chunks. */
+
+.save-turn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 0 9px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-3);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.15s var(--ease-out), color 0.15s var(--ease-out), border-color 0.15s var(--ease-out);
+}
+.save-turn:hover:not(:disabled) {
+  background: var(--paper-2);
+  border-color: var(--line);
+  color: var(--ink);
+}
+.save-turn.is-saved {
+  color: var(--green-ink);
+  cursor: default;
+}
+.save-turn:disabled:not(.is-saved) {
+  color: var(--ink-4);
+  cursor: default;
+}

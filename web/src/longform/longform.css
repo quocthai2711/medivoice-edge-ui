@@ -1,0 +1,336 @@
+/* Đoạn dài (screens/LongForm.tsx): a bilingual passage, source left, translation right. */
+.lf {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.lf-idle {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.lf-idle .conv-idle {
+  max-width: 60ch;
+}
+.lf-total {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+.lf-level {
+  width: 90px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--hall-deep);
+  overflow: hidden;
+}
+.lf-level i {
+  display: block;
+  height: 100%;
+  background: var(--coral);
+  transform-origin: left center;
+  transition: transform 0.12s linear;
+}
+.lf-speed {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-3);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.lf-speed select {
+  font: inherit;
+  font-weight: 500;
+  color: var(--ink-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  padding: 6px 8px;
+}
+
+.lf-note {
+  margin: 10px 28px 0;
+  padding: 9px 14px;
+  border-radius: 10px;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  font-size: 14px;
+}
+.lf-note-sim {
+  background: var(--amber-tint);
+  border-color: #f2c46d;
+  color: var(--amber-ink);
+  font-weight: 600;
+}
+.lf-note-warn {
+  background: var(--amber-tint);
+  border-color: #f2c46d;
+  color: var(--amber-ink);
+}
+.lf-note-bad {
+  background: var(--red-tint);
+  border-color: #f4b4ae;
+  color: var(--red-ink);
+}
+.lf-alert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 28px 0;
+  padding: 11px 16px;
+  border-radius: 12px;
+  background: var(--red-ink);
+  color: #fff;
+  font-size: 16px;
+}
+
+.lf-feed {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px 28px 24px;
+  scroll-behavior: smooth;
+}
+.lf-doc {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.lf-head,
+.lf-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1.25fr);
+  column-gap: 22px;
+}
+.lf-head {
+  position: sticky;
+  top: -14px;
+  z-index: 1;
+  padding: 8px 18px;
+  background: var(--hall);
+  color: var(--ink-3);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.lf-para {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-1);
+  padding: 6px 18px;
+}
+.lf-row {
+  padding: 12px 0;
+  border-top: 1px dashed var(--line);
+  animation: card-in 0.32s var(--ease-out);
+}
+.lf-para > .lf-row:first-child {
+  border-top: 0;
+}
+.lf-no {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink-4);
+  padding-top: 3px;
+}
+.lf-src {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.38;
+  color: var(--ink);
+}
+.lf-tgt {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: -0.008em;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.lf-tgt-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.lf-src-wrap {
+  min-width: 0;
+}
+.lf-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.lf-meta:empty {
+  display: none;
+}
+.lf-lag {
+  color: var(--ink-4);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.lf-soft {
+  color: var(--ink-3);
+}
+.lf-old {
+  color: var(--ink-4);
+  text-decoration: line-through;
+  margin-right: 8px;
+  font-weight: 500;
+}
+.lf-wait {
+  color: var(--ink-4);
+}
+.lf-tag {
+  display: inline-block;
+  margin-right: 4px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--hall);
+  color: var(--ink-3);
+  font-size: 12px;
+  font-weight: 700;
+  vertical-align: 2px;
+}
+.lf-open .lf-src,
+.lf-tail .lf-src {
+  color: var(--ink-4);
+  font-style: italic;
+}
+.lf-tail {
+  margin-top: -2px;
+  padding: 12px 18px;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.6);
+  animation: none;
+}
+.lf-row.is-reading {
+  background: var(--cobalt-mist);
+  box-shadow: inset 3px 0 0 var(--cobalt);
+}
+.lf-reading-icon {
+  color: var(--cobalt);
+  margin-right: 6px;
+  vertical-align: -2px;
+}
+.lf-emergency {
+  box-shadow: inset 3px 0 0 var(--red);
+}
+.lf-emergency .lf-no {
+  color: var(--red-ink);
+}
+
+.lf-foot {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 12px 28px;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.lf-stats {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  flex: 1;
+  min-width: 0;
+  color: var(--ink-3);
+  font-size: 13.5px;
+}
+.lf-stats b {
+  color: var(--ink);
+  font-weight: 700;
+}
+.lf-hint {
+  color: var(--ink-3);
+}
+.lf-out {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.lf-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink-2);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.lf-switch input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--cobalt);
+}
+.btn.is-disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+@media (max-width: 1280px) {
+  .lf-head {
+    display: none;
+  }
+  .lf-row {
+    grid-template-columns: 34px minmax(0, 1fr);
+    row-gap: 6px;
+  }
+  .lf-tgt-wrap {
+    grid-column: 2;
+  }
+  .lf-tgt {
+    font-size: 21px;
+  }
+}
+@media (max-width: 1100px) {
+  .lf-bar {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px 18px;
+  }
+  .lf-bar .conv-status {
+    flex-basis: 100%;
+  }
+  .lf-bar .conv-actions {
+    flex-wrap: wrap;
+  }
+  .lf-idle .conv-idle {
+    font-size: 14px;
+  }
+  .lf-feed,
+  .lf-foot {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  .lf-note,
+  .lf-alert {
+    margin-left: 18px;
+    margin-right: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lf-row {
+    animation: none;
+  }
+  .lf-feed {
+    scroll-behavior: auto;
+  }
+}

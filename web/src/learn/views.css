@@ -1,0 +1,1339 @@
+/* Học câu: the browse views (Lộ trình, Từ vựng, Hội thoại, Phát âm, Câu của tôi, Sổ tay,
+   Tiến độ, Người học). Loaded with the first of those views that is opened. */
+
+.lx-view-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 20px;
+  flex-wrap: wrap;
+}
+.lx-view-head h2 {
+  font-size: 21px;
+  font-weight: 700;
+}
+.lx-view-head p {
+  margin-top: 2px;
+  max-width: 82ch;
+}
+.lx-head-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.lx-chev {
+  flex: none;
+  color: var(--ink-3);
+  transition: transform 0.2s var(--ease-out);
+}
+[aria-expanded="true"] > .lx-chev {
+  transform: rotate(180deg);
+}
+
+/* ------------------------------------------------------------------ Lộ trình */
+.lx-path {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.lx-units {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.lx-unit {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-1);
+  overflow: hidden;
+}
+.lx-unit-head {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr) 190px 20px;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  padding: 0 18px 0 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+}
+.lx-unit-head:hover {
+  background: var(--paper-2);
+}
+.lx-unit-head:focus-visible {
+  outline-offset: -3px;
+  border-radius: var(--radius-l);
+}
+.lx-unit-head .lx-stub {
+  align-self: stretch;
+  padding: 14px 6px;
+}
+.lx-unit-head .lx-stub-n {
+  font-size: 26px;
+}
+.lx-unit.done .lx-stub {
+  background: var(--green-tint);
+}
+.lx-unit.locked .lx-stub {
+  background: var(--paper-2);
+}
+.lx-unit-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 12px 0;
+}
+.lx-unit-text strong {
+  font-size: 18px;
+  font-weight: 700;
+}
+.lx-unit-text small {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13.5px;
+  color: var(--ink-3);
+}
+.lx-unit.done .lx-unit-text small svg {
+  color: var(--green-ink);
+}
+.lx-unit-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.lx-unit-bar small {
+  font-size: 12.5px;
+  color: var(--ink-3);
+  text-align: right;
+}
+
+.lx-lessons {
+  list-style: none;
+  margin: 0;
+  padding: 6px 18px 12px;
+  border-top: 2px dashed var(--line);
+}
+.lx-lesson {
+  position: relative;
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) auto 116px;
+  align-items: center;
+  gap: 16px;
+  padding: 10px;
+  border-radius: 14px;
+}
+/* The path: a dashed line joining the lesson nodes (solid green once walked). */
+.lx-lesson::before {
+  content: "";
+  position: absolute;
+  left: 32px;
+  top: 0;
+  bottom: 0;
+  border-left: 2px dashed var(--line-strong);
+}
+.lx-lesson:first-child::before {
+  top: 50%;
+}
+.lx-lesson:last-child::before {
+  bottom: 50%;
+}
+.lx-lesson.done::before {
+  border-left-style: solid;
+  border-left-color: #a9dcbf;
+}
+.lx-lesson.current {
+  background: var(--cobalt-mist);
+}
+.lx-node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 2px solid var(--line-strong);
+  background: var(--paper);
+  color: var(--ink-3);
+}
+.lx-lesson.done .lx-node {
+  border-color: var(--green);
+  background: var(--green-tint);
+  color: var(--green-ink);
+}
+.lx-lesson.current .lx-node {
+  border-color: var(--cobalt);
+  background: var(--cobalt);
+  color: #fff;
+  box-shadow: 0 0 0 5px var(--cobalt-tint);
+}
+.lx-lesson.locked .lx-node {
+  border-color: var(--line);
+  background: var(--paper-2);
+  color: var(--ink-4);
+}
+.lx-lesson.test .lx-node {
+  border-style: dashed;
+}
+.lx-lesson-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.lx-lesson-title {
+  font-size: 17px;
+  font-weight: 600;
+}
+.lx-lesson.locked .lx-lesson-title {
+  color: var(--ink-2);
+}
+.lx-lesson-num {
+  margin-right: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+.lx-lesson-use {
+  font-size: 13.5px;
+  color: var(--ink-3);
+}
+.lx-lesson-meta {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+.lx-lesson-meta .chip {
+  min-height: 21px;
+  padding: 0 8px;
+  font-size: 11.5px;
+}
+.lx-lesson-score {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+}
+.lx-lesson-score small {
+  font-size: 12.5px;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.lx-lesson > .btn {
+  width: 100%;
+}
+
+/* ------------------------------------------------------------------ list + detail */
+.lx-split {
+  display: grid;
+  grid-template-columns: 276px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.lx-main {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.lx-side-list {
+  position: sticky;
+  top: 34px;
+  max-height: calc(100dvh - 76px);
+  overflow-y: auto;
+  padding: 10px;
+}
+.lx-side-list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.lx-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  color: var(--ink-3);
+}
+.lx-search:focus-within {
+  border-color: var(--cobalt);
+  box-shadow: 0 0 0 3px rgba(31, 91, 216, 0.16);
+}
+.lx-search input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+}
+.lx-search input:focus {
+  outline: none;
+}
+.lx-search input::placeholder {
+  color: var(--ink-3);
+}
+.lx-side-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  width: 100%;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink-2);
+  text-align: left;
+  transition: background 0.15s var(--ease-out);
+}
+.lx-side-item.with-icon {
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+}
+.lx-side-item:hover {
+  background: var(--paper-2);
+  color: var(--ink);
+}
+.lx-side-item[aria-current="true"] {
+  background: var(--cobalt-tint);
+  color: var(--cobalt-deep);
+}
+.lx-side-item-text strong {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.lx-side-item-text small,
+.lx-side-item > small {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.lx-side-item[aria-current="true"] .lx-bar {
+  background: #cbdaf9;
+}
+.lx-who-filter {
+  display: flex;
+  width: 100%;
+  margin-bottom: 8px;
+}
+.lx-who-filter button {
+  flex: 1 1 auto;
+  justify-content: center;
+  padding: 0 5px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.lx-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 30px 28px;
+  text-align: center;
+  color: var(--ink-2);
+}
+.lx-empty > svg {
+  color: var(--ink-4);
+}
+.lx-empty strong {
+  font-size: 17px;
+  color: var(--ink);
+}
+.lx-empty p {
+  max-width: 62ch;
+  font-size: 14.5px;
+}
+.lx-empty.small {
+  align-items: flex-start;
+  padding: 10px 0 2px;
+  text-align: left;
+}
+.lx-empty.small strong {
+  font-size: 15px;
+}
+
+/* ------------------------------------------------------------------ Từ vựng */
+.lx-words {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: var(--shadow-1);
+  overflow: hidden;
+}
+.lx-word + .lx-word {
+  border-top: 1px solid #edf1f6;
+}
+.lx-word-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 132px auto 132px;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 16px;
+}
+.lx-word-main {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  min-width: 0;
+}
+.lx-word-text {
+  font-size: 22px;
+  font-weight: 600;
+}
+.lx-word-text.cjk {
+  font-size: 25px;
+}
+.lx-word-main .lx-roman {
+  font-size: 15.5px;
+}
+.lx-word-meaning {
+  font-size: 15.5px;
+  color: var(--ink-2);
+}
+.lx-word-more {
+  justify-content: flex-end;
+  justify-self: end;
+  padding-inline: 8px;
+}
+.lx-word-more.none {
+  font-size: 12.5px;
+}
+.lx-examples {
+  list-style: none;
+  margin: 0;
+  padding: 2px 16px 10px 16px;
+  background: var(--paper-2);
+  border-top: 1px dashed var(--line-strong);
+}
+.lx-examples li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 9px 0;
+}
+.lx-examples li + li {
+  border-top: 1px solid #e6ecf3;
+}
+.lx-ex-text {
+  font-size: 18px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.lx-ex-text.cjk {
+  font-size: 21px;
+}
+.lx-examples .lx-roman {
+  font-size: 14.5px;
+}
+.lx-ex-meaning {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+/* ------------------------------------------------------------------ Hội thoại */
+.lx-script {
+  list-style: none;
+  margin: 0;
+  padding: 4px 0;
+}
+.lx-script li {
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 14px;
+  padding: 12px 18px;
+  transition: background 0.2s var(--ease-out);
+}
+.lx-script li + li {
+  border-top: 1px solid #edf1f6;
+}
+.lx-script li.reading {
+  background: var(--cobalt-mist);
+}
+.lx-script-who {
+  justify-self: start;
+  margin-top: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--cobalt-tint);
+  color: var(--cobalt-deep);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.lx-script li.patient .lx-script-who {
+  background: var(--hall);
+  color: var(--ink-2);
+}
+.lx-script-target {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.lx-script-target.cjk {
+  font-size: 23px;
+}
+.lx-script .lx-roman {
+  font-size: 14.5px;
+}
+.lx-script-meaning {
+  font-size: 14.5px;
+  color: var(--ink-2);
+}
+.lx-roleplay {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 20px;
+}
+.lx-roleplay h3 {
+  font-size: 17px;
+  font-weight: 700;
+}
+.lx-roleplay-controls {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 14px 20px;
+}
+.lx-roleplay-controls > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.lx-roleplay-controls .segmented small {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+.lx-roleplay-controls > .btn {
+  margin-left: auto;
+}
+.lx-best {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 20px;
+  margin: 4px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.lx-best dt {
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+.lx-best dd {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--ink-2);
+}
+
+/* ------------------------------------------------------------------ Phát âm */
+.lx-primer {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.lx-primer-intro {
+  font-size: 15.5px;
+  color: var(--ink-2);
+}
+.lx-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.lx-jump a {
+  padding: 6px 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink-2);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.15s var(--ease-out), color 0.15s var(--ease-out);
+}
+.lx-jump a:hover {
+  border-color: var(--cobalt);
+  color: var(--cobalt-deep);
+}
+.lx-sound-group {
+  padding: 16px 20px 8px;
+  scroll-margin-top: 56px;
+}
+.lx-sound-group h3 {
+  margin-bottom: 8px;
+  font-size: 17px;
+  font-weight: 700;
+}
+.lx-sound-group h3 small {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+.lx-sound-group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.lx-sound-group li {
+  display: grid;
+  grid-template-columns: 128px 176px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 0;
+  border-top: 1px solid #edf1f6;
+}
+.lx-sound-symbol {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.lx-sound-example {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.lx-sound-text {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.lx-sound-text.cjk {
+  font-size: 27px;
+}
+.lx-sound-example .lx-roman {
+  font-size: 14.5px;
+}
+.lx-sound-meaning {
+  font-size: 13.5px;
+  color: var(--ink-3);
+}
+.lx-sound-tip {
+  font-size: 14.5px;
+  color: var(--ink-2);
+}
+
+/* ------------------------------------------------------------------ Câu của tôi */
+.lx-my {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 390px;
+  gap: 20px;
+  align-items: start;
+}
+.lx-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.lx-mycard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 18px 10px;
+}
+.lx-mycard.other {
+  background: var(--paper-2);
+}
+.lx-mycard-texts {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.lx-mycard-texts p {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  font-size: 15.5px;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+.lx-mycard-texts p.main {
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.lx-mycard-texts p.main .cjk {
+  font-size: 24px;
+}
+.lx-lang-tag {
+  justify-self: start;
+  align-self: start;
+  margin-top: 3px;
+  padding: 0 5px;
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  color: var(--ink-3);
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 17px;
+}
+.lx-advisory {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--amber-tint);
+  color: var(--amber-ink);
+  font-size: 13.5px;
+}
+.lx-advisory svg {
+  flex: none;
+  margin-top: 2px;
+}
+.lx-mycard-foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  min-height: 42px;
+  padding-top: 6px;
+  border-top: 1px solid #edf1f6;
+}
+.lx-cand {
+  position: sticky;
+  top: 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: calc(100dvh - 76px);
+  overflow-y: auto;
+  padding: 16px 18px;
+}
+.lx-cand h3 {
+  font-size: 16px;
+  font-weight: 700;
+}
+.lx-cand-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.lx-cand-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid #edf1f6;
+}
+.lx-cand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.lx-cand-text p:not(.lx-advisory) {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 8px;
+  font-size: 14.5px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.lx-cand-text .lx-muted {
+  font-size: 12px;
+}
+
+/* ------------------------------------------------------------------ Sổ tay */
+.lx-phrases {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.lx-phrase {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: var(--shadow-1);
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 112px;
+}
+.lx-phrase-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.lx-phrase-meaning {
+  font-size: 14.5px;
+  color: var(--ink-2);
+}
+.lx-phrase-target {
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.lx-phrase-target.cjk {
+  font-size: 26px;
+  font-weight: 500;
+}
+.lx-phrase .lx-roman {
+  font-size: 15px;
+}
+.lx-phrase-who {
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.lx-phrase-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ------------------------------------------------------------------ Tiến độ */
+.lx-progress,
+.lx-people {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.lx-progress-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.lx-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 18px 20px;
+}
+.lx-block-wide {
+  grid-column: 1 / -1;
+}
+.lx-block h3 {
+  font-size: 17px;
+  font-weight: 700;
+}
+.lx-block-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.lx-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.lx-chart svg {
+  display: block;
+  max-width: 100%;
+}
+.lx-chart-read {
+  min-height: 21px;
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+.lx-grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.lx-goal {
+  stroke: var(--ink-2);
+  stroke-width: 1.5;
+}
+.lx-axis {
+  fill: var(--ink-3);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+.lx-axis.strong {
+  font-weight: 600;
+}
+.lx-axis.value {
+  fill: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+.lx-col {
+  fill: var(--cobalt);
+}
+.lx-col.on {
+  fill: var(--cobalt-deep);
+}
+.lx-goal-dot {
+  fill: var(--green);
+}
+.lx-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+.lx-chart-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.lx-table-view summary {
+  width: fit-content;
+  color: var(--cobalt);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.lx-table-view table {
+  width: 100%;
+  max-width: 560px;
+  margin-top: 8px;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+.lx-table-view th,
+.lx-table-view td {
+  padding: 5px 10px;
+  border-bottom: 1px solid #edf1f6;
+  text-align: right;
+}
+.lx-table-view th:first-child {
+  text-align: left;
+  font-weight: 500;
+}
+.lx-table-view thead th {
+  color: var(--ink-3);
+  font-weight: 600;
+}
+
+.lx-level-line {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  color: var(--ink-2);
+}
+.lx-level-line strong {
+  font-size: 27px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.lx-level-line small {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+.lx-ladder {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 4px;
+}
+.lx-ladder li {
+  display: grid;
+  place-items: center;
+  height: 26px;
+  border-radius: 6px;
+  background: var(--hall);
+  color: var(--ink-3);
+  font-size: 12px;
+  font-weight: 600;
+}
+.lx-ladder li.past {
+  background: var(--cobalt-tint);
+  color: var(--cobalt-deep);
+}
+.lx-ladder li.now {
+  background: var(--cobalt);
+  color: #fff;
+}
+.lx-counters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 16px;
+  margin: 4px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.lx-counters dt {
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+.lx-counters dd {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.lx-meters,
+.lx-mastery {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.lx-meters li,
+.lx-mastery li {
+  display: grid;
+  grid-template-columns: 52px minmax(70px, 1fr) minmax(96px, auto);
+  align-items: center;
+  gap: 2px 14px;
+}
+/* Skill rows: name, bar and value on one line; what the skill covers on the line under. */
+.lx-meters .lx-meter-label {
+  display: contents;
+}
+.lx-meters .lx-meter-label small {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+.lx-meters .lx-meter-value {
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 6px;
+  white-space: nowrap;
+}
+.lx-mastery li {
+  grid-template-columns: minmax(150px, 280px) minmax(80px, 1fr) 56px;
+}
+.lx-meter-label {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.lx-meter-label strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+.lx-meter-label small {
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+.lx-meter-value {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.lx-meter-value strong {
+  font-size: 16px;
+}
+.lx-meter-value small {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.lx-missed-words {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.lx-missed-words li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-top: 1px solid #edf1f6;
+}
+.lx-missed-words li > span:first-child {
+  font-size: 17px;
+  font-weight: 600;
+}
+.lx-ach-group h4 {
+  margin: 4px 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+.lx-ach {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 12px 20px;
+}
+.lx-ach li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.lx-ach-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--hall);
+  color: var(--ink-4);
+}
+.lx-ach .done .lx-ach-icon {
+  background: var(--green-tint);
+  color: var(--green-ink);
+}
+.lx-ach-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  flex: 1;
+}
+.lx-ach-text strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+.lx-ach .locked .lx-ach-text strong {
+  color: var(--ink-2);
+}
+.lx-ach-text small {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.lx-ach-text .lx-ach-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--green-ink);
+  font-weight: 600;
+}
+.lx-ach-progress {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+.lx-ach-progress small {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ------------------------------------------------------------------ Người học */
+.lx-person-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.lx-person {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+}
+.lx-person.active {
+  border-color: #9dbbf5;
+}
+.lx-person-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.lx-person-text strong {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 16.5px;
+  font-weight: 600;
+}
+.lx-person-text small {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.lx-person-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.lx-person .lx-confirm {
+  justify-content: flex-end;
+  max-width: 440px;
+}
+a.btn {
+  text-decoration: none;
+}
+.lx-person-form {
+  grid-template-columns: 44px minmax(180px, 1fr) auto auto;
+  align-items: end;
+}
+.lx-person-form .lx-avatar {
+  align-self: center;
+}
+.lx-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.lx-field .input {
+  width: 100%;
+}
+.lx-swatches {
+  display: inline-flex;
+  gap: 7px;
+  min-height: 42px;
+  align-items: center;
+}
+.lx-swatch {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  color: #fff;
+  box-shadow: 0 0 0 1px var(--line-strong);
+}
+.lx-swatch[aria-checked="true"] {
+  box-shadow: 0 0 0 2px var(--ink);
+}
+.lx-goal-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+.lx-goal-custom {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.lx-goal-custom .input {
+  width: 96px;
+}
+.lx-danger > .btn {
+  align-self: flex-start;
+}
+.lx-danger .lx-confirm {
+  font-size: 15px;
+}
+
+/* ------------------------------------------------------------------ smaller windows */
+@media (max-width: 1320px) {
+  .lx-my {
+    grid-template-columns: minmax(0, 1fr) 340px;
+  }
+  .lx-sound-group li {
+    grid-template-columns: 112px 150px minmax(0, 1fr) auto;
+    gap: 12px;
+  }
+  .lx-word-row {
+    grid-template-columns: minmax(0, 1fr) 124px auto 118px;
+    gap: 10px;
+  }
+}
+@media (max-width: 1180px) {
+  .lx-split {
+    grid-template-columns: 232px minmax(0, 1fr);
+    gap: 16px;
+  }
+  .lx-unit-head {
+    grid-template-columns: 76px minmax(0, 1fr) 130px 20px;
+    gap: 12px;
+  }
+  .lx-lesson {
+    grid-template-columns: 46px minmax(0, 1fr) auto 104px;
+    gap: 12px;
+  }
+  .lx-lesson-score small {
+    display: none;
+  }
+  .lx-phrase {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .lx-my {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 16px;
+  }
+  .lx-word-row {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+  .lx-word-row .lx-strength-word {
+    display: none;
+  }
+  .lx-word-more {
+    grid-column: 1 / -1;
+    justify-self: start;
+    min-height: 26px;
+    padding: 0;
+  }
+  .lx-script li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .lx-script-who {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+  .lx-sound-group li {
+    grid-template-columns: 96px minmax(0, 1fr) auto;
+  }
+  .lx-sound-tip {
+    grid-column: 1 / -1;
+  }
+  .lx-person {
+    grid-template-columns: 44px minmax(0, 1fr);
+  }
+  .lx-person-actions,
+  .lx-person .lx-confirm {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+    max-width: none;
+  }
+  .lx-person-form {
+    grid-template-columns: 44px minmax(0, 1fr);
+  }
+  .lx-person-form > .lx-field:nth-of-type(2),
+  .lx-person-form > span.lx-field {
+    grid-column: 2;
+  }
+}

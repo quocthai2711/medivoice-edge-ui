@@ -1,0 +1,91 @@
+id	lang	split	category	text
+U001	vi	train	chao_hoi	Chào bác, cháu là bác sĩ trực hôm nay.
+U002	vi	train	chao_hoi	Đêm qua bác ngủ có ngon không?
+U003	vi	train	tra_loi	Cũng tạm, nửa đêm tôi tỉnh dậy hai lần.
+U004	vi	train	hoi_tham	Sáng nay bác ăn được gì chưa?
+U005	vi	test	tra_loi	Tôi ăn được nửa bát cháo thôi.
+U006	vi	train	hoi_tham	Bác còn đau bụng không?
+U007	vi	train	tra_loi	Đỡ nhiều rồi, chỉ còn hơi tức chỗ này.
+U008	vi	train	hoi_tham	Bác chỉ cho cháu chỗ đau nhé.
+U009	vi	train	kham	Bác nằm thẳng, thả lỏng người ra.
+U010	vi	test	kham	Cháu ấn vào đây bác có đau không?
+U011	vi	train	tra_loi	Hơi đau một chút.
+U012	vi	train	kham	Bác hít vào thật sâu, rồi thở ra từ từ.
+U013	vi	train	kham	Phổi nghe trong rồi, bác yên tâm.
+U014	vi	train	chi_so	Sáng nay bác hết sốt rồi, ba mươi sáu độ bảy.
+U015	vi	test	chi_so	Huyết áp của bác là một trăm hai mươi trên tám mươi.
+U016	vi	train	chi_so	Đường huyết sáng nay hơi cao, bảy phẩy năm.
+U017	vi	train	hoi_tham	Bác đi tiểu có bình thường không?
+U018	vi	train	tra_loi	Bình thường, nhưng tôi hơi táo bón.
+U019	vi	train	dan_do	Bác uống nhiều nước hơn và ăn thêm rau nhé.
+U020	vi	test	thuoc	Hôm nay cháu đổi thuốc kháng sinh cho bác.
+U021	vi	train	thuoc	Bác uống paracetamol khi nào sốt hoặc đau đầu.
+U022	vi	train	thuoc	Thuốc này uống sau ăn, ngày hai lần.
+U023	vi	train	thuoc	Buổi tối bác uống một viên thuốc huyết áp.
+U024	vi	train	thuoc	Y tá sẽ tiêm insulin cho bác trước bữa trưa.
+U025	vi	test	thuoc	Bác có bị dị ứng thuốc gì không?
+U026	vi	train	tra_loi	Không, tôi chưa bị dị ứng bao giờ.
+U027	vi	train	thuoc	Bác đừng tự uống thêm thuốc ở ngoài nhé.
+U028	vi	train	xet_nghiem	Sáng mai bác nhịn ăn để lấy máu xét nghiệm.
+U029	vi	train	xet_nghiem	Kết quả siêu âm hôm qua bình thường.
+U030	vi	test	xet_nghiem	Chiều nay bác đi chụp phim phổi nhé.
+U031	vi	train	dan_do	Bác tập ngồi dậy và đi lại quanh phòng.
+U032	vi	train	dan_do	Khi đi nhớ có người đỡ để không bị ngã.
+U033	vi	train	dan_do	Nếu thấy khó thở thì bấm chuông gọi y tá ngay.
+U034	vi	train	hoi_tham	Bác có cần cháu gọi người nhà vào không?
+U035	vi	test	tra_loi	Có, nhờ bác sĩ gọi con gái tôi.
+U036	vi	train	ra_vien	Nếu ổn định, khoảng thứ sáu bác được ra viện.
+U037	vi	train	ra_vien	Về nhà bác nhớ tái khám sau một tuần.
+U038	vi	train	ngan	Dạ vâng.
+U039	vi	train	ngan	Cảm ơn bác sĩ nhiều.
+U040	vi	test	ngan	Không sao đâu bác.
+U041	vi	train	tra_loi	Tôi thấy hơi chóng mặt khi đứng dậy.
+U042	vi	train	dan_do	Bác đứng dậy từ từ, ngồi một lúc rồi hãy đi.
+U043	vi	train	tra_loi	Vết mổ hơi ngứa.
+U044	vi	train	kham	Để cháu xem vết mổ, khô và sạch rồi.
+U045	vi	test	dan_do	Hôm nay y tá sẽ thay băng cho bác.
+U046	vi	train	hoi_tham	Bác còn ho nhiều không?
+U047	vi	train	tra_loi	Còn ho ít, nhất là về đêm.
+U048	vi	train	thuoc	Cháu cho bác thêm siro ho uống buổi tối.
+U049	vi	train	hoi_tham	Bác có lo lắng gì không, cứ nói với cháu.
+U050	vi	test	tra_loi	Tôi chỉ lo không biết bao giờ được về.
+U051	vi	train	dan_do	Bác nghỉ ngơi nhé, chiều cháu quay lại thăm.
+U052	vi	train	hoi_tham	Bác đau ở mức mấy, từ một đến mười?
+U053	vi	train	tra_loi	Khoảng ba thôi.
+U054	vi	train	dan_do	Tối nay bác ăn nhẹ, tránh đồ cay và dầu mỡ.
+U055	vi	test	dan_do	Không uống rượu bia trong thời gian điều trị.
+U056	vi	train	thuoc	Thuốc giảm đau này có thể làm bác buồn ngủ.
+U057	vi	train	chi_so	Nhịp tim của bác tám mươi, bình thường.
+U058	vi	train	hoi_tham	Tay chân bác có bị tê không?
+U059	vi	train	tra_loi	Không tê, nhưng chân hơi phù.
+U060	vi	test	dan_do	Bác kê gối cho chân cao lên một chút.
+U061	en	train	chao_hoi	Good morning, how are you feeling today?
+U062	en	train	tra_loi	Much better, thank you.
+U063	en	train	tra_loi	I couldn't sleep well last night.
+U064	en	train	tra_loi	My stomach still hurts a little.
+U065	en	test	tra_loi	It hurts right here when I move.
+U066	en	train	hoi_tham	When can I go home?
+U067	en	train	hoi_tham	Can I eat normal food now?
+U068	en	train	hoi_tham	Can I take a shower today?
+U069	en	train	tra_loi	I feel a bit dizzy when I stand up.
+U070	en	test	tra_loi	I'm allergic to penicillin.
+U071	en	train	hoi_tham	What is this medicine for?
+U072	en	train	hoi_tham	Should I take it before or after meals?
+U073	en	train	tra_loi	I still have a little cough at night.
+U074	en	train	hoi_tham	Is the test result okay?
+U075	en	test	hoi_tham	Could you call my husband, please?
+U076	en	train	tra_loi	I need to go to the bathroom.
+U077	en	train	tra_loi	The pain is about three out of ten.
+U078	en	train	hoi_tham	Can I walk around the room?
+U079	en	train	ngan	Yes, please.
+U080	en	test	ngan	No, I'm fine.
+U081	en	train	tra_loi	The wound is a little itchy.
+U082	en	train	hoi_tham	Do I need to come back next week?
+U083	en	train	tra_loi	I take one blood pressure pill every morning.
+U084	en	train	hoi_tham	Can I drink coffee?
+U085	en	test	tra_loi	My leg feels a bit swollen.
+U086	en	train	tra_loi	I'm feeling a little cold.
+U087	en	train	hoi_tham	Could I have some more water?
+U088	en	train	ngan	Thank you, doctor.
+U089	en	train	hoi_tham	What time will the nurse come?
+U090	en	test	tra_loi	I'm worried about the surgery.

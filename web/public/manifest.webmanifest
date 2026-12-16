@@ -1,0 +1,18 @@
+{
+  "name": "MediVoice Edge",
+  "short_name": "MediVoice",
+  "description": "Phiên dịch y tế chạy offline trên thiết bị",
+  "lang": "vi",
+  "start_url": "/",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#edf2f8",
+  "theme_color": "#1f5bd8",
+  "icons": [
+    { "src": "/vivi.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Phụ đề toàn màn hình", "url": "/?view=stage" }
+  ]
+}

@@ -1,0 +1,17 @@
+import{t as e,v as t}from"./jsx-runtime-C0p-KUmg.js";import{a as n,o as r,s as i}from"./index-DBsh0dYI.js";var a=t(),o=e(),s=[[`peek`,.5,2400,``],[`wave`,.5,2200,`Chào!`],[`cheer`,.5,1800,`Bắt đầu nghe!`],[`listen`,.1,2200,``],[`nod`,.1,2400,``],[`think`,.36,1400,``],[`transcribe`,.36,2e3,``],[`translate`,.58,2400,``],[`done`,.58,1500,`Xong!`],[`speak`,.88,2800,``],[`listen`,.1,1800,``],[`translate`,.58,1800,``],[`confused`,.58,1900,`Nhớ đối chiếu số, liều`],[`speak`,.88,2200,``],[`alert`,.5,3200,`Cấp cứu · đau ngực`],[`celebrate`,.5,2200,`10 câu rồi!`],[`bow`,.5,2e3,`Cảm ơn đã dùng MediVoice`],[`sleep`,.3,3200,``],[`wake`,.3,1300,`A, có người!`]];function c(){let[e,t]=(0,a.useState)(0);(0,a.useEffect)(()=>{let n=window.setTimeout(()=>t(e=>(e+1)%s.length),s[e][2]+900);return()=>window.clearTimeout(n)},[e]);let[c,u,,d]=s[e];return(0,o.jsxs)(`div`,{className:`mvg`,children:[(0,o.jsxs)(`header`,{className:`mvg-head`,children:[(0,o.jsxs)(`div`,{children:[(0,o.jsx)(`h1`,{children:`Vivi · bộ chuyển động`}),(0,o.jsxs)(`p`,{children:[i.length,` tư thế. Vivi là trạng thái thật của app: chỉ “xong” khi có câu dịch xong, chỉ “đọc” khi loa đang phát.`]})]}),(0,o.jsx)(r,{pose:`wave`,size:120})]}),(0,o.jsxs)(`section`,{className:`mvg-demo`,"aria-label":`Chạy thử một lượt dịch`,children:[(0,o.jsxs)(`div`,{className:`mvg-demo-label`,children:[(0,o.jsx)(`strong`,{children:`Chạy thử`}),` · `,i.find(e=>e.id===c)?.label,(0,o.jsx)(`span`,{children:`trái: micro · phải: loa`})]}),(0,o.jsx)(`div`,{className:`mvg-lane`,children:(0,o.jsx)(n,{x:u,pose:c,say:d,urgent:c===`alert`,size:96})})]}),(0,o.jsx)(`ol`,{className:`mvg-grid`,children:i.map((e,t)=>(0,o.jsxs)(`li`,{className:`mvg-card`,children:[(0,o.jsx)(`span`,{className:`mvg-n`,children:String(t+1).padStart(2,`0`)}),(0,o.jsx)(r,{pose:e.id,size:112}),(0,o.jsx)(`strong`,{children:e.label}),(0,o.jsx)(`small`,{children:e.when}),(0,o.jsx)(`code`,{children:e.id})]},e.id))}),(0,o.jsx)(`style`,{children:l})]})}var l=`
+.mvg { min-height: 100%; padding: 28px clamp(16px, 4vw, 48px) 48px; background: var(--hall); overflow-y: auto; height: 100%; }
+.mvg-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 20px; }
+.mvg-head h1 { font-size: 30px; color: var(--ink); }
+.mvg-head p { color: var(--ink-3); max-width: 60ch; margin-top: 6px; }
+.mvg-demo { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-l); padding: 14px 20px 8px; margin-bottom: 24px; box-shadow: var(--shadow-1); }
+.mvg-demo-label { display: flex; gap: 10px; align-items: baseline; color: var(--ink-2); }
+.mvg-demo-label span { margin-left: auto; color: var(--ink-4); font-size: 13px; }
+.mvg-lane { display: flex; height: 140px; padding-top: 26px; }
+.mvg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; list-style: none; padding: 0; }
+.mvg-card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 22px 12px 14px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); text-align: center; }
+.mvg-card strong { color: var(--ink); font-size: 15.5px; margin-top: 6px; }
+.mvg-card small { color: var(--ink-3); font-size: 12.5px; line-height: 1.35; min-height: 2.7em; }
+.mvg-card code { font-size: 11px; color: var(--ink-4); }
+.mvg-card .mv * { animation-iteration-count: infinite !important; }
+.mvg-n { position: absolute; top: 8px; left: 10px; font-size: 12px; font-weight: 700; color: var(--ink-4); }
+`;export{c as MascotGallery};

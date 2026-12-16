@@ -1,0 +1,7 @@
+# Development / test tools (not needed to run the app)
+pytest==8.4.2
+httpx==0.28.1  # FastAPI TestClient (tests/test_web_server.py)
+# ASR fine-tuning / ONNX export only (scripts/finetune_gipformer.py; also needs torch CPU, scipy)
+kaldi-native-fbank==1.23.1
+onnx==1.23.2
+# Frontend build (web/): Node 24 + pnpm; `cd web && pnpm install && pnpm build` -> web/dist

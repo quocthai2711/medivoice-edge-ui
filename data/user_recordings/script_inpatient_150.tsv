@@ -1,0 +1,151 @@
+id	lang	split	category	scene	speaker_role	text
+S001	vi	train	canh_1	Cảnh 1: Nhập viện và nhận phòng	Y tá	Xin chào, tôi là y tá phụ trách phòng bệnh số ba hôm nay.
+S002	en	train	canh_1	Cảnh 1: Nhập viện và nhận phòng	Bệnh nhân	Good morning, thank you for helping me to my hospital room.
+S003	vi	train	canh_1	Cảnh 1: Nhập viện và nhận phòng	Y tá	Bạn vui lòng đeo vòng tay này trong suốt thời gian nằm viện.
+S004	en	train	canh_1	Cảnh 1: Nhập viện và nhận phòng	Bệnh nhân	Yes, I will keep this wristband on my wrist all the time.
+S005	vi	train	canh_1	Cảnh 1: Nhập viện và nhận phòng	Y tá	Giường bệnh của bạn là giường số hai nằm ngay cạnh cửa sổ.
+S006	en	train	canh_1	Cảnh 1: Nhập viện và nhận phòng	Bệnh nhân	The bed near the window is very bright and comfortable.
+S007	vi	train	canh_1	Cảnh 1: Nhập viện và nhận phòng	Y tá	Nếu bạn muốn nâng cao đầu giường, hãy bấm nút ở bên phải.
+S008	en	train	canh_1	Cảnh 1: Nhập viện và nhận phòng	Bệnh nhân	Thank you, raising my head helps me breathe much more easily.
+S009	vi	train	canh_1	Cảnh 1: Nhập viện và nhận phòng	Y tá	Phòng tắm nằm ngay bên trái cửa ra vào và có tay vịn an toàn.
+S010	en	train	canh_1	Cảnh 1: Nhập viện và nhận phòng	Bệnh nhân	Where is the call button if I need help at night?
+S011	vi	test	canh_1	Cảnh 1: Nhập viện và nhận phòng	Y tá	Nút chuông đặt ngay bên cạnh gối nằm trên giường của bạn.
+S012	en	test	canh_1	Cảnh 1: Nhập viện và nhận phòng	Bệnh nhân	I see the call button right next to my pillow now.
+S013	vi	train	canh_1	Cảnh 1: Nhập viện và nhận phòng	Y tá	Trên bàn cạnh giường đã có sẵn bình nước ấm và ly sạch.
+S014	en	train	canh_1	Cảnh 1: Nhập viện và nhận phòng	Bệnh nhân	Thank you very much, I would like to drink some warm water now.
+S015	vi	train	canh_1	Cảnh 1: Nhập viện và nhận phòng	Y tá	Bạn hãy thay quần áo bệnh viện rồi nằm nghỉ ngơi trên giường.
+S016	vi	train	canh_1	Cảnh 1: Nhập viện và nhận phòng	Y tá	Mười phút nữa tôi sẽ quay lại để đo huyết áp cho bạn.
+S017	vi	train	canh_2	Cảnh 2: Đo sinh hiệu buổi sáng	Y tá	Chào buổi sáng, đêm hôm qua bạn ngủ có ngon giấc không?
+S018	en	train	canh_2	Cảnh 2: Đo sinh hiệu buổi sáng	Bệnh nhân	I slept fairly well, but I woke up twice because of a cough.
+S019	vi	train	canh_2	Cảnh 2: Đo sinh hiệu buổi sáng	Y tá	Sáng hôm nay bạn cảm thấy cơ thể đã đỡ mệt hơn chưa?
+S020	en	train	canh_2	Cảnh 2: Đo sinh hiệu buổi sáng	Bệnh nhân	Yes, I feel much less tired this morning than yesterday.
+S021	vi	test	canh_2	Cảnh 2: Đo sinh hiệu buổi sáng	Y tá	Khi bị ho bạn có thấy đau họng hay tức ngực không?
+S022	en	train	canh_2	Cảnh 2: Đo sinh hiệu buổi sáng	Bệnh nhân	My throat feels a little dry, and I have no chest tightness.
+S023	vi	train	canh_2	Cảnh 2: Đo sinh hiệu buổi sáng	Y tá	Bây giờ tôi sẽ đo huyết áp và đo nhiệt độ cơ thể cho bạn.
+S024	en	train	canh_2	Cảnh 2: Đo sinh hiệu buổi sáng	Bệnh nhân	Should I place my left arm flat on the bed?
+S025	vi	train	canh_2	Cảnh 2: Đo sinh hiệu buổi sáng	Y tá	Đúng rồi, bạn hãy duỗi thẳng tay trái và thả lỏng hai vai.
+S026	en	test	canh_2	Cảnh 2: Đo sinh hiệu buổi sáng	Bệnh nhân	My blood pressure at home is usually one hundred and twenty over eighty.
+S027	vi	train	canh_2	Cảnh 2: Đo sinh hiệu buổi sáng	Y tá	Huyết áp sáng nay của bạn là một trăm hai mươi trên tám mươi.
+S028	vi	train	canh_2	Cảnh 2: Đo sinh hiệu buổi sáng	Y tá	Nhịp tim của bạn là tám mươi nhịp một phút, rất đều và tốt.
+S029	en	train	canh_2	Cảnh 2: Đo sinh hiệu buổi sáng	Bệnh nhân	I am glad to hear that my blood pressure and heart rate are good.
+S030	vi	train	canh_2	Cảnh 2: Đo sinh hiệu buổi sáng	Y tá	Nhiệt độ cơ thể của bạn sáng nay là ba mươi bảy độ.
+S031	vi	test	canh_2	Cảnh 2: Đo sinh hiệu buổi sáng	Y tá	Hôm nay bạn không còn bị sốt nữa nên bạn cứ yên tâm nhé.
+S032	en	train	canh_2	Cảnh 2: Đo sinh hiệu buổi sáng	Bệnh nhân	That is wonderful news, yesterday I felt very hot and tired.
+S033	vi	train	canh_2	Cảnh 2: Đo sinh hiệu buổi sáng	Y tá	Tôi đã ghi đầy đủ kết quả đo sáng nay vào bệnh án của bạn.
+S034	en	train	canh_2	Cảnh 2: Đo sinh hiệu buổi sáng	Bệnh nhân	Thank you for checking everything so carefully this morning.
+S035	vi	train	canh_3	Cảnh 3: Phát thuốc và kiểm tra dị ứng	Y tá	Trước khi phát thuốc buổi sáng, bạn cho tôi hỏi về tiền sử dị ứng nhé.
+S036	en	train	canh_3	Cảnh 3: Phát thuốc và kiểm tra dị ứng	Bệnh nhân	Yes, I had an allergic reaction to antibiotics in the past.
+S037	vi	train	canh_3	Cảnh 3: Phát thuốc và kiểm tra dị ứng	Y tá	Khi bị dị ứng thuốc lần đó, bạn có những triệu chứng gì?
+S038	en	train	canh_3	Cảnh 3: Phát thuốc và kiểm tra dị ứng	Bệnh nhân	I had an itchy red rash on both of my arms.
+S039	vi	train	canh_3	Cảnh 3: Phát thuốc và kiểm tra dị ứng	Y tá	Bác sĩ đã kiểm tra bệnh án và chọn loại thuốc kháng sinh an toàn cho bạn.
+S040	en	test	canh_3	Cảnh 3: Phát thuốc và kiểm tra dị ứng	Bệnh nhân	Thank you, I feel much safer knowing the doctor checked my record.
+S041	vi	train	canh_3	Cảnh 3: Phát thuốc và kiểm tra dị ứng	Y tá	Viên thuốc màu trắng này là thuốc huyết áp uống vào mỗi buổi sáng.
+S042	en	train	canh_3	Cảnh 3: Phát thuốc và kiểm tra dị ứng	Bệnh nhân	Can I take this blood pressure pill with warm water right now?
+S043	vi	test	canh_3	Cảnh 3: Phát thuốc và kiểm tra dị ứng	Y tá	Vâng, bạn hãy uống viên thuốc huyết áp này với nước ấm ngay bây giờ.
+S044	vi	train	canh_3	Cảnh 3: Phát thuốc và kiểm tra dị ứng	Y tá	Còn hai viên thuốc trong ly nhỏ là thuốc kháng sinh và thuốc dạ dày.
+S045	en	train	canh_3	Cảnh 3: Phát thuốc và kiểm tra dị ứng	Bệnh nhân	Should I take these two pills before or after breakfast?
+S046	vi	train	canh_3	Cảnh 3: Phát thuốc và kiểm tra dị ứng	Y tá	Bạn hãy uống hai viên thuốc này ngay sau bữa ăn sáng.
+S047	vi	train	canh_3	Cảnh 3: Phát thuốc và kiểm tra dị ứng	Y tá	Bạn không nên uống thuốc kháng sinh khi bụng đang đói.
+S048	en	train	canh_3	Cảnh 3: Phát thuốc và kiểm tra dị ứng	Bệnh nhân	I understand, I will not take antibiotics on an empty stomach.
+S049	vi	train	canh_3	Cảnh 3: Phát thuốc và kiểm tra dị ứng	Y tá	Viên thuốc hạ sốt này tôi để riêng trong túi nhỏ ở trên bàn.
+S050	vi	train	canh_3	Cảnh 3: Phát thuốc và kiểm tra dị ứng	Y tá	Bây giờ bạn không bị sốt nên bạn chưa cần uống thuốc hạ sốt.
+S051	en	train	canh_3	Cảnh 3: Phát thuốc và kiểm tra dị ứng	Bệnh nhân	If my fever returns later, how often can I take the fever pill?
+S052	vi	test	canh_3	Cảnh 3: Phát thuốc và kiểm tra dị ứng	Y tá	Mỗi lần uống thuốc hạ sốt cần cách nhau ít nhất sáu giờ.
+S053	vi	train	canh_4	Cảnh 4: Bữa ăn và chế độ dinh dưỡng	Y tá	Nhân viên nhà bếp vừa mang cháo ấm lên cho bữa sáng của bạn.
+S054	en	train	canh_4	Cảnh 4: Bữa ăn và chế độ dinh dưỡng	Bệnh nhân	The warm porridge tastes good and is very easy to swallow.
+S055	vi	train	canh_4	Cảnh 4: Bữa ăn và chế độ dinh dưỡng	Y tá	Nhà bếp chuẩn bị phần ăn ít muối để tốt cho huyết áp của bạn.
+S056	en	test	canh_4	Cảnh 4: Bữa ăn và chế độ dinh dưỡng	Bệnh nhân	So I should not add extra salt or soy sauce to my meal?
+S057	vi	train	canh_4	Cảnh 4: Bữa ăn và chế độ dinh dưỡng	Y tá	Đúng vậy, ăn ít muối sẽ giúp kiểm soát huyết áp ổn định hơn.
+S058	en	train	canh_4	Cảnh 4: Bữa ăn và chế độ dinh dưỡng	Bệnh nhân	How much warm water should I drink every day?
+S059	vi	train	canh_4	Cảnh 4: Bữa ăn và chế độ dinh dưỡng	Y tá	Mỗi ngày bạn nên uống nhiều nước ấm chia làm nhiều lần nhỏ.
+S060	vi	train	canh_4	Cảnh 4: Bữa ăn và chế độ dinh dưỡng	Y tá	Uống đủ nước ấm sẽ giúp cổ họng đỡ khô và giảm ho nhanh hơn.
+S061	en	train	canh_4	Cảnh 4: Bữa ăn và chế độ dinh dưỡng	Bệnh nhân	Can I drink a cup of hot coffee after breakfast?
+S062	vi	test	canh_4	Cảnh 4: Bữa ăn và chế độ dinh dưỡng	Y tá	Trong thời gian điều trị, bạn không nên uống cà phê để tránh tim đập nhanh.
+S063	en	train	canh_4	Cảnh 4: Bữa ăn và chế độ dinh dưỡng	Bệnh nhân	Can I eat fresh fruit in the afternoon?
+S064	vi	train	canh_4	Cảnh 4: Bữa ăn và chế độ dinh dưỡng	Y tá	Bạn có thể ăn táo hoặc chuối chín nhưng nên hạn chế đồ ăn quá ngọt.
+S065	vi	train	canh_4	Cảnh 4: Bữa ăn và chế độ dinh dưỡng	Y tá	Xét nghiệm máu hôm nay không cần nhịn ăn, nên bạn cứ ăn sáng bình thường.
+S066	en	train	canh_4	Cảnh 4: Bữa ăn và chế độ dinh dưỡng	Bệnh nhân	Can I drink a little plain water if my mouth feels dry?
+S067	vi	train	canh_4	Cảnh 4: Bữa ăn và chế độ dinh dưỡng	Y tá	Bạn có thể uống một chút nước lọc trắng khi thấy khát nước.
+S068	en	train	canh_4	Cảnh 4: Bữa ăn và chế độ dinh dưỡng	Bệnh nhân	Thank you, I am glad I do not need to fast before the blood test.
+S069	vi	train	canh_5	Cảnh 5: Bác sĩ đi buồng khám sáng	Bác sĩ	Xin chào, tôi là bác sĩ điều trị đến khám cho bạn vào sáng nay.
+S070	en	test	canh_5	Cảnh 5: Bác sĩ đi buồng khám sáng	Bệnh nhân	Good morning doctor, I feel much stronger this morning.
+S071	vi	train	canh_5	Cảnh 5: Bác sĩ đi buồng khám sáng	Y tá	Thưa bác sĩ, sáng nay bệnh nhân không còn sốt và huyết áp ổn định.
+S072	vi	test	canh_5	Cảnh 5: Bác sĩ đi buồng khám sáng	Bác sĩ	Tốt lắm, bây giờ bạn hãy ngồi thẳng lưng để tôi nghe phổi.
+S073	vi	train	canh_5	Cảnh 5: Bác sĩ đi buồng khám sáng	Bác sĩ	Bạn hãy hít vào thật sâu bằng mũi rồi thở ra chậm bằng miệng.
+S074	en	train	canh_5	Cảnh 5: Bác sĩ đi buồng khám sáng	Bệnh nhân	Do my lungs sound better today than yesterday?
+S075	vi	train	canh_5	Cảnh 5: Bác sĩ đi buồng khám sáng	Bác sĩ	Hai bên phổi của bạn hôm nay nghe rõ và tốt hơn hôm qua nhiều.
+S076	vi	train	canh_5	Cảnh 5: Bác sĩ đi buồng khám sáng	Bác sĩ	Bây giờ bạn hãy nằm xuống giường và thả lỏng vùng bụng nhé.
+S077	vi	train	canh_5	Cảnh 5: Bác sĩ đi buồng khám sáng	Bác sĩ	Khi tôi ấn nhẹ vào vùng bụng này bạn có thấy đau không?
+S078	en	train	canh_5	Cảnh 5: Bác sĩ đi buồng khám sáng	Bệnh nhân	My stomach feels soft and does not hurt at all, thank you.
+S079	en	train	canh_5	Cảnh 5: Bác sĩ đi buồng khám sáng	Bác sĩ hội chẩn	Good morning doctor, how is our patient responding to treatment today?
+S080	vi	train	canh_5	Cảnh 5: Bác sĩ đi buồng khám sáng	Bác sĩ	Bệnh nhân đã hết sốt, ăn uống tốt hơn và phổi hồi phục nhanh.
+S081	en	train	canh_5	Cảnh 5: Bác sĩ đi buồng khám sáng	Bác sĩ hội chẩn	Since the patient eats and drinks well, we can stop intravenous fluids today.
+S082	vi	test	canh_5	Cảnh 5: Bác sĩ đi buồng khám sáng	Bác sĩ	Tôi đồng ý, từ chiều nay chúng ta chuyển hoàn toàn sang thuốc uống.
+S083	vi	train	canh_5	Cảnh 5: Bác sĩ đi buồng khám sáng	Y tá	Lát nữa tôi sẽ tháo kim truyền ở cánh tay để bạn cử động thoải mái hơn.
+S084	en	train	canh_5	Cảnh 5: Bác sĩ đi buồng khám sáng	Bệnh nhân	Thank you very much, my arm will feel much better after removing the needle.
+S085	vi	train	canh_5	Cảnh 5: Bác sĩ đi buồng khám sáng	Bác sĩ	Hôm nay chúng tôi sẽ xét nghiệm máu và chụp X quang phổi kiểm tra lại.
+S086	vi	train	canh_5	Cảnh 5: Bác sĩ đi buồng khám sáng	Bác sĩ	Nếu kết quả chiều nay đều tốt thì sáng ngày mai bạn có thể xuất viện.
+S087	vi	train	canh_6	Cảnh 6: Lấy máu và chụp X quang phổi	Y tá	Xin chào, bây giờ tôi đến lấy mẫu máu xét nghiệm theo y lệnh của bác sĩ.
+S088	en	test	canh_6	Cảnh 6: Lấy máu và chụp X quang phổi	Bệnh nhân	Yes, please take the blood sample from my right arm.
+S089	vi	train	canh_6	Cảnh 6: Lấy máu và chụp X quang phổi	Y tá	Bạn vui lòng duỗi thẳng cánh tay phải để tôi sát trùng vùng da.
+S090	vi	test	canh_6	Cảnh 6: Lấy máu và chụp X quang phổi	Y tá	Tôi bắt đầu lấy máu ngay bây giờ, bạn chỉ thấy hơi nhói nhẹ một chút.
+S091	en	train	canh_6	Cảnh 6: Lấy máu và chụp X quang phổi	Bệnh nhân	That was very quick and gentle, it did not hurt at all.
+S092	vi	train	canh_6	Cảnh 6: Lấy máu và chụp X quang phổi	Y tá	Tôi đã lấy xong hai ống máu, bây giờ bạn hãy mở bàn tay ra nhé.
+S093	vi	train	canh_6	Cảnh 6: Lấy máu và chụp X quang phổi	Y tá	Bạn vui lòng giữ chặt miếng bông khô trên tay trong năm phút.
+S094	vi	train	canh_6	Cảnh 6: Lấy máu và chụp X quang phổi	Y tá	Bạn nhớ ấn thẳng tay và không chà xát chỗ lấy máu để tránh bầm tím.
+S095	en	train	canh_6	Cảnh 6: Lấy máu và chụp X quang phổi	Bệnh nhân	I will press the cotton pad firmly for five minutes without rubbing.
+S096	en	train	canh_6	Cảnh 6: Lấy máu và chụp X quang phổi	Bệnh nhân	What time will I go down for the chest X ray today?
+S097	vi	train	canh_6	Cảnh 6: Lấy máu và chụp X quang phổi	Y tá	Mười phút nữa nhân viên hỗ trợ sẽ đưa xe lăn đón bạn xuống tầng hai.
+S098	en	train	canh_6	Cảnh 6: Lấy máu và chụp X quang phổi	Bệnh nhân	I can walk slowly now, do I still need to use a wheelchair?
+S099	vi	train	canh_6	Cảnh 6: Lấy máu và chụp X quang phổi	Y tá	Ngồi xe lăn là quy định an toàn của bệnh viện để bạn không bị mệt.
+S100	vi	test	canh_6	Cảnh 6: Lấy máu và chụp X quang phổi	Y tá	Trước khi chụp X quang ngực, bạn nhớ tháo đồ trang sức bằng kim loại ra nhé.
+S101	en	train	canh_6	Cảnh 6: Lấy máu và chụp X quang phổi	Bệnh nhân	I am not wearing any metal jewelry, only this cotton hospital shirt.
+S102	vi	train	canh_6	Cảnh 6: Lấy máu và chụp X quang phổi	Y tá	Vậy rất tốt, việc chụp X quang chỉ mất khoảng mười lăm phút thôi.
+S103	vi	train	canh_7	Cảnh 7: Tập ngồi dậy và đi bộ hành lang	Y tá	Chiều nay sức khỏe của bạn đã tốt hơn, tôi hướng dẫn bạn tập đi bộ nhé.
+S104	en	test	canh_7	Cảnh 7: Tập ngồi dậy và đi bộ hành lang	Bệnh nhân	Yes please, lying in bed all day makes my back feel tired.
+S105	vi	train	canh_7	Cảnh 7: Tập ngồi dậy và đi bộ hành lang	Y tá	Đầu tiên bạn hãy ngồi dậy thật chậm và đặt hai chân xuống cạnh giường.
+S106	vi	train	canh_7	Cảnh 7: Tập ngồi dậy và đi bộ hành lang	Y tá	Bạn đừng đứng dậy ngay mà hãy ngồi yên ở mép giường trong hai phút.
+S107	en	train	canh_7	Cảnh 7: Tập ngồi dậy và đi bộ hành lang	Bệnh nhân	Why should I sit for two minutes before standing up?
+S108	vi	train	canh_7	Cảnh 7: Tập ngồi dậy và đi bộ hành lang	Y tá	Ngồi nghỉ hai phút giúp tuần hoàn máu ổn định và tránh bị chóng mặt.
+S109	vi	test	canh_7	Cảnh 7: Tập ngồi dậy và đi bộ hành lang	Y tá	Ngay lúc này khi đang ngồi, bạn có cảm thấy hoa mắt hay chóng mặt không?
+S110	en	train	canh_7	Cảnh 7: Tập ngồi dậy và đi bộ hành lang	Bệnh nhân	I feel completely fine and I do not feel dizzy at all.
+S111	vi	train	canh_7	Cảnh 7: Tập ngồi dậy và đi bộ hành lang	Y tá	Bây giờ bạn hãy nắm tay vịn giường rồi đứng lên từ từ cùng với tôi.
+S112	vi	train	canh_7	Cảnh 7: Tập ngồi dậy và đi bộ hành lang	Y tá	Chúng ta sẽ đi bộ thật chậm dọc theo hành lang rồi quay về phòng.
+S113	en	train	canh_7	Cảnh 7: Tập ngồi dậy và đi bộ hành lang	Bệnh nhân	Walking slowly in the hallway feels great, my legs feel stronger now.
+S114	vi	train	canh_7	Cảnh 7: Tập ngồi dậy và đi bộ hành lang	Y tá	Khi đi bộ bạn nhớ hít thở đều và bước những bước ngắn vừa sức.
+S115	vi	train	canh_7	Cảnh 7: Tập ngồi dậy và đi bộ hành lang	Y tá	Nếu bạn cảm thấy mỏi chân thì hãy nói ngay để chúng ta ngồi nghỉ.
+S116	en	train	canh_7	Cảnh 7: Tập ngồi dậy và đi bộ hành lang	Bệnh nhân	My breathing is still comfortable, let us walk back to my bed now.
+S117	vi	train	canh_7	Cảnh 7: Tập ngồi dậy và đi bộ hành lang	Y tá	Buổi tập đi đầu tiên của bạn rất tốt, tối nay bạn sẽ ngủ ngon hơn.
+S118	en	train	canh_7	Cảnh 7: Tập ngồi dậy và đi bộ hành lang	Bệnh nhân	Thank you for walking next to me and helping me stay safe.
+S119	en	test	canh_8	Cảnh 8: Người nhà vào thăm buổi chiều	Người nhà	Excuse me nurse, can visitors come into room number three now?
+S120	vi	test	canh_8	Cảnh 8: Người nhà vào thăm buổi chiều	Y tá	Xin chào, giờ thăm bệnh buổi chiều là từ ba giờ đến tám giờ tối.
+S121	vi	train	canh_8	Cảnh 8: Người nhà vào thăm buổi chiều	Y tá	Bạn vui lòng rửa tay sát trùng trước khi bước vào phòng bệnh nhé.
+S122	en	train	canh_8	Cảnh 8: Người nhà vào thăm buổi chiều	Người nhà	Yes, I already washed my hands and brought clean clothes from home.
+S123	en	train	canh_8	Cảnh 8: Người nhà vào thăm buổi chiều	Bệnh nhân	I am very happy to see you today, how is everyone in our family?
+S124	en	train	canh_8	Cảnh 8: Người nhà vào thăm buổi chiều	Người nhà	Everyone at home is healthy, and you look much better this afternoon.
+S125	en	train	canh_8	Cảnh 8: Người nhà vào thăm buổi chiều	Người nhà	Nurse, are the blood test and chest X ray results ready this afternoon?
+S126	vi	train	canh_8	Cảnh 8: Người nhà vào thăm buổi chiều	Y tá	Bác sĩ vừa xem kết quả xong, xét nghiệm máu và phim chụp phổi đều tốt.
+S127	en	train	canh_8	Cảnh 8: Người nhà vào thăm buổi chiều	Người nhà	Our family is very happy to hear that, when can the patient go home?
+S128	vi	train	canh_8	Cảnh 8: Người nhà vào thăm buổi chiều	Y tá	Bác sĩ dự kiến cho bệnh nhân xuất viện vào khoảng chín giờ sáng ngày mai.
+S129	en	test	canh_8	Cảnh 8: Người nhà vào thăm buổi chiều	Người nhà	I brought warm chicken soup from home, can the patient eat it now?
+S130	vi	train	canh_8	Cảnh 8: Người nhà vào thăm buổi chiều	Y tá	Súp gà ấm nấu ít muối và ít dầu mỡ rất tốt cho sức khỏe của bệnh nhân.
+S131	vi	train	canh_8	Cảnh 8: Người nhà vào thăm buổi chiều	Y tá	Gia đình nhớ nhắc bệnh nhân uống thuốc buổi tối ngay sau bữa ăn tối nhé.
+S132	en	train	canh_8	Cảnh 8: Người nhà vào thăm buổi chiều	Người nhà	Yes, I will stay here until eight tonight to help with dinner and pills.
+S133	vi	test	canh_8	Cảnh 8: Người nhà vào thăm buổi chiều	Y tá	Nếu gia đình cần thêm chăn ấm hoặc nước nóng, hãy báo cho quầy y tá.
+S134	en	train	canh_8	Cảnh 8: Người nhà vào thăm buổi chiều	Người nhà	Thank you very much for taking good care of our family member.
+S135	vi	train	canh_9	Cảnh 9: Dặn dò ra viện và hẹn tái khám	Bác sĩ	Chào buổi sáng, hôm nay sức khỏe của bạn đã ổn định và đủ điều kiện xuất viện.
+S136	en	train	canh_9	Cảnh 9: Dặn dò ra viện và hẹn tái khám	Bệnh nhân	Good morning doctor, I slept very well all night without coughing.
+S137	vi	train	canh_9	Cảnh 9: Dặn dò ra viện và hẹn tái khám	Bác sĩ	Tôi gửi bạn giấy ra viện và đơn thuốc uống trong năm ngày tiếp theo ở nhà.
+S138	vi	train	canh_9	Cảnh 9: Dặn dò ra viện và hẹn tái khám	Y tá	Tôi đã phân loại sẵn túi thuốc buổi sáng và buổi tối có dán nhãn rõ ràng.
+S139	en	train	canh_9	Cảnh 9: Dặn dò ra viện và hẹn tái khám	Người nhà	Thank you nurse, the clear labels on each bag will help us a lot at home.
+S140	vi	train	canh_9	Cảnh 9: Dặn dò ra viện và hẹn tái khám	Bác sĩ	Khi về nhà bạn nhớ uống đủ năm ngày thuốc kháng sinh theo đúng hướng dẫn.
+S141	vi	train	canh_9	Cảnh 9: Dặn dò ra viện và hẹn tái khám	Bác sĩ	Bạn không được tự ý ngừng uống thuốc sớm ngay cả khi đã thấy khỏe hẳn.
+S142	en	train	canh_9	Cảnh 9: Dặn dò ra viện và hẹn tái khám	Bệnh nhân	I understand doctor, I will take all the medication on time for five days.
+S143	vi	test	canh_9	Cảnh 9: Dặn dò ra viện và hẹn tái khám	Bác sĩ	Ở nhà bạn tiếp tục ăn nhạt, uống nhiều nước ấm và nghỉ ngơi đầy đủ.
+S144	vi	train	canh_9	Cảnh 9: Dặn dò ra viện và hẹn tái khám	Bác sĩ	Nếu ở nhà bạn bị sốt cao trở lại thì hãy đến bệnh viện khám ngay.
+S145	en	test	canh_9	Cảnh 9: Dặn dò ra viện và hẹn tái khám	Người nhà	When should we come back to the hospital for the follow up checkup?
+S146	vi	train	canh_9	Cảnh 9: Dặn dò ra viện và hẹn tái khám	Bác sĩ	Một tuần nữa bạn quay lại phòng khám nội khoa ở tầng một vào buổi sáng.
+S147	vi	train	canh_9	Cảnh 9: Dặn dò ra viện và hẹn tái khám	Y tá	Vào buổi sáng ngày tái khám, bạn nhớ nhịn ăn sáng để xét nghiệm lại máu nhé.
+S148	vi	train	canh_9	Cảnh 9: Dặn dò ra viện và hẹn tái khám	Y tá	Gia đình vui lòng mang giấy tờ xuống quầy số bốn ở tầng một để thanh toán.
+S149	en	train	canh_9	Cảnh 9: Dặn dò ra viện và hẹn tái khám	Bệnh nhân	Thank you doctor and nurse for your kind care during my hospital stay.
+S150	vi	train	canh_9	Cảnh 9: Dặn dò ra viện và hẹn tái khám	Bác sĩ	Chúc bạn về nhà mau bình phục sức khỏe và hẹn gặp lại vào tuần tới.

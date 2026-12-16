@@ -1,0 +1,6 @@
+{"file": "synth_01.jpg", "systolic": 101, "diastolic": 76, "pulse": 54, "source": "synthetic (src/health/synth_lcd.py, seed 99, index 2)"}
+{"file": "synth_02.jpg", "systolic": 163, "diastolic": 115, "pulse": 64, "source": "synthetic (src/health/synth_lcd.py, seed 99, index 3)"}
+{"file": "synth_03.jpg", "systolic": 195, "diastolic": 104, "pulse": 77, "source": "synthetic (src/health/synth_lcd.py, seed 99, index 5)"}
+{"file": "synth_04.jpg", "systolic": 123, "diastolic": 87, "pulse": 52, "source": "synthetic (src/health/synth_lcd.py, seed 99, index 6)"}
+{"file": "synth_05.jpg", "systolic": 135, "diastolic": 71, "pulse": 52, "source": "synthetic (src/health/synth_lcd.py, seed 99, index 7)"}
+{"file": "synth_06.jpg", "systolic": 176, "diastolic": 109, "pulse": 88, "source": "synthetic (src/health/synth_lcd.py, seed 99, index 11)"}

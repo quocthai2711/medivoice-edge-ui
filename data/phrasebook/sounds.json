@@ -1,0 +1,1854 @@
+{
+ "version": 1,
+ "notes": "Pronunciation primer for the learning module, written by the MediVoice Edge team as a machine-assisted draft: the descriptions are simplified for beginners and every item needs review by a native speaker and, ideally, a language teacher. Vietnamese is described for foreign patients (northern standard, with southern differences noted); English, Mandarin and Korean are described for Vietnamese speakers, so many tips compare a sound with Vietnamese spelling. \"example\" is a real word or very short phrase for the offline voice to read; \"roman\" is Hanyu Pinyin with citation tones (tone changes are explained in the tips, not written) or Revised Romanization, and is empty for Vietnamese and English. Items that most need a native check are in \"native_review\".",
+ "languages": {
+  "vi": {
+   "intro_vi": "Tiếng Việt có sáu thanh điệu: mỗi âm tiết mang một thanh và đổi thanh là đổi nghĩa. Phần này theo giọng Bắc, có ghi chỗ giọng Nam đọc khác.",
+   "intro_en": "Vietnamese has six tones: every syllable carries one, and changing the tone changes the word. This primer follows northern pronunciation and notes where southern speech differs.",
+   "groups": [
+    {
+     "id": "vi-tones",
+     "vi": "Sáu thanh điệu",
+     "en": "The six tones",
+     "items": [
+      {
+       "id": "vi-tones-ngang",
+       "symbol": "a (ngang)",
+       "example": "la",
+       "roman": "",
+       "meaning_vi": "la, kêu to",
+       "meaning_en": "to shout",
+       "tip_vi": "Thanh ngang, không dấu: giọng cao vừa và giữ phẳng từ đầu đến cuối.",
+       "tip_en": "Level tone, no mark: keep a steady, fairly high pitch, like holding a note."
+      },
+      {
+       "id": "vi-tones-sac",
+       "symbol": "á (sắc)",
+       "example": "lá",
+       "roman": "",
+       "meaning_vi": "lá cây",
+       "meaning_en": "leaf",
+       "tip_vi": "Thanh sắc: giọng đi lên cao, như khi hỏi lại «hả?».",
+       "tip_en": "Rising tone: start in the middle and go up, like asking \"what?\"."
+      },
+      {
+       "id": "vi-tones-huyen",
+       "symbol": "à (huyền)",
+       "example": "là",
+       "roman": "",
+       "meaning_vi": "là",
+       "meaning_en": "to be",
+       "tip_vi": "Thanh huyền: giọng thấp, đi xuống nhẹ và hơi kéo dài.",
+       "tip_en": "Falling tone: start low and let the pitch sink gently."
+      },
+      {
+       "id": "vi-tones-hoi",
+       "symbol": "ả (hỏi)",
+       "example": "mệt lả",
+       "roman": "",
+       "meaning_vi": "mệt rũ người",
+       "meaning_en": "worn out",
+       "tip_vi": "Thanh hỏi ở chữ «lả»: giọng xuống thấp rồi vòng lên lại.",
+       "tip_en": "Dipping tone, on the word lả: drop low, then curve back up."
+      },
+      {
+       "id": "vi-tones-nga",
+       "symbol": "ã (ngã)",
+       "example": "nước lã",
+       "roman": "",
+       "meaning_vi": "nước chưa đun sôi",
+       "meaning_en": "plain unboiled water",
+       "tip_vi": "Thanh ngã ở chữ «lã»: giọng lên cao nhưng bị ngắt nhẹ ở giữa; giọng Nam đọc như thanh hỏi.",
+       "tip_en": "Broken tone, on the word lã: the voice rises with a small catch in the middle; southern speakers say it like the dipping tone."
+      },
+      {
+       "id": "vi-tones-nang",
+       "symbol": "ạ (nặng)",
+       "example": "lạ",
+       "roman": "",
+       "meaning_vi": "lạ, không quen",
+       "meaning_en": "strange",
+       "tip_vi": "Thanh nặng: giọng thấp, ngắn, nén lại rồi tắt ngay.",
+       "tip_en": "Heavy tone: low, short and cut off at once, as if the sound is swallowed."
+      }
+     ]
+    },
+    {
+     "id": "vi-d",
+     "vi": "Chữ đ, d, gi và r",
+     "en": "The letters đ, d, gi and r",
+     "items": [
+      {
+       "id": "vi-d-dd",
+       "symbol": "đ",
+       "example": "đau",
+       "roman": "",
+       "meaning_vi": "đau",
+       "meaning_en": "to hurt",
+       "tip_vi": "Chữ đ có gạch đọc gần như d tiếng Anh, đầu lưỡi chạm lợi trên.",
+       "tip_en": "The crossed đ is close to an English d, with the tongue tip on the gum ridge."
+      },
+      {
+       "id": "vi-d-d",
+       "symbol": "d",
+       "example": "da",
+       "roman": "",
+       "meaning_vi": "da",
+       "meaning_en": "skin",
+       "tip_vi": "Chữ d không gạch: giọng Bắc đọc như «z», giọng Nam đọc như «y».",
+       "tip_en": "Plain d is not an English d: say z in the north and y in the south."
+      },
+      {
+       "id": "vi-d-gi",
+       "symbol": "gi",
+       "example": "giờ",
+       "roman": "",
+       "meaning_vi": "giờ",
+       "meaning_en": "hour",
+       "tip_vi": "gi đọc giống chữ d: «z» ở miền Bắc, «y» ở miền Nam.",
+       "tip_en": "gi sounds the same as plain d: z in the north, y in the south."
+      },
+      {
+       "id": "vi-d-r",
+       "symbol": "r",
+       "example": "răng",
+       "roman": "",
+       "meaning_vi": "răng",
+       "meaning_en": "tooth",
+       "tip_vi": "r: giọng Bắc đọc như «z», giọng Nam uốn lưỡi thành r.",
+       "tip_en": "r is said like z in the north and as a real r in the south."
+      }
+     ]
+    },
+    {
+     "id": "vi-consonants",
+     "vi": "Phụ âm đầu dễ nhầm",
+     "en": "Tricky first consonants",
+     "items": [
+      {
+       "id": "vi-consonants-ng",
+       "symbol": "ng",
+       "example": "ngủ",
+       "roman": "",
+       "meaning_vi": "ngủ",
+       "meaning_en": "to sleep",
+       "tip_vi": "ng đứng đầu âm tiết là một âm duy nhất, phát ra ở cuống lưỡi, không tách thành n và g.",
+       "tip_en": "ng at the start of a word is the ng of \"singing\": say \"singing\" and keep only the last ng."
+      },
+      {
+       "id": "vi-consonants-nh",
+       "symbol": "nh",
+       "example": "nhỏ",
+       "roman": "",
+       "meaning_vi": "nhỏ",
+       "meaning_en": "small",
+       "tip_vi": "nh: mặt lưỡi áp lên vòm miệng, gần như «ny».",
+       "tip_en": "nh is like the ny of \"canyon\", made with the flat of the tongue."
+      },
+      {
+       "id": "vi-consonants-kh",
+       "symbol": "kh",
+       "example": "khó",
+       "roman": "",
+       "meaning_vi": "khó",
+       "meaning_en": "difficult",
+       "tip_vi": "kh là âm xát ở cuống họng, hơi thoát ra liên tục chứ không bật như k.",
+       "tip_en": "kh is a rough h made at the back of the mouth, like the ch of \"Bach\"."
+      },
+      {
+       "id": "vi-consonants-th",
+       "symbol": "th",
+       "example": "thuốc",
+       "roman": "",
+       "meaning_vi": "thuốc",
+       "meaning_en": "medicine",
+       "tip_vi": "th là «t» bật hơi mạnh, không phải âm th của tiếng Anh.",
+       "tip_en": "th is a t with a strong puff of air, never the English th."
+      },
+      {
+       "id": "vi-consonants-t",
+       "symbol": "t",
+       "example": "tai",
+       "roman": "",
+       "meaning_vi": "tai",
+       "meaning_en": "ear",
+       "tip_vi": "t không bật hơi: đặt tay trước miệng sẽ không thấy luồng hơi.",
+       "tip_en": "t has no puff of air, like the t of \"stop\"."
+      },
+      {
+       "id": "vi-consonants-x",
+       "symbol": "x",
+       "example": "xương",
+       "roman": "",
+       "meaning_vi": "xương",
+       "meaning_en": "bone",
+       "tip_vi": "x đọc như «s» nhẹ; giọng Bắc đọc s và x giống nhau.",
+       "tip_en": "x is a plain s; in the north the letters s and x sound the same."
+      },
+      {
+       "id": "vi-consonants-ch",
+       "symbol": "ch",
+       "example": "chân",
+       "roman": "",
+       "meaning_vi": "chân",
+       "meaning_en": "leg, foot",
+       "tip_vi": "ch đọc nhẹ, mặt lưỡi chạm vòm miệng; giọng Bắc đọc tr giống ch.",
+       "tip_en": "ch is a soft ch made with the flat of the tongue; in the north tr sounds the same."
+      }
+     ]
+    },
+    {
+     "id": "vi-finals",
+     "vi": "Phụ âm cuối",
+     "en": "Final consonants",
+     "items": [
+      {
+       "id": "vi-finals-p",
+       "symbol": "-p",
+       "example": "gặp",
+       "roman": "",
+       "meaning_vi": "gặp",
+       "meaning_en": "to meet",
+       "tip_vi": "p cuối: khép môi lại rồi dừng, không bật hơi ra.",
+       "tip_en": "Final p: close the lips and stop; do not release the sound."
+      },
+      {
+       "id": "vi-finals-t",
+       "symbol": "-t",
+       "example": "mệt",
+       "roman": "",
+       "meaning_vi": "mệt",
+       "meaning_en": "tired",
+       "tip_vi": "t cuối: đầu lưỡi chạm lợi rồi giữ nguyên, không bật ra.",
+       "tip_en": "Final t: the tongue touches the gum ridge and stays there, unreleased."
+      },
+      {
+       "id": "vi-finals-c",
+       "symbol": "-c",
+       "example": "ngực",
+       "roman": "",
+       "meaning_vi": "ngực",
+       "meaning_en": "chest",
+       "tip_vi": "c cuối: chặn hơi ở cuống lưỡi, không bật thành «k».",
+       "tip_en": "Final c: stop the air at the back of the tongue without releasing a k."
+      },
+      {
+       "id": "vi-finals-ch",
+       "symbol": "-ch",
+       "example": "sạch",
+       "roman": "",
+       "meaning_vi": "sạch",
+       "meaning_en": "clean",
+       "tip_vi": "ch cuối: âm tắc không bật ra, nguyên âm trước nó ngắn và hơi ngả về «i».",
+       "tip_en": "Final ch is an unreleased stop, and the vowel before it is short with a slight i glide."
+      },
+      {
+       "id": "vi-finals-ng",
+       "symbol": "-ng",
+       "example": "bụng",
+       "roman": "",
+       "meaning_vi": "bụng",
+       "meaning_en": "belly",
+       "tip_vi": "ng cuối sau u, o, ô: khép môi lại khi kết thúc, gần như «ngm».",
+       "tip_en": "Final ng after u, o or ô ends with the lips closed, almost like ngm."
+      },
+      {
+       "id": "vi-finals-nh",
+       "symbol": "-nh",
+       "example": "bệnh",
+       "roman": "",
+       "meaning_vi": "bệnh",
+       "meaning_en": "illness",
+       "tip_vi": "nh cuối: mặt lưỡi áp vòm miệng, nguyên âm trước hơi ngả về «i».",
+       "tip_en": "Final nh is made with the flat of the tongue, and the vowel before it glides slightly towards i."
+      }
+     ]
+    },
+    {
+     "id": "vi-vowels",
+     "vi": "Dấu của nguyên âm",
+     "en": "The vowel marks",
+     "items": [
+      {
+       "id": "vi-vowels-a-breve",
+       "symbol": "ă",
+       "example": "ăn",
+       "roman": "",
+       "meaning_vi": "ăn",
+       "meaning_en": "to eat",
+       "tip_vi": "ă là «a» đọc ngắn và gọn.",
+       "tip_en": "ă is the same sound as a, only short and clipped."
+      },
+      {
+       "id": "vi-vowels-a-hat",
+       "symbol": "â",
+       "example": "chân",
+       "roman": "",
+       "meaning_vi": "chân",
+       "meaning_en": "leg, foot",
+       "tip_vi": "â là «ơ» đọc ngắn.",
+       "tip_en": "â is a short uh, like the u of \"but\"."
+      },
+      {
+       "id": "vi-vowels-e",
+       "symbol": "e",
+       "example": "nghe",
+       "roman": "",
+       "meaning_vi": "nghe",
+       "meaning_en": "to listen",
+       "tip_vi": "e mở miệng rộng, như e trong từ «bed» tiếng Anh.",
+       "tip_en": "e is open, like the e of \"bed\"."
+      },
+      {
+       "id": "vi-vowels-e-hat",
+       "symbol": "ê",
+       "example": "tên",
+       "roman": "",
+       "meaning_vi": "tên",
+       "meaning_en": "name",
+       "tip_vi": "ê khép miệng hơn e, đọc đều một âm, không lướt sang «i».",
+       "tip_en": "ê is closer, like the ay of \"say\" without the glide at the end."
+      },
+      {
+       "id": "vi-vowels-o",
+       "symbol": "o",
+       "example": "ho",
+       "roman": "",
+       "meaning_vi": "ho",
+       "meaning_en": "to cough",
+       "tip_vi": "o mở miệng tròn, như «aw» trong từ «law» tiếng Anh.",
+       "tip_en": "o is open and rounded, like the aw of \"law\"."
+      },
+      {
+       "id": "vi-vowels-o-hat",
+       "symbol": "ô",
+       "example": "cổ",
+       "roman": "",
+       "meaning_vi": "cổ",
+       "meaning_en": "neck",
+       "tip_vi": "ô tròn môi và khép hơn o, đọc đều một âm.",
+       "tip_en": "ô is a pure oh with rounded lips and no glide."
+      },
+      {
+       "id": "vi-vowels-o-horn",
+       "symbol": "ơ",
+       "example": "chờ",
+       "roman": "",
+       "meaning_vi": "chờ",
+       "meaning_en": "to wait",
+       "tip_vi": "ơ đọc như ô nhưng không tròn môi.",
+       "tip_en": "ơ is like the vowel of British \"fur\", with the lips relaxed."
+      },
+      {
+       "id": "vi-vowels-u-horn",
+       "symbol": "ư",
+       "example": "lưng",
+       "roman": "",
+       "meaning_vi": "lưng",
+       "meaning_en": "back",
+       "tip_vi": "ư đọc như u nhưng môi dẹt, không tròn.",
+       "tip_en": "ư is an oo said with the lips spread, not rounded."
+      }
+     ]
+    },
+    {
+     "id": "vi-glides",
+     "vi": "Nguyên âm đôi",
+     "en": "Vowel pairs",
+     "items": [
+      {
+       "id": "vi-glides-uo-horn",
+       "symbol": "ươ",
+       "example": "nước",
+       "roman": "",
+       "meaning_vi": "nước",
+       "meaning_en": "water",
+       "tip_vi": "ươ: lướt từ ư sang ơ trong một âm tiết, môi dẹt.",
+       "tip_en": "ươ glides from ư to ơ inside one syllable; keep the lips spread."
+      },
+      {
+       "id": "vi-glides-uo",
+       "symbol": "uô",
+       "example": "uống",
+       "roman": "",
+       "meaning_vi": "uống",
+       "meaning_en": "to drink",
+       "tip_vi": "uô: lướt từ u sang ô, môi tròn từ đầu đến cuối.",
+       "tip_en": "uô glides from u to ô with the lips rounded throughout."
+      },
+      {
+       "id": "vi-glides-ie",
+       "symbol": "iê",
+       "example": "miệng",
+       "roman": "",
+       "meaning_vi": "miệng",
+       "meaning_en": "mouth",
+       "tip_vi": "iê: lướt thật nhanh từ i sang ê.",
+       "tip_en": "iê glides quickly from i to ê, like the ea of \"idea\"."
+      },
+      {
+       "id": "vi-glides-ai",
+       "symbol": "ai",
+       "example": "tai",
+       "roman": "",
+       "meaning_vi": "tai",
+       "meaning_en": "ear",
+       "tip_vi": "ai: âm «a» dài rồi mới lướt sang «i».",
+       "tip_en": "ai has a long a before the glide, like \"tie\" said slowly."
+      },
+      {
+       "id": "vi-glides-ay",
+       "symbol": "ay",
+       "example": "tay",
+       "roman": "",
+       "meaning_vi": "tay",
+       "meaning_en": "hand, arm",
+       "tip_vi": "ay: âm «a» ngắn, lướt nhanh sang «i»; chỉ khác «tai» ở độ dài.",
+       "tip_en": "ay has a short a and a quick glide; only the length separates tay (hand) from tai (ear)."
+      }
+     ]
+    }
+   ]
+  },
+  "en": {
+   "intro_vi": "Người Việt nói tiếng Anh thường nuốt phụ âm cuối, đọc th thành «t» hoặc «đ» và nhấn đều mọi âm tiết. Sáu nhóm dưới đây là những chỗ quan trọng nhất để người nghe nhận ra từ.",
+   "intro_en": "Vietnamese speakers of English tend to drop final consonants, replace th with t or d and give every syllable the same weight. These six groups matter most for being understood.",
+   "groups": [
+    {
+     "id": "en-finals",
+     "vi": "Phụ âm cuối",
+     "en": "Final consonants",
+     "items": [
+      {
+       "id": "en-finals-t",
+       "symbol": "-t",
+       "example": "eat",
+       "roman": "",
+       "meaning_vi": "ăn",
+       "meaning_en": "to eat",
+       "tip_vi": "Bật rõ âm «t» ở cuối; nuốt mất thì từ này nghe thành chữ cái E.",
+       "tip_en": "Release the final t; without it the word sounds like the letter E."
+      },
+      {
+       "id": "en-finals-k",
+       "symbol": "-k",
+       "example": "back",
+       "roman": "",
+       "meaning_vi": "lưng",
+       "meaning_en": "back",
+       "tip_vi": "Bật nhẹ âm «k» ở cuối, không chặn hơi lại như chữ c cuối tiếng Việt.",
+       "tip_en": "Release a small k at the end instead of holding it in as Vietnamese does."
+      },
+      {
+       "id": "en-finals-s",
+       "symbol": "-s",
+       "example": "nurse",
+       "roman": "",
+       "meaning_vi": "y tá",
+       "meaning_en": "nurse",
+       "tip_vi": "Kéo tiếng xì «s» ở cuối cho nghe rõ.",
+       "tip_en": "Let the final s hiss clearly."
+      },
+      {
+       "id": "en-finals-z",
+       "symbol": "-s = z",
+       "example": "eyes",
+       "roman": "",
+       "meaning_vi": "đôi mắt",
+       "meaning_en": "eyes",
+       "tip_vi": "Chữ s số nhiều ở đây đọc rung thành «z», không phải «s».",
+       "tip_en": "The plural s here is a buzzing z, not a hissing s."
+      },
+      {
+       "id": "en-finals-l",
+       "symbol": "-l",
+       "example": "small",
+       "roman": "",
+       "meaning_vi": "nhỏ",
+       "meaning_en": "small",
+       "tip_vi": "l cuối: đầu lưỡi chạm lợi trên và giữ lại; đừng đọc thành «n» hay «o».",
+       "tip_en": "For final l the tongue tip touches the gum ridge and stays; do not turn it into n or o."
+      },
+      {
+       "id": "en-finals-ks",
+       "symbol": "-x = ks",
+       "example": "six",
+       "roman": "",
+       "meaning_vi": "sáu",
+       "meaning_en": "six",
+       "tip_vi": "Chữ x cuối là hai âm «k» rồi «s»; đọc đủ cả hai.",
+       "tip_en": "Final x is two sounds, k then s; say both."
+      },
+      {
+       "id": "en-finals-st",
+       "symbol": "-st",
+       "example": "chest",
+       "roman": "",
+       "meaning_vi": "ngực",
+       "meaning_en": "chest",
+       "tip_vi": "Hai phụ âm cuối «s» rồi «t»: đừng bỏ âm nào và đừng chen «ơ» vào giữa.",
+       "tip_en": "Two final consonants, s then t: keep both and add no vowel between them."
+      }
+     ]
+    },
+    {
+     "id": "en-th",
+     "vi": "Âm th",
+     "en": "The th sounds",
+     "items": [
+      {
+       "id": "en-th-three",
+       "symbol": "th",
+       "example": "three",
+       "roman": "",
+       "meaning_vi": "ba",
+       "meaning_en": "three",
+       "tip_vi": "Đặt đầu lưỡi giữa hai hàm răng rồi thổi hơi ra; không đọc thành «th» tiếng Việt hay «tr».",
+       "tip_en": "Put the tongue tip between the teeth and blow; it is not a t and not Vietnamese th."
+      },
+      {
+       "id": "en-th-mouth",
+       "symbol": "-th",
+       "example": "mouth",
+       "roman": "",
+       "meaning_vi": "miệng",
+       "meaning_en": "mouth",
+       "tip_vi": "th ở cuối từ: kết thúc với đầu lưỡi giữa hai hàm răng, không đọc thành «t» hay «s».",
+       "tip_en": "Final th: finish with the tongue tip between the teeth, not with t or s."
+      },
+      {
+       "id": "en-th-thank-you",
+       "symbol": "th",
+       "example": "thank you",
+       "roman": "",
+       "meaning_vi": "cảm ơn",
+       "meaning_en": "thank you",
+       "tip_vi": "Bắt đầu với đầu lưỡi giữa hai hàm răng; đừng đọc thành «tank» hay «sank».",
+       "tip_en": "Start with the tongue between the teeth; avoid \"tank\" and \"sank\"."
+      },
+      {
+       "id": "en-th-this",
+       "symbol": "th (rung)",
+       "example": "this",
+       "roman": "",
+       "meaning_vi": "cái này",
+       "meaning_en": "this",
+       "tip_vi": "th rung: lưỡi vẫn ở giữa hai hàm răng nhưng dây thanh rung; không đọc thành «đ» hay «d».",
+       "tip_en": "Voiced th: the same tongue position with the voice on; it is not d or z."
+      },
+      {
+       "id": "en-th-mother",
+       "symbol": "th (rung)",
+       "example": "mother",
+       "roman": "",
+       "meaning_vi": "mẹ",
+       "meaning_en": "mother",
+       "tip_vi": "th ở giữa từ đọc rung và nhẹ, đầu lưỡi chạm răng trên; đừng đọc «má-đờ».",
+       "tip_en": "In the middle of a word th is voiced and soft, with the tongue touching the upper teeth."
+      }
+     ]
+    },
+    {
+     "id": "en-rl",
+     "vi": "Âm r và l",
+     "en": "The r and l sounds",
+     "items": [
+      {
+       "id": "en-rl-r",
+       "symbol": "r",
+       "example": "rest",
+       "roman": "",
+       "meaning_vi": "nghỉ ngơi",
+       "meaning_en": "to rest",
+       "tip_vi": "Cong đầu lưỡi lên nhưng không chạm vòm miệng, môi hơi tròn; không rung lưỡi, không đọc thành «z».",
+       "tip_en": "Curl the tongue tip up without touching anything and round the lips slightly; no trill, no z."
+      },
+      {
+       "id": "en-rl-l",
+       "symbol": "l",
+       "example": "leg",
+       "roman": "",
+       "meaning_vi": "chân",
+       "meaning_en": "leg",
+       "tip_vi": "Đầu lưỡi chạm lợi sau răng trên; đừng lẫn với «n».",
+       "tip_en": "The tongue tip touches the ridge behind the upper teeth; keep it distinct from n."
+      },
+      {
+       "id": "en-rl-l-r",
+       "symbol": "l + r",
+       "example": "allergy",
+       "roman": "",
+       "meaning_vi": "dị ứng",
+       "meaning_en": "allergy",
+       "tip_vi": "Có cả l và r: lưỡi chạm lợi ở l rồi cong lên ở r; nhấn âm tiết đầu.",
+       "tip_en": "Both sounds in one word: touch the ridge for l, then curl back for r; stress the first syllable."
+      },
+      {
+       "id": "en-rl-bl",
+       "symbol": "bl",
+       "example": "blood",
+       "roman": "",
+       "meaning_vi": "máu",
+       "meaning_en": "blood",
+       "tip_vi": "b và l đọc liền nhau, không chen «ơ» vào giữa.",
+       "tip_en": "b and l run together with no vowel between them."
+      },
+      {
+       "id": "en-rl-br",
+       "symbol": "br",
+       "example": "breathe",
+       "roman": "",
+       "meaning_vi": "thở",
+       "meaning_en": "to breathe",
+       "tip_vi": "b và r đọc liền nhau; từ này kết thúc bằng th rung chứ không phải «t».",
+       "tip_en": "b and r run together, and the word ends in a voiced th, not t."
+      }
+     ]
+    },
+    {
+     "id": "en-sibilants",
+     "vi": "Âm s, sh, ch, j và z",
+     "en": "The s, sh, ch, j and z sounds",
+     "items": [
+      {
+       "id": "en-sibilants-s",
+       "symbol": "s",
+       "example": "sit",
+       "roman": "",
+       "meaning_vi": "ngồi",
+       "meaning_en": "to sit",
+       "tip_vi": "s là tiếng xì mảnh như «x» tiếng Việt, lưỡi để thẳng.",
+       "tip_en": "s is a thin hiss, like Vietnamese x, with the tongue flat."
+      },
+      {
+       "id": "en-sibilants-sh",
+       "symbol": "sh",
+       "example": "shoulder",
+       "roman": "",
+       "meaning_vi": "vai",
+       "meaning_en": "shoulder",
+       "tip_vi": "sh: chu môi ra và đẩy hơi mạnh, âm dày hơn s.",
+       "tip_en": "For sh push the lips forward; the sound is fuller than s."
+      },
+      {
+       "id": "en-sibilants-ch",
+       "symbol": "ch",
+       "example": "child",
+       "roman": "",
+       "meaning_vi": "đứa trẻ",
+       "meaning_en": "child",
+       "tip_vi": "ch tiếng Anh bật mạnh và chu môi, mạnh hơn «ch» tiếng Việt.",
+       "tip_en": "English ch is a strong burst with rounded lips, stronger than Vietnamese ch."
+      },
+      {
+       "id": "en-sibilants-j",
+       "symbol": "j",
+       "example": "injection",
+       "roman": "",
+       "meaning_vi": "mũi tiêm",
+       "meaning_en": "injection",
+       "tip_vi": "j đọc như ch nhưng rung dây thanh; không đọc thành «d» hay «z».",
+       "tip_en": "j is ch with the voice on; it is not Vietnamese d or z."
+      },
+      {
+       "id": "en-sibilants-z",
+       "symbol": "z",
+       "example": "zero",
+       "roman": "",
+       "meaning_vi": "số không",
+       "meaning_en": "zero",
+       "tip_vi": "z rung dây thanh, như chữ «d» giọng Bắc; đừng đọc thành «s».",
+       "tip_en": "z buzzes, like northern Vietnamese d; do not let it become s."
+      }
+     ]
+    },
+    {
+     "id": "en-stress",
+     "vi": "Trọng âm của từ",
+     "en": "Word stress",
+     "items": [
+      {
+       "id": "en-stress-doctor",
+       "symbol": "DOC-tor",
+       "example": "doctor",
+       "roman": "",
+       "meaning_vi": "bác sĩ",
+       "meaning_en": "doctor",
+       "tip_vi": "Nhấn âm đầu to và dài; âm sau đọc lướt, nhẹ.",
+       "tip_en": "Stress the first syllable; the second is short and weak."
+      },
+      {
+       "id": "en-stress-hospital",
+       "symbol": "HOS-pi-tal",
+       "example": "hospital",
+       "roman": "",
+       "meaning_vi": "bệnh viện",
+       "meaning_en": "hospital",
+       "tip_vi": "Chỉ nhấn âm đầu; hai âm sau đọc nhanh và nhẹ.",
+       "tip_en": "Only the first syllable is strong; the other two are quick and light."
+      },
+      {
+       "id": "en-stress-medicine",
+       "symbol": "MED-i-cine",
+       "example": "medicine",
+       "roman": "",
+       "meaning_vi": "thuốc",
+       "meaning_en": "medicine",
+       "tip_vi": "Nhấn âm đầu; nhiều người bản ngữ chỉ đọc hai âm tiết.",
+       "tip_en": "Stress the first syllable; many speakers say only two syllables."
+      },
+      {
+       "id": "en-stress-tomorrow",
+       "symbol": "to-MOR-row",
+       "example": "tomorrow",
+       "roman": "",
+       "meaning_vi": "ngày mai",
+       "meaning_en": "tomorrow",
+       "tip_vi": "Nhấn âm giữa; âm đầu đọc nhẹ, gần như «tờ».",
+       "tip_en": "Stress the middle syllable; the first is a weak \"tuh\"."
+      },
+      {
+       "id": "en-stress-appointment",
+       "symbol": "ap-POINT-ment",
+       "example": "appointment",
+       "roman": "",
+       "meaning_vi": "lịch hẹn",
+       "meaning_en": "appointment",
+       "tip_vi": "Nhấn âm giữa và đọc đủ hai phụ âm cuối «nt».",
+       "tip_en": "Stress the middle syllable and keep the final nt."
+      },
+      {
+       "id": "en-stress-prescription",
+       "symbol": "pre-SCRIP-tion",
+       "example": "prescription",
+       "roman": "",
+       "meaning_vi": "đơn thuốc",
+       "meaning_en": "prescription",
+       "tip_vi": "Nhấn âm giữa; đuôi -tion đọc là «shần».",
+       "tip_en": "Stress the middle syllable; the ending -tion is said \"shun\"."
+      }
+     ]
+    },
+    {
+     "id": "en-vowels",
+     "vi": "Nguyên âm dài và ngắn",
+     "en": "Long and short vowels",
+     "items": [
+      {
+       "id": "en-vowels-ee",
+       "symbol": "ee (dài)",
+       "example": "sleep",
+       "roman": "",
+       "meaning_vi": "ngủ",
+       "meaning_en": "to sleep",
+       "tip_vi": "Âm «i» dài: kéo dài, môi căng như đang cười; đọc ngắn sẽ thành «slip» (trượt).",
+       "tip_en": "Long ee: hold it with the lips spread; said short, the word becomes \"slip\"."
+      },
+      {
+       "id": "en-vowels-i",
+       "symbol": "i (ngắn)",
+       "example": "pill",
+       "roman": "",
+       "meaning_vi": "viên thuốc",
+       "meaning_en": "pill",
+       "tip_vi": "Âm «i» ngắn: miệng thả lỏng, đọc nhanh; kéo dài sẽ thành «peel» (bóc vỏ).",
+       "tip_en": "Short i: relaxed and quick; said long, the word becomes \"peel\"."
+      },
+      {
+       "id": "en-vowels-oo-long",
+       "symbol": "oo (dài)",
+       "example": "tooth",
+       "roman": "",
+       "meaning_vi": "răng",
+       "meaning_en": "tooth",
+       "tip_vi": "Âm «u» dài: chu môi và giữ lâu; nhớ âm th ở cuối.",
+       "tip_en": "Long oo with rounded lips, held; remember the th at the end."
+      },
+      {
+       "id": "en-vowels-oo-short",
+       "symbol": "oo (ngắn)",
+       "example": "foot",
+       "roman": "",
+       "meaning_vi": "bàn chân",
+       "meaning_en": "foot",
+       "tip_vi": "Âm «u» ngắn: môi thả lỏng, đọc nhanh; kéo dài sẽ nghe như «food» (thức ăn).",
+       "tip_en": "Short oo, relaxed and quick; said long, it sounds like \"food\"."
+      },
+      {
+       "id": "en-vowels-a",
+       "symbol": "a",
+       "example": "back",
+       "roman": "",
+       "meaning_vi": "lưng",
+       "meaning_en": "back",
+       "tip_vi": "Há miệng rộng, âm nằm giữa «a» và «e»; đừng đọc thành «e».",
+       "tip_en": "Open the mouth wide, between a and e; do not let it become the e of \"bed\"."
+      },
+      {
+       "id": "en-vowels-ar",
+       "symbol": "ar",
+       "example": "heart",
+       "roman": "",
+       "meaning_vi": "tim",
+       "meaning_en": "heart",
+       "tip_vi": "Âm «a» dài, miệng mở rộng; giọng Mỹ có thêm âm r ở sau.",
+       "tip_en": "A long open ah; American English adds an r after it."
+      },
+      {
+       "id": "en-vowels-ay",
+       "symbol": "ai = ây",
+       "example": "pain",
+       "roman": "",
+       "meaning_vi": "cơn đau",
+       "meaning_en": "pain",
+       "tip_vi": "Nguyên âm đôi: lướt từ «ê» sang «i»; đọc thành «pen» là sang nghĩa cái bút.",
+       "tip_en": "A glide from e to i; without the glide the word becomes \"pen\"."
+      },
+      {
+       "id": "en-vowels-oh",
+       "symbol": "o = âu",
+       "example": "nose",
+       "roman": "",
+       "meaning_vi": "mũi",
+       "meaning_en": "nose",
+       "tip_vi": "Nguyên âm đôi: lướt từ «ô» sang «u»; phụ âm cuối đọc là «z».",
+       "tip_en": "A glide from o to u, and the word ends in z."
+      }
+     ]
+    }
+   ]
+  },
+  "zh": {
+   "intro_vi": "Tiếng Trung phổ thông có bốn thanh và thanh nhẹ. Bính âm (pinyin) dùng chữ Latinh nhưng nhiều chữ đọc khác tiếng Việt: b, d, g không rung; p, t, k bật hơi; j, q, x khác hẳn nhóm zh, ch, sh.",
+   "intro_en": "Mandarin has four tones and a neutral tone. Pinyin uses Latin letters, but many are read differently from Vietnamese or English: b, d, g are not voiced, p, t, k are aspirated, and j, q, x are a different set from zh, ch, sh.",
+   "groups": [
+    {
+     "id": "zh-tones",
+     "vi": "Bốn thanh và thanh nhẹ",
+     "en": "The four tones and the neutral tone",
+     "items": [
+      {
+       "id": "zh-tones-first",
+       "symbol": "ā (thanh 1)",
+       "example": "妈",
+       "roman": "mā",
+       "meaning_vi": "mẹ",
+       "meaning_en": "mother",
+       "tip_vi": "Thanh 1: cao và phẳng, như thanh ngang tiếng Việt nhưng cao hơn và giữ đều.",
+       "tip_en": "Tone 1 is high and level; hold the pitch steady."
+      },
+      {
+       "id": "zh-tones-second",
+       "symbol": "á (thanh 2)",
+       "example": "麻",
+       "roman": "má",
+       "meaning_vi": "tê",
+       "meaning_en": "numb",
+       "tip_vi": "Thanh 2: đi từ giữa lên cao, giống thanh sắc.",
+       "tip_en": "Tone 2 rises from the middle to high, like asking \"what?\"."
+      },
+      {
+       "id": "zh-tones-third",
+       "symbol": "ǎ (thanh 3)",
+       "example": "马",
+       "roman": "mǎ",
+       "meaning_vi": "con ngựa",
+       "meaning_en": "horse",
+       "tip_vi": "Thanh 3: xuống thấp rồi hơi lên, giống thanh hỏi; trong câu thường chỉ còn phần thấp.",
+       "tip_en": "Tone 3 dips low and may rise at the end; inside a sentence it mostly stays low."
+      },
+      {
+       "id": "zh-tones-fourth",
+       "symbol": "à (thanh 4)",
+       "example": "骂",
+       "roman": "mà",
+       "meaning_vi": "mắng",
+       "meaning_en": "to scold",
+       "tip_vi": "Thanh 4: rơi nhanh từ cao xuống thấp, dứt khoát như ra lệnh; không kéo dài như thanh huyền.",
+       "tip_en": "Tone 4 falls sharply from high to low, like a firm \"No!\"."
+      },
+      {
+       "id": "zh-tones-neutral",
+       "symbol": "a (thanh nhẹ)",
+       "example": "吗",
+       "roman": "ma",
+       "meaning_vi": "trợ từ để hỏi",
+       "meaning_en": "question particle",
+       "tip_vi": "Thanh nhẹ: đọc ngắn, nhẹ, không nhấn; cao hay thấp tùy âm tiết đứng trước.",
+       "tip_en": "The neutral tone is short and light, and takes its pitch from the syllable before it."
+      }
+     ]
+    },
+    {
+     "id": "zh-sandhi",
+     "vi": "Biến điệu khi nói",
+     "en": "Tone changes in speech",
+     "items": [
+      {
+       "id": "zh-sandhi-third-third",
+       "symbol": "ǎ + ǎ",
+       "example": "你好",
+       "roman": "nǐ hǎo",
+       "meaning_vi": "xin chào",
+       "meaning_en": "hello",
+       "tip_vi": "Hai thanh 3 liền nhau thì âm đầu đọc thành thanh 2 (ní hǎo), dù pinyin vẫn viết nǐ.",
+       "tip_en": "When two third tones meet, the first is said as a second tone (ní hǎo), although it is still written nǐ."
+      },
+      {
+       "id": "zh-sandhi-bu",
+       "symbol": "bù + à",
+       "example": "不要",
+       "roman": "bù yào",
+       "meaning_vi": "đừng, không cần",
+       "meaning_en": "do not",
+       "tip_vi": "Chữ 不 (bù) đứng trước thanh 4 thì đọc thành thanh 2: bú yào.",
+       "tip_en": "The word bù becomes second tone before a fourth tone: say bú yào."
+      },
+      {
+       "id": "zh-sandhi-yi-fourth",
+       "symbol": "yī + à",
+       "example": "一次",
+       "roman": "yī cì",
+       "meaning_vi": "một lần",
+       "meaning_en": "once",
+       "tip_vi": "Chữ 一 (yī) đứng trước thanh 4 thì đọc thành thanh 2: yí cì.",
+       "tip_en": "The word yī becomes second tone before a fourth tone: say yí cì."
+      },
+      {
+       "id": "zh-sandhi-yi-other",
+       "symbol": "yī + ā á ǎ",
+       "example": "一天",
+       "roman": "yī tiān",
+       "meaning_vi": "một ngày",
+       "meaning_en": "one day",
+       "tip_vi": "Chữ 一 (yī) đứng trước thanh 1, 2, 3 thì đọc thành thanh 4: yì tiān.",
+       "tip_en": "Before a first, second or third tone yī is said as a fourth tone: yì tiān."
+      }
+     ]
+    },
+    {
+     "id": "zh-aspiration",
+     "vi": "b và p, d và t, g và k",
+     "en": "b and p, d and t, g and k",
+     "items": [
+      {
+       "id": "zh-aspiration-b",
+       "symbol": "b",
+       "example": "八",
+       "roman": "bā",
+       "meaning_vi": "tám",
+       "meaning_en": "eight",
+       "tip_vi": "b trong pinyin là «p» không bật hơi, như p trong «pin»; không rung như «b» tiếng Việt.",
+       "tip_en": "Pinyin b is an unaspirated p, as in \"spy\", not a voiced b."
+      },
+      {
+       "id": "zh-aspiration-p",
+       "symbol": "p",
+       "example": "朋友",
+       "roman": "péngyou",
+       "meaning_vi": "bạn bè",
+       "meaning_en": "friend",
+       "tip_vi": "p bật hơi mạnh: «p» kèm luồng hơi; không đọc thành «ph».",
+       "tip_en": "Pinyin p has a strong puff of air, as in \"pie\"; it is never f."
+      },
+      {
+       "id": "zh-aspiration-d",
+       "symbol": "d",
+       "example": "大",
+       "roman": "dà",
+       "meaning_vi": "to, lớn",
+       "meaning_en": "big",
+       "tip_vi": "d trong pinyin đọc như «t» tiếng Việt, không phải «đ».",
+       "tip_en": "Pinyin d is an unaspirated t, as in \"sty\"."
+      },
+      {
+       "id": "zh-aspiration-t",
+       "symbol": "t",
+       "example": "头",
+       "roman": "tóu",
+       "meaning_vi": "đầu",
+       "meaning_en": "head",
+       "tip_vi": "t trong pinyin đọc như «th» tiếng Việt, có bật hơi.",
+       "tip_en": "Pinyin t is aspirated, as in \"tie\"."
+      },
+      {
+       "id": "zh-aspiration-g",
+       "symbol": "g",
+       "example": "高",
+       "roman": "gāo",
+       "meaning_vi": "cao",
+       "meaning_en": "high",
+       "tip_vi": "g trong pinyin đọc như «c» hay «k» tiếng Việt, không rung như «g».",
+       "tip_en": "Pinyin g is an unaspirated k, as in \"sky\"."
+      },
+      {
+       "id": "zh-aspiration-k",
+       "symbol": "k",
+       "example": "快",
+       "roman": "kuài",
+       "meaning_vi": "nhanh",
+       "meaning_en": "fast",
+       "tip_vi": "k bật hơi mạnh: «k» kèm luồng hơi, không phải âm xát «kh» của tiếng Việt.",
+       "tip_en": "Pinyin k is a k with a strong puff of air, as in \"kite\"."
+      }
+     ]
+    },
+    {
+     "id": "zh-retroflex",
+     "vi": "zh, ch, sh, r và z, c, s",
+     "en": "zh, ch, sh, r and z, c, s",
+     "items": [
+      {
+       "id": "zh-retroflex-zh",
+       "symbol": "zh",
+       "example": "站",
+       "roman": "zhàn",
+       "meaning_vi": "đứng",
+       "meaning_en": "to stand",
+       "tip_vi": "zh: uốn đầu lưỡi lên vòm miệng, gần «tr» giọng miền Nam, không bật hơi.",
+       "tip_en": "For zh curl the tongue tip back and say j as in \"jam\", with no puff of air."
+      },
+      {
+       "id": "zh-retroflex-ch",
+       "symbol": "ch",
+       "example": "吃",
+       "roman": "chī",
+       "meaning_vi": "ăn",
+       "meaning_en": "to eat",
+       "tip_vi": "ch: uốn lưỡi như zh nhưng bật hơi mạnh; chữ i ở đây chỉ là tiếng rung kéo dài, không đọc «i».",
+       "tip_en": "ch is zh with a strong puff of air; the i after it is only a buzz, not ee."
+      },
+      {
+       "id": "zh-retroflex-sh",
+       "symbol": "sh",
+       "example": "手",
+       "roman": "shǒu",
+       "meaning_vi": "bàn tay",
+       "meaning_en": "hand",
+       "tip_vi": "sh: uốn lưỡi, đọc như «s» nặng của giọng miền Nam.",
+       "tip_en": "sh is like English sh with the tongue tip curled back."
+      },
+      {
+       "id": "zh-retroflex-r",
+       "symbol": "r",
+       "example": "热",
+       "roman": "rè",
+       "meaning_vi": "nóng",
+       "meaning_en": "hot",
+       "tip_vi": "r: uốn lưỡi như sh nhưng rung dây thanh, không rung lưỡi; chữ e đọc gần «ơ».",
+       "tip_en": "r is made like sh with the voice on, close to the s of \"measure\"; the e here sounds like \"uh\"."
+      },
+      {
+       "id": "zh-retroflex-z",
+       "symbol": "z",
+       "example": "坐",
+       "roman": "zuò",
+       "meaning_vi": "ngồi",
+       "meaning_en": "to sit",
+       "tip_vi": "z đọc gần «ch» nhưng đầu lưỡi đặt sau răng, không bật hơi; không phải «d» tiếng Việt.",
+       "tip_en": "z is like the ds of \"kids\", with no puff of air."
+      },
+      {
+       "id": "zh-retroflex-c",
+       "symbol": "c",
+       "example": "次",
+       "roman": "cì",
+       "meaning_vi": "lần",
+       "meaning_en": "time, occasion",
+       "tip_vi": "c đọc như z nhưng bật hơi mạnh, gần «ts»; không phải «c» tiếng Việt.",
+       "tip_en": "c is like the ts of \"cats\" with a strong puff of air; it is never k."
+      },
+      {
+       "id": "zh-retroflex-s",
+       "symbol": "s",
+       "example": "四",
+       "roman": "sì",
+       "meaning_vi": "bốn",
+       "meaning_en": "four",
+       "tip_vi": "s đọc như «x» tiếng Việt, lưỡi để thẳng; khác với shí (mười) là âm uốn lưỡi.",
+       "tip_en": "s is a plain s with the tongue flat; compare shí (ten), where the tongue is curled."
+      }
+     ]
+    },
+    {
+     "id": "zh-jqx",
+     "vi": "j, q, x và ü",
+     "en": "j, q, x and ü",
+     "items": [
+      {
+       "id": "zh-jqx-j",
+       "symbol": "j",
+       "example": "脚",
+       "roman": "jiǎo",
+       "meaning_vi": "bàn chân",
+       "meaning_en": "foot",
+       "tip_vi": "j đọc như «ch» tiếng Việt: mặt lưỡi áp vòm miệng, không bật hơi.",
+       "tip_en": "j is like the j of \"jeep\" made with the flat of the tongue, with no puff of air."
+      },
+      {
+       "id": "zh-jqx-q",
+       "symbol": "q",
+       "example": "七",
+       "roman": "qī",
+       "meaning_vi": "bảy",
+       "meaning_en": "seven",
+       "tip_vi": "q đọc như j nhưng bật hơi mạnh; không phải «qu» tiếng Việt.",
+       "tip_en": "q is like the ch of \"cheese\" with a strong puff of air; it is never kw."
+      },
+      {
+       "id": "zh-jqx-x",
+       "symbol": "x",
+       "example": "小",
+       "roman": "xiǎo",
+       "meaning_vi": "nhỏ",
+       "meaning_en": "small",
+       "tip_vi": "x đọc gần «x» tiếng Việt nhưng nâng mặt lưỡi lên và để môi dẹt.",
+       "tip_en": "x is a soft sh made with the flat of the tongue and the lips spread."
+      },
+      {
+       "id": "zh-jqx-u-after-q",
+       "symbol": "u = ü",
+       "example": "去",
+       "roman": "qù",
+       "meaning_vi": "đi",
+       "meaning_en": "to go",
+       "tip_vi": "Sau j, q, x, y chữ u thực ra là ü: giữ lưỡi ở vị trí «i» rồi tròn môi lại.",
+       "tip_en": "After j, q, x and y the letter u is really ü: say ee and round the lips."
+      },
+      {
+       "id": "zh-jqx-yue",
+       "symbol": "yue",
+       "example": "月",
+       "roman": "yuè",
+       "meaning_vi": "tháng",
+       "meaning_en": "month",
+       "tip_vi": "yue là ü nối với «ê»: bắt đầu tròn môi rồi mở ra.",
+       "tip_en": "yue is ü followed by the e of \"yes\": start with rounded lips, then open."
+      },
+      {
+       "id": "zh-jqx-nu",
+       "symbol": "ü",
+       "example": "女儿",
+       "roman": "nǚ'ér",
+       "meaning_vi": "con gái",
+       "meaning_en": "daughter",
+       "tip_vi": "Sau n và l, ü viết đủ hai chấm; đọc tròn môi như «uy», không phải «u».",
+       "tip_en": "After n and l the two dots are written; ü is ee with rounded lips, not oo."
+      }
+     ]
+    },
+    {
+     "id": "zh-n-ng",
+     "vi": "Vần -n và -ng",
+     "en": "The endings -n and -ng",
+     "items": [
+      {
+       "id": "zh-n-ng-en",
+       "symbol": "-en",
+       "example": "人",
+       "roman": "rén",
+       "meaning_vi": "người",
+       "meaning_en": "person",
+       "tip_vi": "-en: kết thúc bằng đầu lưỡi chạm lợi, nguyên âm gần «ân».",
+       "tip_en": "-en ends with the tongue tip on the gum ridge, like the un of \"under\"."
+      },
+      {
+       "id": "zh-n-ng-eng",
+       "symbol": "-eng",
+       "example": "疼",
+       "roman": "téng",
+       "meaning_vi": "đau",
+       "meaning_en": "to hurt",
+       "tip_vi": "-eng: kết thúc ở cuống lưỡi, nguyên âm gần «âng».",
+       "tip_en": "-eng ends at the back of the tongue, like the ung of \"hung\"."
+      },
+      {
+       "id": "zh-n-ng-in",
+       "symbol": "-in",
+       "example": "进",
+       "roman": "jìn",
+       "meaning_vi": "vào",
+       "meaning_en": "to enter",
+       "tip_vi": "-in: như «in» tiếng Việt, đầu lưỡi chạm lợi ở cuối.",
+       "tip_en": "-in ends with the tongue tip forward, as in \"in\"."
+      },
+      {
+       "id": "zh-n-ng-ing",
+       "symbol": "-ing",
+       "example": "病",
+       "roman": "bìng",
+       "meaning_vi": "bệnh",
+       "meaning_en": "illness",
+       "tip_vi": "-ing: gần «inh» nhưng kết thúc bằng «ng» ở cuống lưỡi.",
+       "tip_en": "-ing ends at the back of the tongue, as in \"sing\"."
+      },
+      {
+       "id": "zh-n-ng-an",
+       "symbol": "-an",
+       "example": "慢",
+       "roman": "màn",
+       "meaning_vi": "chậm",
+       "meaning_en": "slow",
+       "tip_vi": "-an: «a» mở rồi khép bằng n, như «an» tiếng Việt.",
+       "tip_en": "-an is an open a closed with n."
+      },
+      {
+       "id": "zh-n-ng-ang",
+       "symbol": "-ang",
+       "example": "躺",
+       "roman": "tǎng",
+       "meaning_vi": "nằm",
+       "meaning_en": "to lie down",
+       "tip_vi": "-ang: «a» lùi về sau và kết thúc bằng ng, như «ang» tiếng Việt.",
+       "tip_en": "-ang has a deeper ah and ends in ng."
+      }
+     ]
+    },
+    {
+     "id": "zh-finals",
+     "vi": "Vần dễ đọc sai",
+     "en": "Endings that are easy to misread",
+     "items": [
+      {
+       "id": "zh-finals-e",
+       "symbol": "e",
+       "example": "喝",
+       "roman": "hē",
+       "meaning_vi": "uống",
+       "meaning_en": "to drink",
+       "tip_vi": "e đứng một mình đọc gần «ơ» hoặc «ưa», không phải «e» tiếng Việt.",
+       "tip_en": "A lone e sounds like \"uh\", not like the e of \"bed\"."
+      },
+      {
+       "id": "zh-finals-ui",
+       "symbol": "ui",
+       "example": "水",
+       "roman": "shuǐ",
+       "meaning_vi": "nước",
+       "meaning_en": "water",
+       "tip_vi": "ui thực ra là «uây», không đọc «ui».",
+       "tip_en": "ui is really uei, as in \"way\"."
+      },
+      {
+       "id": "zh-finals-iu",
+       "symbol": "iu",
+       "example": "六",
+       "roman": "liù",
+       "meaning_vi": "sáu",
+       "meaning_en": "six",
+       "tip_vi": "iu thực ra là «i-âu», không đọc «iu».",
+       "tip_en": "iu is really iou, like \"yo\" after a short i."
+      },
+      {
+       "id": "zh-finals-un",
+       "symbol": "un",
+       "example": "困",
+       "roman": "kùn",
+       "meaning_vi": "buồn ngủ",
+       "meaning_en": "sleepy",
+       "tip_vi": "un thực ra là «u-ân», không đọc «un».",
+       "tip_en": "un is really uen, with a short \"uh\" before the n."
+      },
+      {
+       "id": "zh-finals-ian",
+       "symbol": "ian",
+       "example": "天",
+       "roman": "tiān",
+       "meaning_vi": "ngày, trời",
+       "meaning_en": "day, sky",
+       "tip_vi": "ian đọc là «i-en», không phải «i-an».",
+       "tip_en": "ian sounds like \"yen\", not \"yan\"."
+      }
+     ]
+    }
+   ]
+  },
+  "ko": {
+   "intro_vi": "Chữ Hàn (Hangul) ghép phụ âm đầu, nguyên âm và phụ âm cuối thành từng khối âm tiết. Tiếng Hàn không có thanh điệu; cái khó là ba loại phụ âm (thường, bật hơi, căng), phụ âm cuối và hiện tượng nối âm.",
+   "intro_en": "Hangul stacks a first consonant, a vowel and an optional final consonant into one syllable block. Korean has no tones; the hard parts are the three kinds of consonant (plain, aspirated, tense), final consonants and the way sounds link across syllables.",
+   "groups": [
+    {
+     "id": "ko-vowels",
+     "vi": "Nguyên âm cơ bản",
+     "en": "Basic vowels",
+     "items": [
+      {
+       "id": "ko-vowels-a",
+       "symbol": "ㅏ",
+       "example": "아이",
+       "roman": "ai",
+       "meaning_vi": "đứa trẻ",
+       "meaning_en": "child",
+       "tip_vi": "ㅏ đọc như «a» tiếng Việt.",
+       "tip_en": "ㅏ is an open ah, as in \"father\"."
+      },
+      {
+       "id": "ko-vowels-eo",
+       "symbol": "ㅓ",
+       "example": "머리",
+       "roman": "meori",
+       "meaning_vi": "đầu",
+       "meaning_en": "head",
+       "tip_vi": "ㅓ (eo) nằm giữa «o» và «ơ»: mở miệng như «o» nhưng không tròn môi.",
+       "tip_en": "ㅓ (eo) is like the aw of \"law\" with the lips relaxed, not rounded."
+      },
+      {
+       "id": "ko-vowels-o",
+       "symbol": "ㅗ",
+       "example": "코",
+       "roman": "ko",
+       "meaning_vi": "mũi",
+       "meaning_en": "nose",
+       "tip_vi": "ㅗ đọc như «ô», tròn môi rõ.",
+       "tip_en": "ㅗ is a pure oh with firmly rounded lips."
+      },
+      {
+       "id": "ko-vowels-u",
+       "symbol": "ㅜ",
+       "example": "물",
+       "roman": "mul",
+       "meaning_vi": "nước",
+       "meaning_en": "water",
+       "tip_vi": "ㅜ đọc như «u» tiếng Việt.",
+       "tip_en": "ㅜ is oo, as in \"moon\"."
+      },
+      {
+       "id": "ko-vowels-eu",
+       "symbol": "ㅡ",
+       "example": "등",
+       "roman": "deung",
+       "meaning_vi": "lưng",
+       "meaning_en": "back",
+       "tip_vi": "ㅡ (eu) đọc như «ư» tiếng Việt, môi dẹt.",
+       "tip_en": "ㅡ (eu) is oo said with the lips spread flat."
+      },
+      {
+       "id": "ko-vowels-i",
+       "symbol": "ㅣ",
+       "example": "피",
+       "roman": "pi",
+       "meaning_vi": "máu",
+       "meaning_en": "blood",
+       "tip_vi": "ㅣ đọc như «i» tiếng Việt.",
+       "tip_en": "ㅣ is ee, as in \"see\"."
+      },
+      {
+       "id": "ko-vowels-ae",
+       "symbol": "ㅐ",
+       "example": "배",
+       "roman": "bae",
+       "meaning_vi": "bụng",
+       "meaning_en": "belly",
+       "tip_vi": "ㅐ (ae) đọc như «e» tiếng Việt.",
+       "tip_en": "ㅐ (ae) is the e of \"bed\"."
+      },
+      {
+       "id": "ko-vowels-e",
+       "symbol": "ㅔ",
+       "example": "네",
+       "roman": "ne",
+       "meaning_vi": "vâng",
+       "meaning_en": "yes",
+       "tip_vi": "ㅔ (e) đọc gần «ê»; ngày nay người Hàn đọc ㅐ và ㅔ gần như giống nhau.",
+       "tip_en": "ㅔ (e) is close to the e of \"bed\" as well; today most speakers say ㅐ and ㅔ alike."
+      }
+     ]
+    },
+    {
+     "id": "ko-glides",
+     "vi": "Nguyên âm ghép",
+     "en": "Combined vowels",
+     "items": [
+      {
+       "id": "ko-glides-ya",
+       "symbol": "ㅑ",
+       "example": "약",
+       "roman": "yak",
+       "meaning_vi": "thuốc",
+       "meaning_en": "medicine",
+       "tip_vi": "Thêm một nét là thêm âm «i» lướt ở đầu: ㅏ (a) thành ㅑ (ya).",
+       "tip_en": "One extra stroke adds a y sound in front: ㅏ (a) becomes ㅑ (ya)."
+      },
+      {
+       "id": "ko-glides-yeo",
+       "symbol": "ㅕ",
+       "example": "혀",
+       "roman": "hyeo",
+       "meaning_vi": "lưỡi",
+       "meaning_en": "tongue",
+       "tip_vi": "ㅕ (yeo) là ㅓ có âm «i» lướt ở đầu.",
+       "tip_en": "ㅕ (yeo) is ㅓ with a y in front."
+      },
+      {
+       "id": "ko-glides-yo",
+       "symbol": "ㅛ",
+       "example": "아니요",
+       "roman": "aniyo",
+       "meaning_vi": "không",
+       "meaning_en": "no",
+       "tip_vi": "ㅛ (yo) đọc như «i-ô» lướt nhanh; đuôi câu lịch sự 요 chính là âm này.",
+       "tip_en": "ㅛ (yo) is \"yo\"; the polite sentence ending yo is this sound."
+      },
+      {
+       "id": "ko-glides-wa",
+       "symbol": "ㅘ",
+       "example": "환자",
+       "roman": "hwanja",
+       "meaning_vi": "bệnh nhân",
+       "meaning_en": "patient",
+       "tip_vi": "ㅘ (wa) là ㅗ ghép với ㅏ, đọc như «oa».",
+       "tip_en": "ㅘ (wa) is ㅗ plus ㅏ, said \"wa\"."
+      },
+      {
+       "id": "ko-glides-wo",
+       "symbol": "ㅝ",
+       "example": "병원",
+       "roman": "byeongwon",
+       "meaning_vi": "bệnh viện",
+       "meaning_en": "hospital",
+       "tip_vi": "ㅝ (wo) là ㅜ ghép với ㅓ, đọc gần «uơ».",
+       "tip_en": "ㅝ (wo) is ㅜ plus ㅓ, like the wo of \"wonder\"."
+      },
+      {
+       "id": "ko-glides-ui",
+       "symbol": "ㅢ",
+       "example": "의사",
+       "roman": "uisa",
+       "meaning_vi": "bác sĩ",
+       "meaning_en": "doctor",
+       "tip_vi": "ㅢ (ui) đọc lướt từ «ư» sang «i».",
+       "tip_en": "ㅢ (ui) glides from ㅡ to ㅣ; keep the lips spread."
+      }
+     ]
+    },
+    {
+     "id": "ko-stops",
+     "vi": "Thường, bật hơi, căng: ㄱ và ㄷ",
+     "en": "Plain, aspirated, tense: ㄱ and ㄷ",
+     "items": [
+      {
+       "id": "ko-stops-g",
+       "symbol": "ㄱ",
+       "example": "가슴",
+       "roman": "gaseum",
+       "meaning_vi": "ngực",
+       "meaning_en": "chest",
+       "tip_vi": "ㄱ thường: nhẹ, gần như không bật hơi; đầu từ nghe giữa «c» và «g», giữa hai nguyên âm nghe như «g».",
+       "tip_en": "Plain ㄱ is soft with very little air: between k and g at the start of a word, g between vowels."
+      },
+      {
+       "id": "ko-stops-k",
+       "symbol": "ㅋ",
+       "example": "크다",
+       "roman": "keuda",
+       "meaning_vi": "to, lớn",
+       "meaning_en": "big",
+       "tip_vi": "ㅋ bật hơi mạnh: «k» kèm luồng hơi rõ, không phải âm xát «kh» của tiếng Việt.",
+       "tip_en": "ㅋ is a k with a strong puff of air, as in \"key\"."
+      },
+      {
+       "id": "ko-stops-kk",
+       "symbol": "ㄲ",
+       "example": "어깨",
+       "roman": "eokkae",
+       "meaning_vi": "vai",
+       "meaning_en": "shoulder",
+       "tip_vi": "ㄲ căng: đọc như «c» hay «k» tiếng Việt, gọn và chắc, không có hơi.",
+       "tip_en": "Tense ㄲ is a tight k with no air at all, as in \"sky\"."
+      },
+      {
+       "id": "ko-stops-d",
+       "symbol": "ㄷ",
+       "example": "다리",
+       "roman": "dari",
+       "meaning_vi": "chân",
+       "meaning_en": "leg",
+       "tip_vi": "ㄷ thường: nhẹ, gần như không bật hơi; đầu từ nghe giữa «t» và «đ».",
+       "tip_en": "Plain ㄷ is soft: between t and d at the start of a word, d between vowels."
+      },
+      {
+       "id": "ko-stops-t",
+       "symbol": "ㅌ",
+       "example": "토하다",
+       "roman": "tohada",
+       "meaning_vi": "nôn",
+       "meaning_en": "to vomit",
+       "tip_vi": "ㅌ bật hơi: đọc như «th» tiếng Việt.",
+       "tip_en": "ㅌ is a t with a strong puff of air, as in \"tie\"."
+      },
+      {
+       "id": "ko-stops-tt",
+       "symbol": "ㄸ",
+       "example": "딸",
+       "roman": "ttal",
+       "meaning_vi": "con gái",
+       "meaning_en": "daughter",
+       "tip_vi": "ㄸ căng: đọc như «t» tiếng Việt, chắc và không có hơi.",
+       "tip_en": "Tense ㄸ is a tight t with no air, as in \"sty\"."
+      }
+     ]
+    },
+    {
+     "id": "ko-stops-b",
+     "vi": "Thường, bật hơi, căng: ㅂ, ㅈ và ㅅ",
+     "en": "Plain, aspirated, tense: ㅂ, ㅈ and ㅅ",
+     "items": [
+      {
+       "id": "ko-stops-b-b",
+       "symbol": "ㅂ",
+       "example": "발",
+       "roman": "bal",
+       "meaning_vi": "bàn chân",
+       "meaning_en": "foot",
+       "tip_vi": "ㅂ thường: nhẹ, gần như không bật hơi; đầu từ nghe giữa «p» và «b».",
+       "tip_en": "Plain ㅂ is soft: between p and b at the start of a word."
+      },
+      {
+       "id": "ko-stops-b-p",
+       "symbol": "ㅍ",
+       "example": "팔",
+       "roman": "pal",
+       "meaning_vi": "cánh tay",
+       "meaning_en": "arm",
+       "tip_vi": "ㅍ bật hơi mạnh: «p» kèm luồng hơi, không đọc thành «ph»; chỉ khác 발 ở luồng hơi.",
+       "tip_en": "ㅍ is a p with a strong puff of air; only the air separates pal (arm) from bal (foot)."
+      },
+      {
+       "id": "ko-stops-b-pp",
+       "symbol": "ㅃ",
+       "example": "뼈",
+       "roman": "ppyeo",
+       "meaning_vi": "xương",
+       "meaning_en": "bone",
+       "tip_vi": "ㅃ căng: mím môi chắc rồi bật, như «p» trong «pin», không có hơi.",
+       "tip_en": "Tense ㅃ is a tight p with no air, as in \"spy\"."
+      },
+      {
+       "id": "ko-stops-b-j",
+       "symbol": "ㅈ",
+       "example": "주사",
+       "roman": "jusa",
+       "meaning_vi": "mũi tiêm",
+       "meaning_en": "injection",
+       "tip_vi": "ㅈ thường: nhẹ, nằm giữa «ch» và «j» tiếng Anh.",
+       "tip_en": "Plain ㅈ is soft, between ch and j."
+      },
+      {
+       "id": "ko-stops-b-ch",
+       "symbol": "ㅊ",
+       "example": "층",
+       "roman": "cheung",
+       "meaning_vi": "tầng",
+       "meaning_en": "floor",
+       "tip_vi": "ㅊ bật hơi: «ch» kèm luồng hơi mạnh, như ch tiếng Anh.",
+       "tip_en": "ㅊ is ch with a strong puff of air, as in \"cheese\"."
+      },
+      {
+       "id": "ko-stops-b-jj",
+       "symbol": "ㅉ",
+       "example": "왼쪽",
+       "roman": "oenjjok",
+       "meaning_vi": "bên trái",
+       "meaning_en": "left",
+       "tip_vi": "ㅉ căng: đọc như «ch» tiếng Việt, chắc và không có hơi.",
+       "tip_en": "Tense ㅉ is a tight ch with no air."
+      },
+      {
+       "id": "ko-stops-b-s",
+       "symbol": "ㅅ",
+       "example": "손",
+       "roman": "son",
+       "meaning_vi": "bàn tay",
+       "meaning_en": "hand",
+       "tip_vi": "ㅅ thường: «x» nhẹ, hơi thoát ra mềm.",
+       "tip_en": "Plain ㅅ is a soft, slightly breathy s."
+      },
+      {
+       "id": "ko-stops-b-ss",
+       "symbol": "ㅆ",
+       "example": "쓰다",
+       "roman": "sseuda",
+       "meaning_vi": "đắng; viết",
+       "meaning_en": "bitter; to write",
+       "tip_vi": "ㅆ căng: «x» mạnh và sắc, như «x» tiếng Việt đọc dứt khoát.",
+       "tip_en": "Tense ㅆ is a sharp, strong s with no breathiness."
+      }
+     ]
+    },
+    {
+     "id": "ko-batchim",
+     "vi": "Phụ âm cuối",
+     "en": "Final consonants",
+     "items": [
+      {
+       "id": "ko-batchim-k",
+       "symbol": "ㄱ = k",
+       "example": "목",
+       "roman": "mok",
+       "meaning_vi": "cổ, họng",
+       "meaning_en": "neck, throat",
+       "tip_vi": "ㄱ cuối: chặn hơi ở cuống lưỡi, không bật ra, giống «c» cuối tiếng Việt.",
+       "tip_en": "Final ㄱ is an unreleased k: stop the air and do not let it go."
+      },
+      {
+       "id": "ko-batchim-n",
+       "symbol": "ㄴ = n",
+       "example": "눈",
+       "roman": "nun",
+       "meaning_vi": "mắt",
+       "meaning_en": "eye",
+       "tip_vi": "ㄴ cuối đọc như «n» cuối tiếng Việt.",
+       "tip_en": "Final ㄴ is a plain n."
+      },
+      {
+       "id": "ko-batchim-t",
+       "symbol": "ㅅ ㅈ ㅊ ㅌ = t",
+       "example": "몇",
+       "roman": "myeot",
+       "meaning_vi": "mấy",
+       "meaning_en": "how many",
+       "tip_vi": "ㄷ, ㅅ, ㅈ, ㅊ, ㅌ, ㅎ đứng cuối đều đọc thành «t» không bật ra.",
+       "tip_en": "Final ㄷ, ㅅ, ㅈ, ㅊ, ㅌ and ㅎ are all said as an unreleased t."
+      },
+      {
+       "id": "ko-batchim-l",
+       "symbol": "ㄹ = l",
+       "example": "달",
+       "roman": "dal",
+       "meaning_vi": "tháng",
+       "meaning_en": "month",
+       "tip_vi": "ㄹ cuối đọc là «l»: đầu lưỡi chạm lợi và giữ lại; đừng đọc thành «n».",
+       "tip_en": "Final ㄹ is an l with the tongue tip held on the gum ridge; do not turn it into n."
+      },
+      {
+       "id": "ko-batchim-m",
+       "symbol": "ㅁ = m",
+       "example": "몸",
+       "roman": "mom",
+       "meaning_vi": "cơ thể",
+       "meaning_en": "body",
+       "tip_vi": "ㅁ cuối: khép môi như «m» cuối tiếng Việt.",
+       "tip_en": "Final ㅁ is m with the lips closed."
+      },
+      {
+       "id": "ko-batchim-p",
+       "symbol": "ㅂ ㅍ = p",
+       "example": "무릎",
+       "roman": "mureup",
+       "meaning_vi": "đầu gối",
+       "meaning_en": "knee",
+       "tip_vi": "ㅂ và ㅍ cuối đều đọc «p» khép môi, không bật ra.",
+       "tip_en": "Final ㅂ and ㅍ are both an unreleased p."
+      },
+      {
+       "id": "ko-batchim-ng",
+       "symbol": "ㅇ = ng",
+       "example": "병",
+       "roman": "byeong",
+       "meaning_vi": "bệnh",
+       "meaning_en": "illness",
+       "tip_vi": "ㅇ ở cuối đọc «ng»; ㅇ ở đầu âm tiết thì câm.",
+       "tip_en": "ㅇ is ng at the end of a syllable and silent at the start."
+      }
+     ]
+    },
+    {
+     "id": "ko-linking",
+     "vi": "Nối âm và biến âm",
+     "en": "Linking and sound changes",
+     "items": [
+      {
+       "id": "ko-linking-liaison",
+       "symbol": "ㄱ + ㅇ",
+       "example": "목이 아파요",
+       "roman": "mogi apayo",
+       "meaning_vi": "tôi đau họng",
+       "meaning_en": "my throat hurts",
+       "tip_vi": "Phụ âm cuối gặp nguyên âm thì nối sang âm tiết sau: 목이 đọc «mo-gi».",
+       "tip_en": "A final consonant moves over to a following vowel: the first word is said mo-gi."
+      },
+      {
+       "id": "ko-linking-double",
+       "symbol": "ㄵ + ㅇ",
+       "example": "앉으세요",
+       "roman": "anjeuseyo",
+       "meaning_vi": "mời ngồi",
+       "meaning_en": "please sit down",
+       "tip_vi": "Phụ âm cuối kép: âm thứ hai nối sang sau, 앉으 đọc «an-jeu».",
+       "tip_en": "With a double final consonant the second one moves over: say an-jeu."
+      },
+      {
+       "id": "ko-linking-nasal",
+       "symbol": "ㅂ + ㄴ",
+       "example": "감사합니다",
+       "roman": "gamsahamnida",
+       "meaning_vi": "cảm ơn",
+       "meaning_en": "thank you",
+       "tip_vi": "ㅂ đứng trước ㄴ đọc thành «m»: 합니다 đọc «ham-ni-da».",
+       "tip_en": "ㅂ before ㄴ turns into m: say ham-ni-da."
+      },
+      {
+       "id": "ko-linking-liquid",
+       "symbol": "ㄴ + ㄹ",
+       "example": "진료실",
+       "roman": "jillyosil",
+       "meaning_vi": "phòng khám bệnh",
+       "meaning_en": "consulting room",
+       "tip_vi": "ㄴ gặp ㄹ thì cả hai đọc thành «l»: 진료 đọc «jil-lyo».",
+       "tip_en": "ㄴ next to ㄹ becomes l as well: say jil-lyo."
+      },
+      {
+       "id": "ko-linking-aspiration",
+       "symbol": "ㅎ + ㄱ",
+       "example": "어떻게",
+       "roman": "eotteoke",
+       "meaning_vi": "thế nào",
+       "meaning_en": "how",
+       "tip_vi": "ㅎ gặp ㄱ, ㄷ, ㅈ thì nhập lại thành âm bật hơi: 떻게 đọc «tteo-ke».",
+       "tip_en": "ㅎ merges with ㄱ, ㄷ or ㅈ into the aspirated sound: say eo-tteo-ke."
+      },
+      {
+       "id": "ko-linking-silent-h",
+       "symbol": "ㅎ + ㅇ",
+       "example": "많이",
+       "roman": "mani",
+       "meaning_vi": "nhiều",
+       "meaning_en": "a lot",
+       "tip_vi": "ㅎ cuối đứng trước nguyên âm thì câm: 많이 đọc «ma-ni».",
+       "tip_en": "A final ㅎ is silent before a vowel: say ma-ni."
+      },
+      {
+       "id": "ko-linking-palatal",
+       "symbol": "ㅌ + 이",
+       "example": "같이",
+       "roman": "gachi",
+       "meaning_vi": "cùng nhau",
+       "meaning_en": "together",
+       "tip_vi": "ㅌ cuối gặp 이 thì đọc thành «chi»: 같이 đọc «ga-chi».",
+       "tip_en": "Final ㅌ before the vowel i is said chi: ga-chi."
+      }
+     ]
+    },
+    {
+     "id": "ko-rl",
+     "vi": "ㄹ và những chỗ dễ nhầm",
+     "en": "ㄹ and other easy slips",
+     "items": [
+      {
+       "id": "ko-rl-r",
+       "symbol": "ㄹ = r",
+       "example": "허리",
+       "roman": "heori",
+       "meaning_vi": "thắt lưng",
+       "meaning_en": "lower back",
+       "tip_vi": "ㄹ giữa hai nguyên âm: đầu lưỡi vỗ nhẹ một lần, gần «r» đọc lướt.",
+       "tip_en": "Between vowels ㄹ is a quick tap of the tongue, like the tt of American \"butter\"."
+      },
+      {
+       "id": "ko-rl-ll",
+       "symbol": "ㄹㄹ = ll",
+       "example": "빨리",
+       "roman": "ppalli",
+       "meaning_vi": "nhanh lên",
+       "meaning_en": "quickly",
+       "tip_vi": "Hai ㄹ liền nhau đọc thành «l» kéo dài.",
+       "tip_en": "Two ㄹ together make one long l."
+      },
+      {
+       "id": "ko-rl-si",
+       "symbol": "시 = si",
+       "example": "시간",
+       "roman": "sigan",
+       "meaning_vi": "giờ, thời gian",
+       "meaning_en": "hour, time",
+       "tip_vi": "ㅅ đứng trước ㅣ đọc gần «s» uốn lưỡi nhẹ, tuy phiên âm vẫn viết si.",
+       "tip_en": "ㅅ before ㅣ sounds like sh, although it is romanised si."
+      },
+      {
+       "id": "ko-rl-tense",
+       "symbol": "ㄱ + ㄱ",
+       "example": "약국",
+       "roman": "yakguk",
+       "meaning_vi": "nhà thuốc",
+       "meaning_en": "pharmacy",
+       "tip_vi": "Sau phụ âm cuối tắc, phụ âm kế tiếp tự căng lên: 약국 nghe như «yak-kkuk», nhưng phiên âm không ghi.",
+       "tip_en": "After a stop the next consonant is tensed, so this sounds like yak-kkuk; the romanisation does not show it."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "native_review": [
+  {
+   "id": "vi-tones-hoi",
+   "lang": "vi",
+   "why": "The dipping tone is described in a simplified way; northern and southern contours differ."
+  },
+  {
+   "id": "vi-tones-nga",
+   "lang": "vi",
+   "why": "The broken tone is the hardest to describe; a teacher should check the wording and the recorded example."
+  },
+  {
+   "id": "vi-d-d",
+   "lang": "vi",
+   "why": "The regional description (z in the north, y in the south) is simplified; central accents differ again."
+  },
+  {
+   "id": "vi-finals-ch",
+   "lang": "vi",
+   "why": "Final ch and nh are described from northern speech; southern speakers say them differently."
+  },
+  {
+   "id": "en-sibilants-z",
+   "lang": "en",
+   "why": "English z is compared with northern Vietnamese d; check that this helps southern learners too."
+  },
+  {
+   "id": "en-vowels-ar",
+   "lang": "en",
+   "why": "The vowel tips mix British and American reference points, and the look-alike words (slip, peel, food, pen) should be checked by an English teacher."
+  },
+  {
+   "id": "zh-tones-fourth",
+   "lang": "zh",
+   "why": "The four tones are compared with Vietnamese tones (ngang, sắc, hỏi, huyền); these are rough guides, not equivalents."
+  },
+  {
+   "id": "zh-sandhi-third-third",
+   "lang": "zh",
+   "why": "The romanisation keeps citation tones (as in the phrasebook); the spoken change is only in the tip. Check the wording of all four tone-change tips."
+  },
+  {
+   "id": "zh-retroflex-zh",
+   "lang": "zh",
+   "why": "zh, ch, sh, r are compared with southern Vietnamese tr, s, r; an approximation a Mandarin teacher should confirm."
+  },
+  {
+   "id": "zh-jqx-x",
+   "lang": "zh",
+   "why": "j, q, x are compared with Vietnamese ch and x; an approximation."
+  },
+  {
+   "id": "ko-vowels-eo",
+   "lang": "ko",
+   "why": "ㅓ and ㅡ are compared with Vietnamese o / ơ and ư, and ㅐ / ㅔ are said to sound alike today; check both statements."
+  },
+  {
+   "id": "ko-stops-g",
+   "lang": "ko",
+   "why": "The plain / aspirated / tense contrast is described by comparison with Vietnamese letters; a Korean teacher should check the tips of both consonant groups."
+  },
+  {
+   "id": "ko-stops-b-ss",
+   "lang": "ko",
+   "why": "쓰다 is not in the vocabulary; it was chosen because no listed word starts with ㅆ."
+  },
+  {
+   "id": "ko-rl-tense",
+   "lang": "ko",
+   "why": "Tensification is deliberately not written in the romanisation (as in the phrasebook); check the tip wording."
+  }
+ ]
+}
