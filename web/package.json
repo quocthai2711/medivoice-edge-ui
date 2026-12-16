@@ -6,6 +6,7 @@
   "description": "MediVoice Edge offline UI (served by src/web, built into web/dist).",
   "scripts": {
     "dev": "vite",
+    "dev:lan": "vite --host",
     "build": "tsc --noEmit && vite build",
     "build:android": "tsc --noEmit && vite build --outDir dist-android",
     "typecheck": "tsc --noEmit"
