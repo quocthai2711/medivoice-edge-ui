@@ -548,27 +548,15 @@
   display: none;
 }
 
-/* Người Điếc › Tập kí: the guide panel takes the right column (no microphone, no cards) */
+/* Người Điếc › Tập kí: vocab picker on top, reference video + camera side by side */
 [data-display="board"] .deaf.df-practicing,
 [data-display="panel"] .deaf.df-practicing {
-  grid-template-areas:
-    "head head"
-    "cam practice"
-    "cam practice";
-}
-[data-display="board"] .df-practicebox,
-[data-display="panel"] .df-practicebox {
-  grid-area: practice;
-  min-height: 0;
-  overflow: auto;
-}
-[data-display="panel"] .df-practicebox {
-  padding: 10px;
+  display: flex;
+  flex-direction: column;
   gap: 8px;
+  height: 100%;
 }
-[data-display="panel"] .pr-name {
-  font-size: 24px;
-}
-[data-display="panel"] .pr-verdict-line {
-  font-size: 20px;
+[data-display="board"] .deaf.df-practicing .df-cambox,
+[data-display="panel"] .deaf.df-practicing .df-cambox {
+  grid-area: auto;
 }

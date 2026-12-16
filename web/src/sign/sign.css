@@ -25,6 +25,110 @@
   gap: 8px;
 }
 
+/* Output language expandable capsule: phone-only (PC & Tablet keep full segmented bar) */
+.df-out-capsule {
+  display: none;
+  position: relative;
+  min-height: 38px;
+}
+.df-out-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 34;
+  background: rgba(19, 32, 58, 0.2);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.df-out-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 12px 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--paper);
+  color: var(--cobalt-deep);
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: var(--shadow-1);
+  transition: transform 0.12s var(--ease-out), border-color 0.15s var(--ease-out);
+}
+.df-out-pill:active {
+  transform: scale(0.95);
+}
+.df-out-expanded {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 35;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 38px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--paper);
+  box-shadow: 0 12px 30px rgba(19, 32, 58, 0.2);
+  transform-origin: right center;
+  animation: df-pill-in 0.18s var(--ease-out);
+}
+@keyframes df-pill-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+.df-out-expanded button {
+  min-height: 32px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.14s var(--ease-out), color 0.14s var(--ease-out), transform 0.12s var(--ease-out);
+}
+.df-out-expanded button:active {
+  transform: scale(0.94);
+}
+.df-out-expanded button[aria-pressed="true"] {
+  background: var(--cobalt);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(31, 91, 216, 0.25);
+}
+
+/* Phone-only: move Bộ kí hiệu to Settings, render Ngôn ngữ đầu ra as sleek capsule pill */
+@media (max-width: 700px), (orientation: landscape) and (max-height: 520px) and (max-width: 1000px) {
+  .shell .df-pick-pack {
+    display: none;
+  }
+  .shell .df-pick-out {
+    width: auto;
+    margin-left: auto;
+  }
+  .shell .df-pick-out > .field-label,
+  .shell .df-pick-out > .df-out-seg {
+    display: none;
+  }
+  .shell .df-out-capsule {
+    display: inline-flex;
+    align-items: center;
+  }
+  .shell .df-langs {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    flex-wrap: nowrap;
+  }
+}
+
 .df-top {
   display: grid;
   grid-template-columns: minmax(0, 1.75fr) minmax(280px, 1fr);
@@ -440,45 +544,302 @@
 }
 
 /* ------------------------------------------------------------ Tập kí
-   The camera (left) and the chosen sign as the guide shows it (right): animation, ① Bắt đầu /
-   ② Kết thúc pictures, numbered steps. Under the camera, what the model read. */
+   Top: compact vocabulary picker.
+   Main stage (.pr-dual-stage): ALWAYS shows BOTH the reference video AND live camera together:
+   - Portrait (phone / iPad): 1 on top (video), 1 on bottom (camera), both fitting inside viewport.
+   - Landscape (phone / iPad / laptop): 1 on left (video), 1 on right (camera). */
 .df-pick[hidden] {
   display: none;
 }
-.df-top.df-top-practice {
-  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 1fr);
+.deaf.df-practicing {
+  height: 100%;
+  overflow: hidden;
+  gap: 8px;
 }
-@media (max-width: 1000px), (orientation: portrait) and (max-width: 1200px) {
-  .df-top.df-top-practice {
-    grid-template-columns: minmax(0, 1fr);
-  }
+.deaf.df-practicing .df-head {
+  flex: none;
+  gap: 8px 14px;
 }
-.df-practicebox {
-  gap: 10px;
+.deaf.df-practicing .page-title {
+  font-size: 20px;
+}
+.pr-topbar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px 14px;
+  flex-wrap: wrap;
 }
 .pr-nav {
   display: flex;
   align-items: center;
   gap: 6px;
-}
-.pr-nav .btn {
-  min-width: 44px;
-  min-height: 44px;
-  padding: 0;
-  justify-content: center;
-}
-.pr-select {
   flex: 1;
   min-width: 0;
-  min-height: 44px;
-  padding: 0 10px;
+  max-width: 460px;
+}
+.pr-nav > .btn {
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0;
+  justify-content: center;
+  flex: none;
+}
+.pr-select-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 40px;
   border: 1px solid var(--line-strong);
-  border-radius: 12px;
+  border-radius: 11px;
   background: var(--paper);
+}
+.pr-select-wrap:focus-within {
+  border-color: var(--cobalt);
+  box-shadow: 0 0 0 3px rgba(31, 91, 216, 0.16);
+}
+.pr-select-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 11px 0 12px;
   color: var(--ink);
-  font: inherit;
-  font-size: 16px;
+  font-size: 15.5px;
   font-weight: 600;
+  pointer-events: none;
+}
+.pr-select-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pr-select-face svg {
+  flex: none;
+  color: var(--ink-3);
+}
+.pr-select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  margin: 0;
+  border: 0;
+  font: inherit;
+}
+
+/* Dual stage: left/right in landscape & desktop, top/bottom in portrait */
+.pr-dual-stage {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 12px;
+  align-items: stretch;
+}
+.deaf.df-practicing .df-box {
+  min-height: 0;
+  padding: 10px;
+  gap: 8px;
+}
+.deaf.df-practicing .df-cam {
+  flex: 1;
+  min-height: 0;
+  aspect-ratio: auto;
+  height: 100%;
+}
+
+/* Reference video panel */
+.pr-ref-box {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.pr-ref-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 28px;
+}
+.pr-ref-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+}
+.pr-ref-badge {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--cobalt-tint);
+  color: var(--cobalt-deep);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.pr-ref-name {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pr-ref-tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+.btn-xs {
+  min-height: 28px;
+  padding: 0 8px;
+  font-size: 12px;
+  border-radius: 7px;
+}
+.pr-ref-tools .btn[aria-pressed="true"] {
+  border-color: var(--cobalt);
+  background: var(--cobalt-tint);
+  color: var(--cobalt-deep);
+}
+.pr-ref-media {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  border-radius: var(--radius);
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  display: flex;
+}
+.pr-stage-fill {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 88px;
+  gap: 6px;
+  padding: 6px;
+}
+.pr-anim-fill {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: block;
+  object-fit: contain;
+  border-radius: 10px;
+}
+.pr-keys-compact {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 6px;
+  min-height: 0;
+}
+.pr-keys-compact figure {
+  position: relative;
+  margin: 0;
+  min-height: 0;
+  border-radius: 8px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.pr-keys-compact canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.pr-keys-compact figcaption {
+  position: absolute;
+  top: 3px;
+  left: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-3);
+}
+.pr-steps-popover {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.96);
+  padding: 12px 14px;
+  overflow-y: auto;
+}
+.pr-ref-placeholder {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px;
+  text-align: center;
+  color: var(--ink-3);
+}
+.pr-ref-placeholder strong {
+  font-size: 20px;
+  color: var(--ink);
+}
+.pr-ref-placeholder span {
+  font-size: 12.5px;
+  max-width: 32ch;
+}
+
+/* Portrait phone & portrait tablet: ALWAYS 2 equal stacked boxes (video TOP, camera BOTTOM) */
+@media (orientation: portrait) {
+  .pr-dual-stage {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px;
+  }
+}
+/* Landscape phone (short height): ultra-compact top controls so left video + right camera get maximum height */
+@media (orientation: landscape) and (max-height: 520px) {
+  .deaf.df-practicing {
+    padding-top: 8px;
+    padding-bottom: 8px;
+    gap: 6px;
+  }
+  .deaf.df-practicing .page-title,
+  .deaf.df-practicing .df-guide-link {
+    display: none;
+  }
+  .pr-dual-stage {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .pr-nav > .btn,
+  .pr-select-wrap {
+    height: 36px;
+    min-height: 36px;
+  }
+}
+@media (max-width: 700px) {
+  .deaf.df-practicing {
+    padding: 8px 10px 10px;
+    gap: 6px;
+  }
+  .deaf.df-practicing .page-title,
+  .deaf.df-practicing .df-guide-link,
+  .deaf.df-practicing .df-pick > .field-label {
+    display: none;
+  }
+  .deaf.df-practicing .df-langs {
+    gap: 6px;
+  }
+  .pr-nav {
+    max-width: none;
+  }
+  .pr-stage-fill {
+    grid-template-columns: minmax(0, 1fr) 72px;
+  }
 }
 .pr-filter {
   display: flex;

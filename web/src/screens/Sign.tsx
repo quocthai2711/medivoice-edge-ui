@@ -6,7 +6,7 @@
 // large type below, no "who said it" label.
 
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Camera, CameraOff, Eraser, Hand, Mic, Moon, Pill, Send, Siren, Square, Sun, Sunrise, Sunset, TriangleAlert, Undo2, Users, X } from "lucide-react";
+import { Camera, CameraOff, ChevronDown, Eraser, Globe, Hand, Mic, Moon, Pill, Send, Siren, Square, Sun, Sunrise, Sunset, TriangleAlert, Undo2, Users, X } from "lucide-react";
 import { LANG_VI, post, type Snapshot, type Turn } from "../api";
 import { Dots, SafetyLine, act, toast } from "../ui";
 import { useCamera } from "../health/camera";
@@ -17,13 +17,12 @@ import { CONCEPT, CONCEPTS, LANGS, type Lang, type Pack, gloss, packById } from 
 import { type LiveView, SignLive } from "../sign/live.ts";
 import type { NeuralRecognizer } from "../sign/neural.ts";
 import { loadModel, signModelId } from "../sign/models.ts";
-import { GUIDE_URL } from "../sign/guideData.ts";
 import { signStatus, type SignStatus } from "../sign/store.ts";
 import { route } from "../sign/text.ts";
 import { type LiveSign, changed, decodeSentence } from "../sign/stream.ts";
 import type { Candidate, FrameObs, Recognition } from "../sign/types.ts";
 import "../sign/sign.css";
-import { type Practice, PracticePanel, PracticeResult, usePractice } from "./SignPractice";
+import { type Practice, PracticeResult, PracticeTopBar, PracticeVideoBox, usePractice } from "./SignPractice";
 
 /** The two sign languages this screen serves (trained models). */
 const SIGN_PACKS = ["vsl", "asl"] as const;
@@ -101,8 +100,37 @@ export function SignScreen({ snap, history }: { snap: Snapshot; history: Turn[] 
   const recording = snap.recording.active;
 
   const [mode, setMode] = useState<Mode>("talk");
+  const [outOpen, setOutOpen] = useState(false);
   useEffect(() => remember("mv.sign.pack", packId), [packId]);
   useEffect(() => remember("mv.sign.out", out), [out]);
+  useEffect(() => {
+    const onPack = (e: Event) => {
+      const next = (e as CustomEvent<SignPack>).detail;
+      if (SIGN_PACKS.includes(next)) setPackId(next);
+    };
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === "mv.sign.pack" && e.newValue && SIGN_PACKS.includes(e.newValue as SignPack)) {
+        setPackId(e.newValue as SignPack);
+      }
+    };
+    window.addEventListener("mv-sign-pack", onPack);
+    window.addEventListener("storage", onStorage);
+    return () => {
+      window.removeEventListener("mv-sign-pack", onPack);
+      window.removeEventListener("storage", onStorage);
+    };
+  }, []);
+  useEffect(() => {
+    if (!outOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOutOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [outOpen]);
+  useEffect(() => {
+    if (mode === "practice") setOutOpen(false);
+  }, [mode]);
   useEffect(() => {
     void act(signStatus).then((s) => s && setStatus(s));
   }, []);
@@ -256,33 +284,68 @@ export function SignScreen({ snap, history }: { snap: Snapshot; history: Turn[] 
               </button>
             ))}
           </div>
-          <div className="df-pick">
-            <span className="field-label">{mode === "practice" ? "Ngôn ngữ kí hiệu" : "Người bệnh kí"}</span>
-            <div className="segmented segmented-sm" role="radiogroup" aria-label="Ngôn ngữ kí hiệu">
+          <div className="df-pick df-pick-pack">
+            <span className="field-label">Bộ kí hiệu</span>
+            <div className="segmented segmented-sm" role="radiogroup" aria-label="Bộ kí hiệu">
               {SIGN_PACKS.map((id) => (
                 <button key={id} role="radio" aria-checked={packId === id} aria-pressed={packId === id} onClick={() => setPackId(id)} title={packById(id).name}>
                   {id === "vsl" ? "Kí hiệu Việt" : "Kí hiệu Mỹ (ASL)"}
                 </button>
               ))}
             </div>
-            <a className="df-guide-link" href={`${GUIDE_URL}#${packId}`} target="_blank" rel="noreferrer">
-              Hướng dẫn động tác
-            </a>
           </div>
-          <div className="df-pick" hidden={mode === "practice"}>
-            <span className="field-label">Bác sĩ nói</span>
-            <div className="segmented segmented-sm" role="radiogroup" aria-label="Ngôn ngữ của bác sĩ">
+          <div className="df-pick df-pick-out" hidden={mode === "practice"}>
+            <span className="field-label">Ngôn ngữ đầu ra</span>
+            <div className="segmented segmented-sm df-out-seg" role="radiogroup" aria-label="Ngôn ngữ đầu ra">
               {LANGS.map((l) => (
                 <button key={l} role="radio" aria-checked={out === l} aria-pressed={out === l} onClick={() => setOut(l)} title={LANG_VI[l]}>
                   {LANG_SHORT_VI[l]}
                 </button>
               ))}
             </div>
+
+            <div className={`df-out-capsule${outOpen ? " is-open" : ""}`}>
+              {outOpen && <div className="df-out-scrim" onClick={() => setOutOpen(false)} aria-hidden />}
+              {!outOpen ? (
+                <button
+                  type="button"
+                  className="df-out-pill"
+                  aria-expanded={false}
+                  aria-label="Chọn ngôn ngữ đầu ra"
+                  onClick={() => setOutOpen(true)}
+                >
+                  <Globe size={15} aria-hidden />
+                  <span>{LANG_SHORT_VI[out]}</span>
+                  <ChevronDown size={14} aria-hidden />
+                </button>
+              ) : (
+                <div className="df-out-expanded" role="radiogroup" aria-label="Ngôn ngữ đầu ra">
+                  {LANGS.map((l) => (
+                    <button
+                      key={l}
+                      type="button"
+                      role="radio"
+                      aria-checked={out === l}
+                      aria-pressed={out === l}
+                      onClick={() => {
+                        setOut(l);
+                        setOutOpen(false);
+                      }}
+                    >
+                      {LANG_SHORT_VI[l]}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </header>
 
-      <div className={`df-top${mode === "practice" ? " df-top-practice" : ""}`}>
+      {mode === "practice" && <PracticeTopBar p={practice} />}
+
+      <div className={mode === "practice" ? "pr-dual-stage" : "df-top"}>
+        {mode === "practice" && <PracticeVideoBox p={practice} />}
         <CameraBox
           pack={pack}
           out={out}
@@ -293,15 +356,12 @@ export function SignScreen({ snap, history }: { snap: Snapshot; history: Turn[] 
           canvasRef={canvasRef}
           view={view}
           live={live}
-          neural={neural}
           hasModel={hasModel}
           sendPatient={sendPatient}
           busy={snap.busy}
           practice={mode === "practice" ? practice : null}
         />
-        {mode === "practice" ? (
-          <PracticePanel p={practice} />
-        ) : (
+        {mode !== "practice" && (
           <MicBox snap={snap} out={out} toggleMic={toggleMic} sendDoctor={sendDoctor} medOpen={medOpen} setMedOpen={setMedOpen} />
         )}
       </div>
@@ -327,7 +387,6 @@ function CameraBox({
   canvasRef,
   view,
   live,
-  neural,
   hasModel,
   sendPatient,
   busy,
@@ -342,7 +401,6 @@ function CameraBox({
   canvasRef: React.RefObject<HTMLCanvasElement | null>;
   view: LiveView;
   live: SignLive;
-  neural: NeuralRecognizer | null;
   hasModel: boolean;
   sendPatient: (spoken: string, outText: string | null, urgent?: boolean) => Promise<void>;
   busy: boolean;
@@ -506,10 +564,10 @@ function CameraBox({
               <Hand size={44} aria-hidden />
               <p>
                 {!hasModel
-                  ? `Chưa có model nhận ${pack.short} trên máy này.`
-                    : practice
-                    ? `Bật camera rồi kí ${pack.short} theo hình bên cạnh. Hình chỉ xử lý trên máy, không lưu video.`
-                    : `Người bệnh kí ${pack.short} trước camera. Hình chỉ xử lý trên máy, không lưu video.`}
+                  ? `Chưa có model ${pack.short}`
+                  : practice
+                    ? `Bật camera để tập kí ${pack.short}`
+                    : `Kí ${pack.short} trước camera`}
               </p>
               <button className="btn btn-primary btn-lg" onClick={() => void startCamera()} disabled={!hasModel}>
                 <Camera size={20} aria-hidden /> Bật camera
@@ -567,22 +625,21 @@ function CameraBox({
       </div>
 
       {practice ? (
-        <>
-          <PracticeResult p={practice} hasModel={hasModel} />
-        </>
+        <PracticeResult p={practice} hasModel={hasModel} />
       ) : (
         <>
-          <div className="df-tokens" aria-live="polite">
-            {!items.length && !splitting && <span className="df-placeholder">Kí xong thì hạ tay xuống; kí hiệu nhận được hiện ở đây.</span>}
-            {splitting && (
-              <span className="df-muted">
-                <Dots label="đang tách" /> Đang tách câu…
-              </span>
-            )}
-            {items.map((t) => (
-              <TokenChip key={t.id} t={t} pack={pack} onAlt={setAlt} onRemove={(id) => setItems((p) => p.filter((x) => x.id !== id))} />
-            ))}
-          </div>
+          {(items.length > 0 || splitting) && (
+            <div className="df-tokens" aria-live="polite">
+              {splitting && (
+                <span className="df-muted">
+                  <Dots label="đang tách" /> Đang tách câu…
+                </span>
+              )}
+              {items.map((t) => (
+                <TokenChip key={t.id} t={t} pack={pack} onAlt={setAlt} onRemove={(id) => setItems((p) => p.filter((x) => x.id !== id))} />
+              ))}
+            </div>
+          )}
           {pending && pending.nbest.length > 0 && (
             <div className="df-pending">
               <span>Chưa chắc. Có phải:</span>
@@ -631,15 +688,6 @@ function CameraBox({
             />
           </div>
         </>
-      )}
-      {neural && (
-        <p className="df-model">
-          {`Model ${pack.short} đơn giản: ${neural.size.toLocaleString("vi")} kí hiệu`}
-          {neural.meta.si_source && neural.meta.test_by_source?.[neural.meta.si_source]
-            ? ` · đúng ${Math.round(neural.meta.test_by_source[neural.meta.si_source].top1_own * 100)}% với người kí chưa gặp`
-            : " · số đo chưa tách theo người kí"}
-          {neural.meta.marks ? ` · ${Object.keys(neural.meta.marks.signs).length} kí hiệu có động tác thêm, xem Hướng dẫn động tác` : ""}
-        </p>
       )}
     </section>
   );
@@ -707,7 +755,7 @@ function MicBox({
           {rec.active ? <Square size={40} aria-hidden /> : <Mic size={48} aria-hidden />}
         </button>
         <div className="df-mic-label">{rec.active ? `Đang nghe · ${Math.floor(rec.elapsed_s)} s` : snap.busy ? "Đang dịch…" : `Bác sĩ nói tiếng ${LANG_SHORT_VI[out]}`}</div>
-        <div className="df-muted">{rec.active ? "Bấm lần nữa khi nói xong" : "Bấm micro thì camera tạm dừng"}</div>
+        {rec.active && <div className="df-muted">Bấm lần nữa khi nói xong</div>}
       </div>
       <input
         className="df-input-line"
@@ -748,7 +796,6 @@ function Feed({ feed, history, spoken, out }: { feed: FeedEntry[]; history: Turn
         {!feed.length ? (
           <div className="conv-empty">
             <strong>Chưa có câu nào</strong>
-            <p>Mỗi câu thành một thẻ: câu gốc ở trên, bản dịch chữ lớn ở dưới.</p>
           </div>
         ) : (
           <ol className="conv-list">
