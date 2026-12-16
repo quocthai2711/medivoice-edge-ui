@@ -64,9 +64,7 @@ export function ConversationView({
               <span className="conv-count">{history.length} câu đã dịch</span>
             </>
           ) : (
-            <span className="conv-idle">
-              {`Nghe cả tiếng Việt và ${otherLang}, tự tách câu, dịch và đọc to.`}
-            </span>
+            <span className="conv-idle">{`Việt ⇄ ${LANG_NAME[(snap.pair || "vi-en").split("-")[1]] ?? "Anh"}`}</span>
           )}
         </div>
         <div className="conv-actions">
@@ -137,7 +135,6 @@ function ConvIntro({ pair }: { pair: string }) {
   const seat = (code: string, cls: string) => (
     <div className={`seat ${cls}`}>
       <b translate="no">{NATIVE[code] ?? code}</b>
-      <small>{code === "vi" ? "Một người nói tiếng Việt" : `Một người nói tiếng ${LANG_NAME[code] ?? code}`}</small>
     </div>
   );
   return (
@@ -145,26 +142,20 @@ function ConvIntro({ pair }: { pair: string }) {
       <div className="conv-seats">
         {seat(a ?? "vi", "seat-a")}
         <span className="seat-link" aria-hidden>
-          <ArrowLeftRight size={26} />
+          <ArrowLeftRight size={24} />
         </span>
         {seat(b ?? "en", "seat-b")}
       </div>
-      <p className="conv-tips">
-        {"Bấm Bắt đầu nghe (F1) rồi hai người nói lần lượt, mỗi người một thứ tiếng. Máy tự nhận ai đang nói tiếng nào, dịch và đọc cho người kia."}
-      </p>
     </div>
   );
 }
 
 /** Listening, no sentence yet: a microphone ring that follows the real input level. */
-function ConvListening({ otherLang, hearing }: { otherLang: string; hearing: boolean }) {
+function ConvListening({ hearing }: { otherLang?: string; hearing: boolean }) {
   return (
     <div className={`conv-listen ${hearing ? "is-hearing" : ""}`}>
       <ListenOrb />
-      <strong>{hearing ? "Đang nghe một câu…" : "Đang nghe… cứ nói tự nhiên"}</strong>
-      <p>
-        {`Nghe tiếng Việt và ${otherLang}. Nói xong một câu, ngừng khoảng nửa giây để máy tách câu và dịch.`}
-      </p>
+      <strong>{hearing ? "Đang nghe…" : "Sẵn sàng nghe"}</strong>
     </div>
   );
 }

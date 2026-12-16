@@ -7,7 +7,6 @@ import {
   AudioLines,
   Copy,
   Download,
-  FileAudio,
   Headphones,
   Siren,
   Square,
@@ -22,12 +21,6 @@ import "../longform/longform.css";
 
 type Props = { snap: Snapshot };
 const NO_SENTENCES: LFSentence[] = [];
-
-const SPEEDS: [number, string][] = [
-  [1, "×1 như đang nói"],
-  [2, "×2"],
-  [0, "Nhanh nhất"],
-];
 
 function useSourceLang(pair: string): [string, (l: string) => void] {
   const langs = pair.split("-");
@@ -58,8 +51,6 @@ export default function LongFormScreen({ snap }: Props) {
   const lf = useLongForm();
   const pair = snap.pair || "vi-en";
   const [lang, setLang] = useSourceLang(pair);
-  const [speed, setSpeed] = useState(1);
-  const fileRef = useRef<HTMLInputElement>(null);
   const feed = useRef<HTMLDivElement>(null);
   const { pinned, follow } = useFollowFeed(feed, 160);
   const [busy, setBusy] = useState(false);
@@ -79,22 +70,6 @@ export default function LongFormScreen({ snap }: Props) {
   };
   const stop = () => act(() => post("/api/longform/stop"));
   const toggle = () => (active ? void stop() : void start());
-
-  const upload = async (file: File) => {
-    setBusy(true);
-    try {
-      const res = await fetch(
-        `/api/longform/file?name=${encodeURIComponent(file.name)}&lang=${lang}&speed=${speed}`,
-        { method: "POST", headers: { "Content-Type": "application/octet-stream" }, body: file },
-      );
-      if (!res.ok) {
-        const d = (await res.json().catch(() => null)) as { message?: string; detail?: string } | null;
-        toast(d?.message || d?.detail || `Lỗi máy chủ (${res.status})`);
-      }
-    } finally {
-      setBusy(false);
-    }
-  };
 
   // F1 = start / stop (this screen owns F1 in Đoạn dài); Esc also stops reading aloud.
   // One window listener for the screen's life; it calls the handler of the latest render.
@@ -155,48 +130,10 @@ export default function LongFormScreen({ snap }: Props) {
                   </button>
                 ))}
               </div>
-              <span className="conv-idle">
-                Một người nói liền một đoạn dài. App tự tách câu theo <strong>ý câu và chỗ ngừng</strong>, dịch từng
-                câu sang tiếng {LANG_NAME[target] ?? target} ngay khi câu xong.
-              </span>
             </div>
           )}
         </div>
         <div className="conv-actions">
-          {!active && (
-            <>
-              <label className="lf-speed" title="Tốc độ phát file vào bộ tách câu">
-                <span>File:</span>
-                <select value={speed} onChange={(e) => setSpeed(Number(e.target.value))} aria-label="Tốc độ phát file">
-                  {SPEEDS.map(([v, label]) => (
-                    <option key={v} value={v}>
-                      {label}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <button
-                className="btn btn-quiet btn-lg"
-                disabled={otherBusy || busy}
-                onClick={() => fileRef.current?.click()}
-                title="Nạp một file WAV dài (bài nói, lời dặn đã ghi âm) và dịch như đang nghe trực tiếp"
-              >
-                <FileAudio size={19} aria-hidden />
-                Nạp file WAV
-              </button>
-              <input
-                ref={fileRef}
-                type="file"
-                accept=".wav,.flac,.ogg,audio/wav,audio/x-wav,audio/flac,audio/ogg"
-                hidden
-                onChange={(e) => {
-                  const f = e.target.files?.[0];
-                  e.target.value = "";
-                  if (f) void upload(f);
-                }}
-              />
-            </>
-          )}
           <button
             className={`btn btn-lg ${active ? "btn-stop" : "btn-rec"}`}
             onClick={toggle}
@@ -252,10 +189,6 @@ export default function LongFormScreen({ snap }: Props) {
                   ? "Đang nghe… cứ nói liền mạch"
                   : "Chưa có đoạn nào"}
             </strong>
-            <p>
-              Câu gốc bên trái, bản dịch bên phải, xếp theo đoạn. Câu đang nói hiện màu xám; câu dịch “tạm” ở chỗ ngừng
-              có thể được sửa một lần khi người nói nói tiếp.
-            </p>
           </div>
         ) : (
           <div className="lf-doc">
@@ -448,11 +381,7 @@ function Footer({ lf, finals }: { lf: LFState | null; finals: number }) {
             </span>
             {st.simulated && <span className="chip chip-warn">giả lập</span>}
           </>
-        ) : (
-          <span className="lf-hint">
-            Mặc định chỉ hiện chữ khi đang nghe (loa đọc sẽ lọt vào micro). Nghe xong bấm Đọc bản dịch.
-          </span>
-        )}
+        ) : null}
       </div>
       <div className="lf-out">
         <label className="lf-switch" title="Đọc từng câu ngay khi dịch xong. Chỉ bật khi người nói đeo tai nghe.">

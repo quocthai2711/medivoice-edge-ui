@@ -1,7 +1,9 @@
 import { Suspense, memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
+  ArrowLeftRight,
+  ArrowRight,
   AudioLines,
-  FileAudio,
+  ChevronDown,
   FileText,
   Keyboard,
   Maximize2,
@@ -10,12 +12,12 @@ import {
   RotateCcw,
   ScrollText,
   Square,
-  Type,
   Volume2,
+  X,
 } from "lucide-react";
 import { LANG_NAME, LANG_VI, ms, post, type Outcome, type Pair, type Snapshot, type Turn } from "../api";
 import { getMeter, subscribeMeter, type Meter } from "../live";
-import { Dots, SafetyLine, Stamp, act, lazyScreen, openStage, useNoSafetyGate } from "../ui";
+import { BrandMark, Dots, SafetyLine, Stamp, act, lazyScreen, openStage, useNoSafetyGate } from "../ui";
 import { openSummary, sheetOpen } from "../clinical/bus";
 import { EmergencyNote, isAlert } from "../clinical/Emergency";
 import { ConversationView } from "./Conversation";
@@ -23,25 +25,18 @@ import { SaveTurn } from "../learn/SaveTurnSlot";
 
 export type TranslateMode = "single" | "conversation" | "longform";
 export const TRANSLATE_MODES: TranslateMode[] = ["single", "conversation", "longform"];
-type SingleTab = "live" | "files";
 
-// "Đoạn dài" (one speaker, a long passage) is its own screen, screens/LongForm.tsx, and
-// "Nạp file WAV" its own panel, screens/Batch.tsx: both are separate chunks, fetched when first
-// opened or when the browser is idle (App calls preloadTranslateParts). Like Hội thoại, Đoạn dài
-// has no pair or direction control here: the pair comes from Cài đặt, the source language is
-// chosen inside that screen.
 const LongFormScreen = lazyScreen(() => import("./LongForm").then((m) => m.default));
-const BatchPanel = lazyScreen(() => import("./Batch").then((m) => m.BatchPanel));
 
 export function preloadTranslateParts(): Promise<unknown> {
-  return Promise.all([LongFormScreen.preload(), BatchPanel.preload()]);
+  return LongFormScreen.preload();
 }
 
 function LongFormPending() {
   return (
     <div className="conv-empty longform-pending" role="status">
-      <strong>Đoạn dài · đang chuẩn bị</strong>
-      <p>Một người nói liền một đoạn dài; app tự tách câu, dịch và đọc. Cặp ngôn ngữ lấy từ Cài đặt.</p>
+      <Dots label="đang mở" />
+      <strong>Đang mở Đoạn dài…</strong>
     </div>
   );
 }
@@ -65,9 +60,6 @@ export function TranslateScreen({
   mode: TranslateMode;
   setMode: (m: TranslateMode) => void;
 }) {
-  const [tab, setTab] = useState<SingleTab>(() =>
-    new URLSearchParams(window.location.search).get("tab") === "files" ? "files" : "live",
-  );
   const draftRef = useRef<() => string>(() => "");
   const spaceDown = useRef<{ at: number; started: boolean } | null>(null);
   const contActive = snap.continuous.active;
@@ -80,11 +72,7 @@ export function TranslateScreen({
   );
   const toggleRecord = useCallback(() => void record("toggle"), [record]);
   const translate = useCallback(() => void act(() => post("/api/translate/text", { text: draftRef.current() })), []);
-  const swap = () => act(() => post("/api/translate/direction", {}));
-  const setDirection = useCallback(
-    (direction: string) => void act(() => post("/api/translate/direction", { direction })),
-    [],
-  );
+  const swap = useCallback(() => act(() => post("/api/translate/direction", {})), []);
   const escape = () => {
     if (snap.speaking) void act(() => post("/api/translate/stop_audio"));
     else if (BUSY.has(snap.stage)) void act(() => post("/api/translate/cancel"));
@@ -93,25 +81,22 @@ export function TranslateScreen({
     const stopping = contActive;
     const run = snap.conv_run;
     const res = await act(() => post(stopping ? "/api/conversation/stop" : "/api/conversation/start"));
-    // Dừng: the visit summary of this conversation opens straight away.
     if (stopping && res && run) openSummary({ after: run.after, origin: "conversation" });
     return res;
   };
 
   // Keyboard: F1/Space speak, F2 swap, F3 or Ctrl+Enter translate, Esc stop/cancel, Ctrl+M mode.
-  // The window listeners are attached once and call the handlers of the latest render.
   const keys = useRef<{ down: (e: KeyboardEvent) => void; up: (e: KeyboardEvent) => void } | null>(null);
   useLayoutEffect(() => {
     const down = (e: KeyboardEvent) => {
-      if (sheetOpen()) return; // the visit summary sheet owns the keyboard
+      if (sheetOpen()) return;
       const typing = isTypingTarget(e.target);
       const ctrlM = (e.key === "m" || e.key === "M") && e.ctrlKey;
-      // Đoạn dài owns its own keys; only Esc (stop audio) and Ctrl+M stay global.
       if (mode === "longform" && e.key !== "Escape" && !ctrlM) return;
       if (e.key === "F1") {
         e.preventDefault();
         if (mode === "conversation") void toggleConversation();
-        else if (tab === "live") void record("toggle");
+        else void record("toggle");
         return;
       }
       if (e.key === "F2") {
@@ -121,7 +106,7 @@ export function TranslateScreen({
       }
       if (e.key === "F3" || (e.key === "Enter" && (e.ctrlKey || e.metaKey))) {
         e.preventDefault();
-        if (mode === "single" && tab === "live") translate();
+        if (mode === "single") translate();
         return;
       }
       if (e.key === "Escape") {
@@ -145,7 +130,6 @@ export function TranslateScreen({
           void toggleConversation();
           return;
         }
-        if (tab !== "live") return;
         if (recording) {
           spaceDown.current = null;
           void record("stop");
@@ -159,8 +143,6 @@ export function TranslateScreen({
       if (e.code !== "Space" || mode !== "single") return;
       const d = spaceDown.current;
       spaceDown.current = null;
-      // Held down = push-to-talk: releasing ends the sentence. A quick tap keeps listening
-      // until the speaker stops (auto end-of-speech) or Space is pressed again.
       if (d?.started && performance.now() - d.at > 600) void record("stop");
     };
     keys.current = { down, up };
@@ -176,6 +158,7 @@ export function TranslateScreen({
     };
   }, []);
 
+  const pairLocked = contActive || batchRunning || BUSY_STAGES.has(snap.stage);
 
   return (
     <div className="translate">
@@ -185,48 +168,21 @@ export function TranslateScreen({
         contActive={contActive}
         batchRunning={batchRunning}
         pairs={snap.pairs}
-        pairLocked={contActive || batchRunning || BUSY_STAGES.has(snap.stage)}
+        pairLocked={pairLocked}
       />
-
 
       {mode === "single" ? (
         <div className="tx-body">
-          <div className="subtabs" role="tablist" aria-label="Nguồn câu">
-            <button role="tab" aria-selected={tab === "live"} onClick={() => setTab("live")}>
-              <Type size={16} aria-hidden />
-              Nói hoặc gõ
-            </button>
-            <button role="tab" aria-selected={tab === "files"} onClick={() => setTab("files")}>
-              <FileAudio size={16} aria-hidden />
-              <span className="tab-label">Nạp file WAV</span>
-              {snap.batch && snap.batch.total > 0 && (
-                <span className="tab-count">
-                  {snap.batch.done}/{snap.batch.total}
-                </span>
-              )}
-            </button>
-          </div>
-          {tab === "live" ? (
-            <SingleLive
-              snap={snap}
-              history={history}
-              draftRef={draftRef}
-              onRecord={toggleRecord}
-              onTranslate={translate}
-              onDirection={setDirection}
-              disabled={batchRunning}
-            />
-          ) : (
-            <Suspense
-              fallback={
-                <div className="empty" role="status">
-                  <Dots label="đang mở" /> Đang mở màn hình…
-                </div>
-              }
-            >
-              <BatchPanel snap={snap} />
-            </Suspense>
-          )}
+          <SingleLive
+            snap={snap}
+            history={history}
+            draftRef={draftRef}
+            onRecord={toggleRecord}
+            onTranslate={translate}
+            onSwap={swap}
+            pairLocked={pairLocked}
+            disabled={batchRunning}
+          />
         </div>
       ) : mode === "conversation" ? (
         <ConversationView snap={snap} history={history} onToggle={toggleConversation} />
@@ -241,11 +197,9 @@ export function TranslateScreen({
   );
 }
 
-/** Stages during which the translation pair must not change. */
 const BUSY_STAGES = new Set(["RECORDING_MIC", "TRANSCRIBING_ASR", "TRANSLATING_MT"]);
 
-/** The language pair, switched right here: "Việt ⇄ [Anh | Trung | Hàn]". A pair whose models are
- *  not on this machine is shown disabled; while the app is busy the switch waits. */
+/** Compact pair selector shown in header only for Hội thoại / Đoạn dài (Từng câu embeds it in LangBar). */
 const PairPick = memo(function PairPick({ pairs, locked }: { pairs: Pair[]; locked: boolean }) {
   const loading = pairs.find((p) => p.active && p.status === "loading");
   const short = (label: string) => label.split(/⇄|↔/)[1]?.trim() || label;
@@ -277,7 +231,7 @@ const PairPick = memo(function PairPick({ pairs, locked }: { pairs: Pair[]; lock
   );
 });
 
-/** Flow switch, the language pair and the session tools. */
+/** App header: logo top-left on mobile/tablet, quiet mode switch and compact tools. */
 const TxHead = memo(function TxHead({
   mode,
   setMode,
@@ -291,61 +245,156 @@ const TxHead = memo(function TxHead({
   contActive: boolean;
   batchRunning: boolean;
   pairs: Pair[];
-  /** Busy (conversation, file batch, a turn in progress): the pair cannot change now. */
   pairLocked: boolean;
 }) {
   return (
     <header className="tx-head">
-      <div className="segmented" role="group" aria-label="Cách dịch">
-        <button
-          aria-pressed={mode === "single"}
-          disabled={contActive}
-          onClick={() => setMode("single")}
-          aria-keyshortcuts="Control+M"
-        >
-          <Mic size={19} aria-hidden />
-          Từng câu
-        </button>
-        <button aria-pressed={mode === "conversation"} onClick={() => setMode("conversation")} aria-keyshortcuts="Control+M">
-          <AudioLines size={19} aria-hidden />
-          Hội thoại
-        </button>
-        <button
-          aria-pressed={mode === "longform"}
-          disabled={contActive}
-          onClick={() => setMode("longform")}
-          aria-keyshortcuts="Control+M"
-        >
-          <ScrollText size={19} aria-hidden />
-          Đoạn dài
-        </button>
+      <div className="tx-brand-row">
+        <div className="tx-brand" aria-label="MediVoice Edge">
+          <BrandMark />
+          <span className="tx-brand-name">MediVoice</span>
+        </div>
+
+        <div className="tx-tools">
+          <button
+            className="btn btn-soft btn-sm"
+            onClick={openStage}
+            aria-keyshortcuts="F4"
+            aria-label="Toàn màn hình"
+            title="Phụ đề toàn màn hình"
+          >
+            <Maximize2 size={16} aria-hidden />
+            <span className="btn-label">Toàn màn hình</span>
+          </button>
+          <button className="btn btn-ghost btn-sm tx-kb-btn" popoverTarget="kb-help" aria-label="Phím tắt" title="Phím tắt">
+            <Keyboard size={17} aria-hidden />
+            <span className="btn-label">Phím tắt</span>
+          </button>
+          <button
+            className="btn btn-ghost btn-sm"
+            onClick={() => act(() => post("/api/session/reset"))}
+            disabled={batchRunning || contActive}
+            aria-label="Phiên mới"
+            title="Phiên mới"
+          >
+            <RotateCcw size={16} aria-hidden />
+            <span className="btn-label">Phiên mới</span>
+          </button>
+        </div>
       </div>
 
-      {pairs.length > 0 && <PairPick pairs={pairs} locked={pairLocked} />}
+      <div className="tx-mode-row">
+        <div className="segmented tx-mode-seg" role="group" aria-label="Cách dịch">
+          <button
+            aria-pressed={mode === "single"}
+            disabled={contActive}
+            onClick={() => setMode("single")}
+            aria-keyshortcuts="Control+M"
+          >
+            <Mic size={17} aria-hidden />
+            Từng câu
+          </button>
+          <button aria-pressed={mode === "conversation"} onClick={() => setMode("conversation")} aria-keyshortcuts="Control+M">
+            <AudioLines size={17} aria-hidden />
+            Hội thoại
+          </button>
+          <button
+            aria-pressed={mode === "longform"}
+            disabled={contActive}
+            onClick={() => setMode("longform")}
+            aria-keyshortcuts="Control+M"
+          >
+            <ScrollText size={17} aria-hidden />
+            Đoạn dài
+          </button>
+        </div>
 
-      <div className="tx-tools">
-        <button className="btn btn-soft btn-sm" onClick={openStage} aria-keyshortcuts="F4" title="Chỉ hiện bản dịch, chữ lớn, giữa màn hình">
-          <Maximize2 size={16} aria-hidden />
-          <span className="btn-label">Toàn màn hình</span>
-        </button>
-        <button className="btn btn-ghost btn-sm" popoverTarget="kb-help">
-          <Keyboard size={17} aria-hidden />
-          <span className="btn-label">Phím tắt</span>
-        </button>
-        <button
-          className="btn btn-ghost btn-sm"
-          onClick={() => act(() => post("/api/session/reset"))}
-          disabled={batchRunning || contActive}
-          title="Xóa các lượt trong phiên này"
-        >
-          <RotateCcw size={16} aria-hidden />
-          <span className="btn-label">Phiên mới</span>
-        </button>
+        {mode !== "single" && pairs.length > 0 && <PairPick pairs={pairs} locked={pairLocked} />}
       </div>
+
       <ShortcutHelp />
     </header>
   );
 });
+
+/** Unified single-line language bar: [ Source ] ⇄ [ Target ].
+ *  Whichever side is the non-Vietnamese language lets the user switch between installed pairs. */
+function LangBar({
+  snap,
+  locked,
+  onSwap,
+}: {
+  snap: Snapshot;
+  locked: boolean;
+  onSwap: () => void;
+}) {
+  const [swapped, setSwapped] = useState(false);
+  const src = snap.source_lang;
+  const tgt = snap.target_lang;
+  const activePair = snap.pair || "vi-en";
+  const loading = snap.pairs.find((p) => p.active && p.status === "loading");
+  const usablePairs = snap.pairs.filter((p) => p.active || p.status === "ready" || p.status === "loading");
+
+  const changePair = (pairId: string) => {
+    if (pairId !== activePair) void act(() => post("/api/translate/pair", { pair: pairId }));
+  };
+
+  const renderSlot = (lang: string, roleLabel: string) => {
+    const label = LANG_VI[lang] ?? LANG_NAME[lang] ?? lang;
+    if (lang === "vi" || usablePairs.length <= 1) {
+      return <span className="lang-slot-fixed">{label}</span>;
+    }
+    return (
+      <div className="lang-select-wrap">
+        <span className="lang-select-face" aria-hidden>
+          <span>{label}</span>
+          <ChevronDown size={15} />
+        </span>
+        <select
+          className="lang-slot-select"
+          value={activePair}
+          disabled={locked}
+          aria-label={roleLabel}
+          onChange={(e) => changePair(e.target.value)}
+        >
+          {usablePairs.map((p) => {
+            const code = p.id.split("-")[1] ?? p.id;
+            return (
+              <option key={p.id} value={p.id}>
+                {LANG_VI[code] ?? LANG_NAME[code] ?? p.label}
+              </option>
+            );
+          })}
+        </select>
+      </div>
+    );
+  };
+
+  return (
+    <div className="lang-bar-wrap">
+      <div className="lang-bar" role="group" aria-label="Ngôn ngữ và chiều dịch">
+        <div className="lang-slot">{renderSlot(src, "Ngôn ngữ nguồn")}</div>
+        <button
+          type="button"
+          className={`lang-swap${swapped ? " is-flipped" : ""}`}
+          disabled={locked}
+          onClick={() => {
+            setSwapped((s) => !s);
+            onSwap();
+          }}
+          aria-label="Đổi chiều dịch"
+          aria-keyshortcuts="F2"
+          title="Đổi chiều dịch (F2)"
+        >
+          <ArrowLeftRight size={18} aria-hidden />
+        </button>
+        <div className="lang-slot">{renderSlot(tgt, "Ngôn ngữ đích")}</div>
+      </div>
+      {loading && <span className="chip chip-info">đang nạp</span>}
+      {snap.mismatch_warning && <span className="chip chip-warn">{snap.mismatch_warning}</span>}
+    </div>
+  );
+}
 
 // ----------------------------------------------------------------------------
 function SingleLive({
@@ -354,7 +403,8 @@ function SingleLive({
   draftRef,
   onRecord,
   onTranslate,
-  onDirection,
+  onSwap,
+  pairLocked,
   disabled,
 }: {
   snap: Snapshot;
@@ -362,7 +412,8 @@ function SingleLive({
   draftRef: React.MutableRefObject<() => string>;
   onRecord: () => void;
   onTranslate: () => void;
-  onDirection: (direction: string) => void;
+  onSwap: () => void;
+  pairLocked: boolean;
   disabled: boolean;
 }) {
   const [draft, setDraft] = useState(snap.transcript);
@@ -383,58 +434,35 @@ function SingleLive({
   const translated = !!o && o.is_current && o.source_text.trim() === text;
   const pendingText = text.length > 0 && !translated && !working && !recording;
   const src = snap.source_lang;
-  // The two directions of the active pair, Vietnamese first: "Việt → Hàn" | "Hàn → Việt".
-  const [a, b] = (snap.pair || "vi-en").split("-");
-  const directions = [
-    [`${a}_to_${b}`, `${LANG_NAME[a] ?? a} → ${LANG_NAME[b] ?? b}`],
-    [`${b}_to_${a}`, `${LANG_NAME[b] ?? b} → ${LANG_NAME[a] ?? a}`],
-  ];
 
   return (
     <div className="single">
       <section className="turn" aria-label="Lượt dịch hiện tại">
-        <div className="direction">
-          <div className="segmented dir-seg" role="radiogroup" aria-label="Chiều dịch" aria-keyshortcuts="F2">
-            {directions.map(([id, label]) => (
-              <button
-                key={id}
-                role="radio"
-                aria-checked={snap.direction === id}
-                aria-pressed={snap.direction === id}
-                disabled={recording || working}
-                onClick={() => {
-                  if (snap.direction !== id) onDirection(id);
-                }}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-          {snap.mismatch_warning && <span className="chip chip-warn">{snap.mismatch_warning}</span>}
-        </div>
+        <LangBar snap={snap} locked={pairLocked || recording || working} onSwap={onSwap} />
 
-        <div className="source-row">
-          <RecordDock
-            recording={recording}
-            busy={working}
-            maxS={snap.recording.max_s}
-            onRecord={onRecord}
-            quiet={pendingText}
-            disabled={disabled}
-          />
-          <div className="source-card">
-            <label className="field-label" htmlFor="src-text">
-              Câu nguồn · {LANG_VI[src]}
-            </label>
+        <div className="tx-cards">
+          <div className={`source-card${recording ? " is-listening" : ""}`}>
+            <div className="source-top">
+              <label className="field-label" htmlFor="src-text">
+                {LANG_VI[src]}
+              </label>
+              {draft.length > 0 && !recording && !working && (
+                <button
+                  type="button"
+                  className="source-clear"
+                  onClick={() => setDraft("")}
+                  aria-label="Xóa nội dung"
+                  title="Xóa"
+                >
+                  <X size={16} aria-hidden />
+                </button>
+              )}
+            </div>
             <textarea
               id="src-text"
               className="source-input"
               value={draft}
-              placeholder={
-                recording
-                  ? "Đang nghe… nói hết câu rồi dừng, app tự nhận ra."
-                  : `Bấm micro rồi nói, hoặc gõ câu tiếng ${LANG_NAME[src] ?? src} vào đây.`
-              }
+              placeholder={recording ? "Đang nghe…" : `Nhập hoặc bấm micro để nói…`}
               onChange={(e) => setDraft(e.target.value)}
               onKeyDown={(e) => {
                 if (e.key === "Enter" && !e.shiftKey && !e.ctrlKey) {
@@ -446,34 +474,49 @@ function SingleLive({
               maxLength={500}
               disabled={disabled}
               spellCheck={false}
+              enterKeyHint="send"
             />
-            <div className="source-foot">
-              {snap.asr_confidence !== null && translated && (
-                <span className={`chip ${snap.asr_confidence < 0.72 ? "chip-warn" : ""}`}>
-                  Nhận dạng tin cậy {Math.round(snap.asr_confidence * 100)}%
-                </span>
-              )}
-              <button
-                className={`btn ${pendingText ? "btn-primary" : "btn-quiet"}`}
-                onClick={onTranslate}
-                disabled={!text || working || recording || disabled}
-                aria-keyshortcuts="Enter F3"
-              >
-                Dịch
-              </button>
-            </div>
+            {(pendingText || (snap.asr_confidence !== null && translated)) && (
+              <div className="source-foot">
+                {snap.asr_confidence !== null && translated && (
+                  <span className={`chip ${snap.asr_confidence < 0.72 ? "chip-warn" : ""}`}>
+                    {Math.round(snap.asr_confidence * 100)}%
+                  </span>
+                )}
+                {pendingText && (
+                  <button
+                    className="btn btn-primary btn-sm tx-send-btn"
+                    onClick={onTranslate}
+                    disabled={!text || working || recording || disabled}
+                    aria-keyshortcuts="Enter F3"
+                  >
+                    Dịch
+                    <ArrowRight size={15} aria-hidden />
+                  </button>
+                )}
+              </div>
+            )}
           </div>
+
+          <TranslationCard
+            outcome={o}
+            stage={stage}
+            targetLang={snap.target_lang}
+            speaking={snap.speaking}
+            autoPlay={snap.auto_play}
+            fake={snap.fake}
+            working={working}
+            recording={recording}
+          />
         </div>
 
-        <TranslationCard
-          outcome={o}
-          stage={stage}
-          targetLang={snap.target_lang}
-          speaking={snap.speaking}
-          autoPlay={snap.auto_play}
-          fake={snap.fake}
-          working={working}
+        <RecordDock
           recording={recording}
+          busy={working}
+          maxS={snap.recording.max_s}
+          onRecord={onRecord}
+          quiet={pendingText}
+          disabled={disabled}
         />
       </section>
 
@@ -482,8 +525,7 @@ function SingleLive({
   );
 }
 
-/** The session's turns, newest first (the 80 latest). Re-rendered only when the turns change;
- *  each row only when its own turn does. */
+/** The session's turns, newest first (the 80 latest). */
 const SessionAside = memo(function SessionAside({ history }: { history: Turn[] }) {
   return (
     <aside className="session" aria-label="Các lượt trong phiên">
@@ -494,7 +536,7 @@ const SessionAside = memo(function SessionAside({ history }: { history: Turn[] }
           className="btn btn-quiet btn-sm session-summary"
           onClick={() => openSummary({ after: 0, origin: "session" })}
           disabled={history.length === 0}
-          title="Phiếu tóm tắt buổi khám: các câu đã dịch thành phiếu song ngữ để in hoặc quét QR"
+          title="Phiếu tóm tắt buổi khám"
           aria-label="Phiếu tóm tắt buổi khám"
         >
           <FileText size={15} aria-hidden />
@@ -502,10 +544,7 @@ const SessionAside = memo(function SessionAside({ history }: { history: Turn[] }
         </button>
       </div>
       {history.length === 0 ? (
-        <div className="empty session-empty">
-          <strong>Chưa có lượt nào</strong>
-          Mỗi câu đã dịch được ghi ở đây cùng thời gian xử lý đo được.
-        </div>
+        <div className="empty session-empty">Chưa có lượt nào</div>
       ) : (
         <ol className="session-list">
           {history
@@ -532,7 +571,7 @@ const MiniTurn = memo(function MiniTurn({ t }: { t: Turn }) {
         {t.total_ms !== null ? (
           <span className={`mini-ms ${t.total_ms < 2000 ? "fast" : "slow"}`}>{ms(t.total_ms)}</span>
         ) : (
-          <span className="mini-ms">{ms(t.mt_ms)} dịch</span>
+          <span className="mini-ms">{ms(t.mt_ms)}</span>
         )}
       </div>
       <p className="mini-src">{t.source_text}</p>
@@ -566,7 +605,7 @@ const TranslationCard = memo(function TranslationCard({
     body = (
       <div className="tgt-working">
         <span className="tgt-phase">
-          {stage === "TRANSCRIBING_ASR" ? "Đang nhận dạng giọng nói" : noGate ? "Đang dịch" : "Đang dịch và kiểm tra an toàn"}
+          {stage === "TRANSCRIBING_ASR" ? "Đang nhận dạng" : noGate ? "Đang dịch" : "Đang dịch"}
           <Dots />
         </span>
         <div className="skeleton" />
@@ -574,28 +613,19 @@ const TranslationCard = memo(function TranslationCard({
       </div>
     );
   } else if (!o) {
-    body = (
-      <p className="tgt-placeholder">
-        {recording
-          ? "Đang nghe… nói hết câu rồi dừng, app tự nhận ra."
-          : noGate
-            ? "Bản dịch hiện ở đây và được đọc to ngay."
-            : "Bản dịch hiện ở đây và được đọc to ngay sau khi qua kiểm tra số, liều, đơn vị và phủ định."}
-      </p>
-    );
+    body = <p className="tgt-placeholder">{recording ? "Đang nghe…" : "Bản dịch hiện ở đây"}</p>;
   } else if (o.kind === "blocked") {
     body = (
       <>
         <Stamp>ĐÃ CHẶN · KHÔNG PHÁT</Stamp>
         <SafetyLine kind="blocked" reasons={o.reasons} />
-        <p className="tgt-help">Nói lại rõ hơn hoặc sửa câu nguồn rồi bấm Dịch.</p>
       </>
     );
   } else if (o.kind === "error") {
     body = (
       <>
-        <Stamp>LỖI · KHÔNG CÓ BẢN DỊCH</Stamp>
-        <p className="tgt-help">{o.error}. Hãy thử lại.</p>
+        <Stamp>LỖI DỊCH</Stamp>
+        <p className="tgt-help">{o.error}</p>
       </>
     );
   } else {
@@ -614,7 +644,7 @@ const TranslationCard = memo(function TranslationCard({
   return (
     <div className={`target-card ${o?.kind === "advisory" && !working ? "is-advisory" : ""} ${o?.kind === "blocked" && !working ? "is-blocked" : ""}`}>
       <div className="target-top">
-        <span className="field-label">Bản dịch máy · {LANG_VI[tgt]}</span>
+        <span className="field-label">{LANG_VI[tgt]}</span>
         {canPlay && (
           <div className="target-actions">
             <SaveTurn key={o!.request_id} requestId={o!.request_id} />
@@ -627,7 +657,7 @@ const TranslationCard = memo(function TranslationCard({
                     <i />
                     <i />
                   </span>
-                  Đang đọc qua loa
+                  Đang đọc
                 </span>
                 <button
                   className="btn btn-quiet btn-sm"
@@ -639,7 +669,7 @@ const TranslationCard = memo(function TranslationCard({
               </>
             ) : o!.needs_confirm ? (
               <button className="btn btn-primary btn-sm" onClick={() => act(() => post("/api/translate/confirm"))}>
-                <Volume2 size={16} aria-hidden /> Tôi đã đối chiếu · phát
+                <Volume2 size={16} aria-hidden /> Phát
               </button>
             ) : (
               <button className="btn btn-quiet btn-sm" onClick={() => act(() => post("/api/translate/replay"))}>
@@ -669,21 +699,21 @@ export function LatencyStrip({ o, simulated }: { o: Pick<Outcome, "asr_ms" | "mt
         <dd>{ms(o.mt_ms)}</dd>
       </div>
       <div>
-        <dt>Đến âm thanh đầu</dt>
+        <dt>Âm thanh đầu</dt>
         <dd>{o.kind === "blocked" ? "không phát" : ms(o.tts_first_ms)}</dd>
       </div>
       <div className="latency-total">
-        <dt>Tổng, hết câu → có tiếng</dt>
+        <dt>Tổng</dt>
         <dd className={total === null ? "" : total < 2000 ? "fast" : "slow"}>
           {ms(total)}
-          {total !== null && <small>{total < 2000 ? "dưới 2 giây" : "trên 2 giây"}</small>}
         </dd>
       </div>
-      <span className="latency-note">{simulated ? "giả lập" : "đo trên máy này"}</span>
+      {simulated && <span className="latency-note">giả lập</span>}
     </dl>
   );
 }
 
+/** Integrated centered voice dock: pill-shaped on idle, expands live timer & waveform ring while recording. */
 const RecordDock = memo(function RecordDock({
   recording,
   busy,
@@ -701,9 +731,6 @@ const RecordDock = memo(function RecordDock({
 }) {
   const button = useRef<HTMLButtonElement>(null);
   const elapsed = useRef<HTMLSpanElement>(null);
-  // The live mic level and the elapsed time arrive about 12 times a second ("meter" events,
-  // live.ts). They go straight to the ring's CSS variable and the timer's text: no React
-  // render while the speaker talks.
   useLayoutEffect(() => {
     const paint = (m: Meter) => {
       button.current?.style.setProperty("--lvl", Math.min(1, m.level * 4).toFixed(3));
@@ -713,55 +740,45 @@ const RecordDock = memo(function RecordDock({
     return subscribeMeter(paint);
   }, [recording]);
   return (
-    <div className="dock">
+    <div className="mic-dock">
       <button
         ref={button}
-        className={`rec ${recording ? "rec-on" : quiet ? "rec-quiet" : ""}`}
+        type="button"
+        className={`mic-pill${recording ? " is-live" : ""}${quiet && !recording ? " is-quiet" : ""}`}
         onClick={onRecord}
         disabled={disabled || busy}
         aria-pressed={recording}
         aria-keyshortcuts="F1 Space"
       >
-        <span className="rec-ring" aria-hidden />
-        {recording ? <Square size={34} fill="currentColor" aria-hidden /> : <Mic size={40} aria-hidden />}
-        <span className="visually-hidden">{recording ? "Dừng thu" : "Bắt đầu nói"}</span>
+        <span className="mic-pill-orb" aria-hidden>
+          <span className="rec-ring" />
+          {recording ? <Square size={20} fill="currentColor" /> : <Mic size={24} />}
+        </span>
+        <span className="mic-pill-label">
+          {recording ? (
+            <span className="num">
+              <span ref={elapsed} /> / {Math.round(maxS)} s · Dừng
+            </span>
+          ) : busy ? (
+            "Đang xử lý…"
+          ) : (
+            "Nhấn để nói"
+          )}
+        </span>
       </button>
-      <div className="dock-text">
-        {recording ? (
-          <>
-            <strong className="dock-title num">
-              {/* text written by the meter subscription above */}
-              <span ref={elapsed} />
-              <span className="dock-limit"> / {Math.round(maxS)} s</span>
-            </strong>
-            <span>Bấm để dừng</span>
-          </>
-        ) : busy ? (
-          <>
-            <strong className="dock-title">Đang xử lý</strong>
-            <span className="key-hint">Esc để hủy</span>
-          </>
-        ) : (
-          <>
-            <strong className="dock-title">Bấm để nói</strong>
-            <span className="key-hint">hoặc giữ Space</span>
-          </>
-        )}
-      </div>
     </div>
   );
 });
 
-/** The one place the keyboard shortcuts are written down (native popover, light dismiss). */
 function ShortcutHelp() {
   const rows: [string[], string][] = [
-    [["F1"], "Từng câu: bắt đầu / dừng nói. Hội thoại: bắt đầu / dừng nghe"],
-    [["Space"], "Giữ để nói, thả ra để dịch. Bấm nhanh: app tự dừng khi hết câu"],
-    [["F2"], "Đổi chiều dịch (Từng câu)"],
-    [["Enter", "F3"], "Dịch câu đã gõ. Shift+Enter xuống dòng"],
-    [["Esc"], "Dừng đọc hoặc hủy lượt đang xử lý"],
-    [["Ctrl", "M"], "Chuyển Từng câu → Hội thoại → Đoạn dài"],
-    [["F4"], "Phụ đề toàn màn hình (Esc để thoát, S ẩn/hiện câu gốc)"],
+    [["F1"], "Bắt đầu / dừng nói"],
+    [["Space"], "Giữ để nói, thả ra để dịch"],
+    [["F2"], "Đổi chiều dịch"],
+    [["Enter", "F3"], "Dịch câu đã gõ"],
+    [["Esc"], "Dừng đọc hoặc hủy"],
+    [["Ctrl", "M"], "Đổi chế độ dịch"],
+    [["F4"], "Phụ đề toàn màn hình"],
   ];
   return (
     <div id="kb-help" className="kb-help" popover="auto" role="dialog" aria-label="Phím tắt">
