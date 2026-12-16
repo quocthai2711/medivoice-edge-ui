@@ -245,7 +245,6 @@ function UiLanguageCard() {
   return (
     <section className="panel set-card" aria-labelledby="set-ui-lang">
       <h2 id="set-ui-lang">Ngôn ngữ giao diện</h2>
-      <p className="set-help">Chữ trên nút và menu. Câu nói, bản dịch và phụ đề không đổi.</p>
       <div className="segmented ui-lang-seg" role="radiogroup" aria-label="Ngôn ngữ giao diện" translate="no">
         {UI_LANGS.map((l) => (
           <button key={l.id} role="radio" aria-checked={lang === l.id} aria-pressed={lang === l.id} lang={l.id} onClick={() => setUiLang(l.id)}>
@@ -262,11 +261,33 @@ const SIGN_LANGS = [
   ["asl", "ASL"],
 ] as const;
 
+const SIGN_PACK_KEY = "mv.sign.pack";
+type SignPackId = "vsl" | "asl";
+function readSignPack(): SignPackId {
+  try {
+    return localStorage.getItem(SIGN_PACK_KEY) === "asl" ? "asl" : "vsl";
+  } catch {
+    return "vsl";
+  }
+}
+
 /** The sign-language models (sign/models.ts): only the simple set (Đơn giản) since 16/12/2026. */
 function SignModelsCard() {
   const loaded = useLoadedModels();
+  const [packId, setPackId] = useState<SignPackId>(readSignPack);
   const [installed, setInstalled] = useState<string[] | null>(null);
   const [metas, setMetas] = useState<Record<string, ModelMeta | null>>({});
+
+  const pickPack = (next: SignPackId) => {
+    setPackId(next);
+    try {
+      localStorage.setItem(SIGN_PACK_KEY, next);
+    } catch {
+      /* private window */
+    }
+    window.dispatchEvent(new CustomEvent("mv-sign-pack", { detail: next }));
+  };
+
   useEffect(() => {
     let alive = true;
     void signStatus()
@@ -301,7 +322,28 @@ function SignModelsCard() {
   return (
     <section className="panel set-card" aria-labelledby="set-sign">
       <h2 id="set-sign">Ngôn ngữ kí hiệu</h2>
-      <p className="set-help">App dùng bản model kí hiệu đơn giản, nạp khi mở màn Kí hiệu.</p>
+      <div className="set-row">
+        <span className="set-label">Bộ kí hiệu</span>
+        <div className="segmented segmented-sm" role="radiogroup" aria-label="Bộ kí hiệu">
+          {(
+            [
+              ["vsl", "Kí hiệu Việt"],
+              ["asl", "Kí hiệu Mỹ (ASL)"],
+            ] as const
+          ).map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              role="radio"
+              aria-checked={packId === id}
+              aria-pressed={packId === id}
+              onClick={() => pickPack(id)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
       <div className="pair-list">
         <div className="pair-opt is-on">
           <span className="pair-radio" aria-hidden>
@@ -312,10 +354,7 @@ function SignModelsCard() {
             {st.dot && <StateDot state={st.dot} />}
             {st.word}
           </span>
-          <span className="pair-note">
-            Chữ cái, số, gia đình, chào hỏi, giao tiếp, sinh hoạt, bệnh viện, cảm xúc
-            {counts && <span className="num">{` · ${counts}`}</span>}
-          </span>
+          {counts && <span className="pair-note num">{counts}</span>}
         </div>
       </div>
     </section>
@@ -335,10 +374,7 @@ function AlertSoundSetting({ on, onChange }: { on: boolean; onChange: (on: boole
             if (e.target.checked) playAlertSound();
           }}
         />
-        <span className="set-label">
-          Âm báo cảnh báo cấp cứu
-          <small>Ba tiếng bíp ngắn kèm khung đỏ. Mặc định tắt.</small>
-        </span>
+        <span className="set-label">Âm báo cảnh báo cấp cứu</span>
       </label>
       <button className="btn btn-ghost btn-sm" onClick={playAlertSound}>
         <Volume2 size={15} aria-hidden /> Nghe thử
@@ -369,7 +405,6 @@ export function SettingsScreen({ snap }: { snap: Snapshot }) {
       <div className="page-head">
         <div>
           <h1 className="page-title">Cài đặt</h1>
-          <p className="page-lede">Lưu trên máy này, giữ nguyên khi mở lại app.</p>
         </div>
       </div>
 
@@ -377,7 +412,6 @@ export function SettingsScreen({ snap }: { snap: Snapshot }) {
         <UiLanguageCard />
         <section className="panel set-card" aria-labelledby="set-lang">
           <h2 id="set-lang">Cặp ngôn ngữ</h2>
-          <p className="set-help">Dùng cho cả Từng câu và Hội thoại. Hội thoại tự nhận người nói dùng thứ tiếng nào trong cặp.</p>
           <PairChooser snap={snap} />
           {Object.entries(snap.translation_modes ?? {}).map(([lang, m]) => (
             <ModeChoice key={lang} lang={lang} m={m} />
@@ -393,7 +427,6 @@ export function SettingsScreen({ snap }: { snap: Snapshot }) {
               <input type="checkbox" checked={snap.auto_play} onChange={(e) => setting({ auto_play: e.target.checked })} />
               <span className="set-label">
                 {snap.platform === "android" ? "Tự đọc bản dịch" : "Tự đọc sau kiểm tra an toàn"}
-                <small>Tắt thì phải bấm “Tôi đã đối chiếu · phát” cho từng câu.</small>
               </span>
             </label>
           </div>
@@ -501,11 +534,7 @@ function SystemPanels({
             </select>
           </div>
           <p className="muted small">
-            Cổng an toàn:{" "}
-            {sys.settings.safety_gate === "block"
-              ? "chặn câu sai số, liều, phủ định (giấu và không phát)"
-              : "câu nghi sai hiện màu vàng và vẫn phát"}{" "}
-            · MEDIVOICE_SAFETY_GATE
+            Cổng an toàn: {sys.settings.safety_gate === "block" ? "chặn câu sai số, liều, phủ định" : "cảnh báo vàng"}
           </p>
           <p className="muted small">
             {snap.worker_status} {sys.manifest_verifying ? "· đang kiểm tra mã băm model" : ""}
@@ -520,39 +549,39 @@ function SystemPanels({
           </div>
           {L.total || L.mt ? (
             <>
-              <table className="lat-table">
-                <thead>
-                  <tr>
-                    <th />
-                    <th>Trung vị</th>
-                    <th>p95</th>
-                    <th>Chậm nhất</th>
-                    <th>Số lượt</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {row("Hết câu → có tiếng", L.total)}
-                  {row("Nhận dạng", L.asr)}
-                  {row("Dịch + kiểm tra", L.mt)}
-                  {row("Đến âm thanh đầu", L.tts_first)}
-                </tbody>
-              </table>
+              <div className="table-scroll">
+                <table className="lat-table">
+                  <thead>
+                    <tr>
+                      <th />
+                      <th>Trung vị</th>
+                      <th>p95</th>
+                      <th>Chậm nhất</th>
+                      <th>Số lượt</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {row("Hết câu → có tiếng", L.total)}
+                    {row("Nhận dạng", L.asr)}
+                    {row("Dịch + kiểm tra", L.mt)}
+                    {row("Đến âm thanh đầu", L.tts_first)}
+                  </tbody>
+                </table>
+              </div>
               {L.total && (
                 <p className="lat-goal">
                   <strong className="num">
                     {L.under_2s}/{L.total.n}
                   </strong>{" "}
-                  lượt dưới 2 giây (mục tiêu của cuộc thi).
+                  lượt dưới 2 giây.
                 </p>
               )}
             </>
           ) : (
             <div className="empty">
               <strong>Chưa có số đo</strong>
-              Mỗi lượt dịch được đo và cộng vào đây.
             </div>
           )}
-          <p className="muted small">Từng lượt cũng được ghi vào {sys.turn_log_dir}.</p>
         </section>
 
         <section className="panel sys-card">

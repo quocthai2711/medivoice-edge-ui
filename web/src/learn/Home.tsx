@@ -67,12 +67,11 @@ export function Home() {
         {hold && <Note tone="info">{hold}</Note>}
         {preparing && (
           <Note tone="info">
-            Giọng đọc và nhận dạng {LANG_NAME[lang]} {langStatus.note || "đang chuẩn bị"} trên máy này. Vẫn học được bằng chữ: đọc, chọn nghĩa, xếp
-            câu, điền từ; bài nghe và bài nói sẽ có khi cặp ngôn ngữ này được cài.
+            Giọng đọc {LANG_NAME[lang]} {langStatus.note || "đang chuẩn bị"}; vẫn học được bài đọc và chọn nghĩa.
           </Note>
         )}
         {langStatus && langStatus.listen && !langStatus.loaded && (
-          <Note tone="info">Lần nói {LANG_NAME[lang]} đầu tiên, máy cần 10–30 giây để nạp bộ nhận dạng giọng nói.</Note>
+          <Note tone="info">Lần nói đầu tiên cần 10–30 giây để nạp nhận dạng giọng nói.</Note>
         )}
 
         {reviewFirst ? (
@@ -121,11 +120,7 @@ export function Home() {
               <ActionRow
                 icon={RotateCcw}
                 title="Ôn lại"
-                line={
-                  seenAny
-                    ? "Hôm nay chưa có mục nào đến hạn. Ôn sớm 10 mục đã học lâu nhất nếu muốn."
-                    : "Sau bài học đầu tiên, các câu đã học sẽ quay lại đây theo lịch 1, 3, 7 và 16 ngày."
-                }
+                line={seenAny ? "Ôn sớm 10 mục đã học lâu nhất." : "Hoàn thành bài đầu tiên để mở lịch ôn tập."}
                 action="Ôn sớm"
                 disabled={!seenAny}
                 onAction={() => start({ mode: "review", count: REVIEW_BATCH })}

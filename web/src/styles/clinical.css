@@ -215,8 +215,9 @@
 .sum-bar {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 12px 18px 12px 24px;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 14px 8px 20px;
   background: var(--paper);
   border-bottom: 1px solid var(--line);
 }
@@ -224,17 +225,13 @@
   flex: 1;
   min-width: 0;
   display: flex;
-  align-items: baseline;
-  gap: 14px;
-  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
 }
-.sum-bar h2 {
-  font-size: 20px;
-  font-weight: 700;
-}
-.sum-bar-text span {
+.sum-scope {
+  font-size: 13.5px;
   color: var(--ink-3);
-  font-weight: 500;
+  font-weight: 600;
 }
 .sum-body {
   flex: 1;
@@ -298,6 +295,7 @@
   color: var(--ink-3);
 }
 .paper-meta dd {
+  margin: 0;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -494,6 +492,7 @@
   color: var(--ink-3);
 }
 .sum-fields dd {
+  margin: 0;
   font-size: 16px;
   font-weight: 600;
 }
@@ -753,11 +752,109 @@
   }
 }
 
+/* Summary sheet is portaled to <body> (outside .shell), so mobile/tablet stacking lives here. */
+@media screen and (max-width: 900px) {
+  .sum-overlay {
+    padding: max(8px, env(safe-area-inset-top, 0px)) max(8px, env(safe-area-inset-right, 0px))
+      max(8px, env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px));
+  }
+  .sum-bar {
+    padding: 10px 14px;
+    gap: 10px;
+  }
+  .sum-bar h2 {
+    font-size: 18px;
+  }
+  .sum-body {
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .sum-scroll {
+    flex: none;
+    overflow: visible;
+    padding: 14px;
+  }
+  .sum-side {
+    flex: none;
+    overflow: visible;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding: 16px;
+    gap: 14px;
+  }
+  .sum-paper,
+  .sum-paper.paper-A5 {
+    max-width: none;
+    padding: 20px 18px;
+  }
+  .paper-head {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .paper-title {
+    font-size: 21px;
+  }
+  .paper-meta {
+    text-align: left;
+  }
+  .paper-meta div {
+    justify-content: flex-start;
+  }
+  .sum-fields div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+}
+
+@media screen and (max-width: 700px) {
+  .sum-overlay {
+    padding: 0;
+  }
+  .sum-window {
+    border-radius: 0;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .sum-item {
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 8px 10px;
+  }
+  .sum-ref {
+    grid-column: 2;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+  }
+  .em-banner {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 12px 14px;
+    gap: 10px 12px;
+  }
+  .em-icon {
+    width: 44px;
+    height: 44px;
+  }
+  .em-phrase {
+    font-size: 22px;
+  }
+  .em-actions {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+  .em-actions .btn {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
 /* ----------------------------------------------------------------- print */
 @media print {
   html,
   body,
   #root {
+    position: static !important;
     height: auto !important;
     overflow: visible !important;
     background: #fff !important;

@@ -125,9 +125,6 @@ export function HealthScreen({ snap }: { snap: Snapshot }) {
       <div className="page-head">
         <div>
           <h1 className="page-title">Sức khỏe · Trạm Xa</h1>
-          <p className="page-lede">
-            Đo huyết áp và nhịp mạch tại nhà hoặc ở trạm y tế xa, lưu lại và so với mức thường ngày của chính người đó.
-          </p>
         </div>
         <span className="chip chip-warn not-device">
           <Info size={15} aria-hidden /> Không phải thiết bị y tế · số liệu để tham khảo
@@ -247,48 +244,50 @@ export function HealthScreen({ snap }: { snap: Snapshot }) {
             {bp.length + pulses.length === 0 ? (
               <p className="muted">Các lần đo đã lưu sẽ hiện ở đây.</p>
             ) : (
-              <table className="htable">
-                <thead>
-                  <tr>
-                    <th>Thời gian</th>
-                    <th>Chỉ số</th>
-                    <th>Đánh giá</th>
-                    <th>Nguồn</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {[...bp, ...pulses]
-                    .sort((a, b) => b.ts - a.ts)
-                    .slice(0, 40)
-                    .map((r, i) => (
-                      <tr key={r.id ?? `${r.ts}-${i}`}>
-                        <td>{when(r.ts)}</td>
-                        <td className="num">
-                          {r.kind === "bp" ? (
-                            <>
-                              <strong>
-                                {r.values.systolic}/{r.values.diastolic}
-                              </strong>{" "}
-                              mmHg{r.values.pulse ? ` · mạch ${r.values.pulse}` : ""}
-                            </>
-                          ) : (
-                            <>
-                              Mạch <strong>{r.values.bpm}</strong> lần/phút
-                            </>
-                          )}
-                        </td>
-                        <td>
-                          {r.category ? (
-                            <span className={`chip cat-chip ${sevClass(r.category.severity)}`}>{r.category.label_vi}</span>
-                          ) : r.kind === "hr" ? (
-                            <span className="chip">Ước tính camera</span>
-                          ) : null}
-                        </td>
-                        <td className="muted">{SOURCE_VI[r.source] ?? r.source}</td>
-                      </tr>
-                    ))}
-                </tbody>
-              </table>
+              <div className="table-scroll">
+                <table className="htable">
+                  <thead>
+                    <tr>
+                      <th>Thời gian</th>
+                      <th>Chỉ số</th>
+                      <th>Đánh giá</th>
+                      <th>Nguồn</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {[...bp, ...pulses]
+                      .sort((a, b) => b.ts - a.ts)
+                      .slice(0, 40)
+                      .map((r, i) => (
+                        <tr key={r.id ?? `${r.ts}-${i}`}>
+                          <td>{when(r.ts)}</td>
+                          <td className="num">
+                            {r.kind === "bp" ? (
+                              <>
+                                <strong>
+                                  {r.values.systolic}/{r.values.diastolic}
+                                </strong>{" "}
+                                mmHg{r.values.pulse ? ` · mạch ${r.values.pulse}` : ""}
+                              </>
+                            ) : (
+                              <>
+                                Mạch <strong>{r.values.bpm}</strong> lần/phút
+                              </>
+                            )}
+                          </td>
+                          <td>
+                            {r.category ? (
+                              <span className={`chip cat-chip ${sevClass(r.category.severity)}`}>{r.category.label_vi}</span>
+                            ) : r.kind === "hr" ? (
+                              <span className="chip">Ước tính camera</span>
+                            ) : null}
+                          </td>
+                          <td className="muted">{SOURCE_VI[r.source] ?? r.source}</td>
+                        </tr>
+                      ))}
+                  </tbody>
+                </table>
+              </div>
             )}
           </div>
           {snap.fake && <p className="muted small">Chế độ giả lập: lịch sử 14 ngày là dữ liệu mẫu.</p>}
@@ -365,7 +364,6 @@ function PhotoReader({ status, onSaved }: { status: Status | null; onSaved: () =
               <Camera size={19} aria-hidden /> Chụp và đọc số
             </button>
           </div>
-          <p className="measure-hint">Đưa màn hình máy đo chiếm khoảng nửa khung, chụp thẳng, đủ sáng, không lóa. Ảnh chỉ xử lý trên máy này.</p>
         </>
       )}
       {phase !== "camera" && (
@@ -533,7 +531,7 @@ function BpForm({
         </label>
       </div>
       <p id="bp-unit" className="muted small">
-        mmHg · mạch tính bằng lần/phút, không bắt buộc
+        mmHg · mạch (lần/phút)
       </p>
       {problem && <p className="form-err">{problem}</p>}
       {cat && (
@@ -705,10 +703,7 @@ function PulseCam({ onSaved }: { onSaved: () => void }) {
           <HeartPulse size={19} aria-hidden /> {phase === "done" ? "Đo lại" : `Đo ${PULSE_SECONDS} giây`}
         </button>
       </div>
-      <p className="measure-hint">
-        Ngồi yên, mặt đủ sáng, đặt mặt vào khung oval. Ước tính từ thay đổi màu da rất nhỏ (rPPG, phương pháp POS), chạy trong trình
-        duyệt, không gửi hình đi đâu. Chỉ để tham khảo; tín hiệu yếu thì không lưu.
-      </p>
+      <p className="measure-hint">Giữ yên mặt trong khung oval, đủ sáng (tham khảo).</p>
     </div>
   );
 }
@@ -722,9 +717,8 @@ function BlePanel({ status, onChanged }: { status: Status | null; onChanged: () 
       <div className="measure-body">
         <div className="empty ble-empty">
           <Bluetooth size={30} aria-hidden />
-          <strong>Bluetooth chưa sẵn sàng trên máy này</strong>
-          Khi có bộ kết nối Bluetooth, đồng hồ hoặc máy đo huyết áp hỗ trợ chuẩn Bluetooth Sức khỏe sẽ gửi số đo thẳng vào đây.
-          Trong lúc chờ, hãy chụp màn hình máy đo hoặc nhập tay.
+          <strong>Bluetooth chưa sẵn sàng</strong>
+          Chưa phát hiện bộ kết nối Bluetooth trên thiết bị này.
         </div>
       </div>
     );
